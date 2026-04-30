@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="VaccinationTracker.BLL/VaccinationTracker.BLL.csproj" />
+  <Project Path="VaccinationTracker.DAL/VaccinationTracker.DAL.csproj" />
+  <Project Path="VaccinationTracker/VaccinationTracker.csproj" />
+</Solution>
