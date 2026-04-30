@@ -1,0 +1,7 @@
+﻿@using VaccinationTracker.ViewModels
+@model ComplaintViewModel
+
+<form asp-action="Submit">
+    <textarea asp-for="Description"></textarea>
+    <button type="submit">Send</button>
+</form>

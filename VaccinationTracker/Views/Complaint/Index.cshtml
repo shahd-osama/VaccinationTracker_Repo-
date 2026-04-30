@@ -1,0 +1,22 @@
+﻿@using VaccinationTracker.ViewModels
+@model IEnumerable<ComplaintViewModel>
+
+<h2>My Complaints</h2>
+
+<a asp-action="Submit" class="btn btn-primary mb-3">
+    Submit New Complaint
+</a>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No complaints found.</p>
+}
+else
+{
+    foreach (var c in Model)
+    {
+        <div class="border p-2 mb-2">
+            <p>@c.Description</p>
+        </div>
+    }
+}

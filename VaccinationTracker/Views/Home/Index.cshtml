@@ -1,0 +1,46 @@
+﻿@using VaccinationTracker.ViewModels
+@* @{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div> *@
+
+@model DashboardViewModel
+
+<h2>Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-3">Children: @Model.TotalChildren</div>
+    <div class="col-md-3">Upcoming: @Model.UpcomingVaccinations</div>
+    <div class="col-md-3">Overdue: @Model.OverdueVaccinations</div>
+</div>
+
+<div>
+    <ul class="navbar-nav">
+   
+    
+        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+
+        <li><a asp-controller="Child" asp-action="Index">Children</a></li>
+
+        <li><a asp-controller="Vaccine" asp-action="Index">Vaccines</a></li>
+
+        <li><a asp-controller="Appointment" asp-action="ByChild">Appointments</a></li>
+
+        <li><a asp-controller="VaccinationRecord" asp-action="ByChild">Records</a></li>
+
+        <li><a asp-controller="HealthcareProvider" asp-action="Index">Providers</a></li>
+
+        <li><a asp-controller="AdverseReaction" asp-action="ByChild">Reactions</a></li>
+
+        <li><a asp-controller="Awareness" asp-action="Index">Awareness</a></li>
+
+        <li><a asp-controller="Complaint" asp-action="Index">Complaints</a></li>
+
+        <li><a asp-controller="Notification" asp-action="Index">Notifications</a></li>
+
+    </ul>  
+</div>
