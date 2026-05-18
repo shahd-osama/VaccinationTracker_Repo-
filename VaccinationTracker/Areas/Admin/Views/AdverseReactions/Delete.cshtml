@@ -1,0 +1,111 @@
+﻿@using VaccinationTracker.ViewModels
+@model AdverseReactionViewModel
+
+@{
+    ViewData["Title"] = "Delete Adverse Reaction";
+}
+
+<div class="mx-auto max-w-2xl">
+
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index"
+           class="hover:text-lavender-500">
+            Manage Reactions
+        </a>
+
+        <span class="mx-2">/</span>
+
+        <span class="text-slate-700 dark:text-slate-200">
+            Delete Reaction
+        </span>
+    </nav>
+
+    <div class="glass-card p-6 sm:p-8">
+
+        <div class="mb-6 flex items-center gap-3">
+
+            <div class="flex h-14 w-14 items-center justify-center rounded-full bg-red-100 text-2xl dark:bg-red-900/30">
+                ⚠️
+            </div>
+
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800 dark:text-white">
+                    Delete Adverse Reaction
+                </h1>
+
+                <p class="text-slate-500">
+                    This action cannot be undone.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="space-y-4 rounded-2xl bg-slate-50 p-5 dark:bg-navy-800/50">
+
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">
+                    Vaccine:
+                </span>
+
+                <span class="text-slate-600 dark:text-slate-300">
+                    @(Model.Vaccine?.Name ?? "Unknown Vaccine")
+                </span>
+            </div>
+
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">
+                    Child:
+                </span>
+
+                <span class="text-slate-600 dark:text-slate-300">
+                    @(Model.Child?.Name ?? "Unknown Child")
+                </span>
+            </div>
+
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">
+                    Date:
+                </span>
+
+                <span class="text-slate-600 dark:text-slate-300">
+                    @Model.Date.ToString("dd MMM yyyy")
+                </span>
+            </div>
+
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">
+                    Description:
+                </span>
+
+                <p class="mt-2 rounded-xl bg-white p-4 text-slate-600 shadow-sm dark:bg-navy-900 dark:text-slate-300">
+                    @Model.Description
+                </p>
+            </div>
+
+        </div>
+
+        <form asp-action="DeleteConfirmed"
+              method="post"
+              class="mt-8 flex flex-wrap gap-3">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="reactionID"
+                   value="@Model.ReactionID" />
+
+            <button type="submit"
+                    class="rounded-xl bg-red-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-600">
+                Delete Reaction
+            </button>
+
+            <a asp-action="Index"
+               class="btn-tefly-outline">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

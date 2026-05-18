@@ -52,11 +52,12 @@ namespace VaccinationTracker.Controllers
                 TotalChildren = children.Count(),
                 UpcomingVaccinations = upcoming.Count(),
                 OverdueVaccinations = overdue.Count(),
+                Children = _mapper.Map<IEnumerable<ChildViewModel>>(children),
                 RecentRecords = _mapper.Map<IEnumerable<VaccinationRecordViewModel>>(upcoming.Take(5)),
                 UpcomingAppointments = _mapper.Map<IEnumerable<AppointmentViewModel>>(upcomingAppointments.Take(5))
             };
 
-            return View("Index", vm); // Dashboard
+            return View("Dashboard", vm);
         }
         [AllowAnonymous]
         public IActionResult Welcome()

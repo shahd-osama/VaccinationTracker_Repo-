@@ -1,7 +1,23 @@
-﻿@using VaccinationTracker.ViewModels
-@model IEnumerable<NotificationViewModel>
+﻿@model IEnumerable<NotificationViewModel>
 
-@foreach (var n in Model)
+<h2><i class="fas fa-bell"></i> Notifications</h2>
+
+@if (!Model.Any())
 {
-    <p>@n.Message</p>
+    <div class="alert alert-info">No notifications yet.</div>
+}
+else
+{
+    <div class="list-group">
+        @foreach (var n in Model)
+        {
+            <div class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">@n.Type</h5>
+                    <small>@n.Date.ToString("dd MMM yyyy")</small>
+                </div>
+                <p class="mb-1">@n.Message</p>
+            </div>
+        }
+    </div>
 }

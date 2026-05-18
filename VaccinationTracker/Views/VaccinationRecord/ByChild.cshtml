@@ -1,14 +1,162 @@
 ﻿@using VaccinationTracker.ViewModels
 @model IEnumerable<VaccinationRecordViewModel>
+@{
+    ViewData["Title"] = "Vaccination Records";
 
-<h2>Records</h2>
+    var childId = ViewBag.ChildID as int?;
+    var childName = ViewBag.ChildName as string ?? "Child";
+}
 
-<table class="table">
-    @foreach (var r in Model)
+<div class="space-y-6">
+
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-800 dark:text-white">
+                Vaccination Records
+            </h1>
+            <p class="text-slate-500">
+                Viewing records for
+                <span class="font-semibold text-slate-700 dark:text-slate-200">@childName</span>
+            </p>
+        </div>
+        <a asp-action="Create"
+           asp-route-childId="@childId"
+           class="btn-tefly inline-flex items-center gap-2">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Add Vaccination Record</span>
+        </a>
+    </header>
+     
+    @if (ViewBag.Children != null)
     {
-        <tr>
-            <td>@r.Vaccine.Name</td>
-            <td>@r.DateGiven</td>
-        </tr>
+        <div class="glass-card flex flex-wrap items-center gap-4 px-4 py-3">
+            <span class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                Switch child:
+            </span>
+            <form method="get" class="flex items-center gap-2">
+                @Html.DropDownList(
+                "childId",
+                        ViewBag.Children as Microsoft.AspNetCore.Mvc.Rendering.SelectList,
+                        new
+                        {
+                            @class = "tefly-input w-auto",
+                            onchange = "this.form.submit()"
+                        })
+        </form>
+    </div>
+        }
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3
+                        text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">
+            @TempData["SuccessMessage"]
+        </div>
     }
-</table>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3
+                        text-red-700 dark:bg-red-500/10">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <span class="mb-2 text-4xl">💉</span>
+            <p class="text-slate-500">No vaccination records found for @childName.</p>
+            <a asp-action="Create"
+               asp-route-childId="@childId"
+               class="mt-4 btn-tefly inline-block">
+                Add first record
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="overflow-hidden rounded-3xl border border-lavender-100/80 bg-white/60
+                        backdrop-blur-xl dark:border-lavender-300/10 dark:bg-navy-900/50">
+            <table class="w-full text-sm">
+                <thead class="border-b border-lavender-100 bg-lavender-50/50 text-start
+                                  text-xs uppercase tracking-wide text-slate-500
+                                  dark:border-lavender-300/10 dark:bg-lavender-300/5">
+                    <tr>
+                        <th class="px-4 py-3">Vaccine</th>
+                        <th class="px-4 py-3">Date Given</th>
+                        <th class="px-4 py-3">Provider</th>
+                        <th class="px-4 py-3">Status</th>
+                        <th class="px-4 py-3 text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in Model)
+                    {
+                        <tr class="border-b border-lavender-50 transition
+                                           hover:bg-lavender-50/40 dark:border-lavender-300/5
+                                           dark:hover:bg-lavender-300/5">
+
+                           
+                            <td class="px-4 py-3 font-semibold text-slate-800 dark:text-white">
+                                @(string.IsNullOrWhiteSpace(record.VaccineName)
+                                                        ? "Unknown" : record.VaccineName)
+                            </td>
+
+                            <td class="px-4 py-3">
+                                @record.DateGiven.ToString("dd MMM yyyy")
+                            </td>
+
+                           
+                            <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                                @(string.IsNullOrWhiteSpace(record.ProviderName)
+                                                        ? "N/A" : record.ProviderName)
+                            </td>
+
+                            <td class="px-4 py-3">
+                                @{
+                                    var badgeClass = record.Status switch
+                                    {
+                                        "Completed" => "badge-done",
+                                        "Pending" => "badge-upcoming",
+                                        "Missed" => "badge-due",
+                                        "Overdue" => "badge-due",
+                                        _ => "badge-upcoming"
+                                    };
+                                }
+                                <span class="@badgeClass">@record.Status</span>
+                            </td>
+
+                            <td class="px-4 py-3 text-end">
+                                <form asp-action="Delete"
+                                      method="post"
+                                      onsubmit="return confirm('Delete this vaccination record?')"
+                                      class="inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@record.RecordID" />
+                                    <input type="hidden" name="childId" value="@childId" />
+                                    <button type="submit"
+                                            class="inline-flex items-center gap-1
+                                                           text-xs text-red-500 hover:underline">
+                                        <svg class="h-3 w-3" fill="none" stroke="currentColor"
+                                             viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862
+                                                             a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6
+                                                             m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>

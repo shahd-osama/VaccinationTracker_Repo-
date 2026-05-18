@@ -1,0 +1,82 @@
+﻿@using VaccinationTracker.ViewModels
+@model IEnumerable<ComplaintViewModel>
+@{
+    ViewData["Title"] = "Manage Complaints";
+}
+
+<div class="space-y-6">
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-800 dark:text-white">Manage Complaints</h1>
+            <p class="text-slate-500">View, update status, and resolve user complaints</p>
+        </div>
+    </header>
+
+    @if (TempData["AdminSuccess"] != null)
+    {
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800">@TempData["AdminSuccess"]</div>
+    }
+
+    <form method="get" class="glass-card flex flex-wrap gap-3 p-4">
+        <div class="flex-1 min-w-[200px]">
+            <label class="tefly-label">Search</label>
+            <input type="search" name="search" value="@ViewBag.Search" class="tefly-input w-full" placeholder="Description or email..." />
+        </div>
+        <div class="w-40">
+            <label class="tefly-label">Status</label>
+            <select name="status" class="tefly-input w-full">
+                <option value="">All</option>
+                <option value="Open" selected="@(ViewBag.StatusFilter == "Open")">Open</option>
+                <option value="InProgress" selected="@(ViewBag.StatusFilter == "InProgress")">In Progress</option>
+                <option value="Resolved" selected="@(ViewBag.StatusFilter == "Resolved")">Resolved</option>
+            </select>
+        </div>
+        <button type="submit" class="btn-tefly-outline self-end">Filter</button>
+    </form>
+
+    <div class="overflow-hidden rounded-3xl border border-lavender-100/80 bg-white/60 backdrop-blur-xl dark:border-lavender-300/10 dark:bg-navy-900/50">
+        <table class="w-full text-sm">
+            <thead class="border-b border-lavender-100 bg-lavender-50/50 text-start text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                    <th class="px-4 py-3">ID</th>
+                    <th class="px-4 py-3">User</th>
+                    <th class="px-4 py-3">Description</th>
+                    <th class="px-4 py-3">Date</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3 text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr class="border-b border-lavender-50 transition hover:bg-lavender-50/40">
+                        <td class="px-4 py-3 font-mono text-xs">#@c.ComplaintID</td>
+                        <td class="px-4 py-3">@c.UserName </td>
+                        <td class="px-4 py-3 max-w-xs truncate">@c.Description</td>
+                        <td class="px-4 py-3">@c.Date.ToString("dd MMM yyyy")</td>
+                        <td class="px-4 py-3">
+                            <form asp-action="UpdateStatus" method="post" class="flex items-center gap-1">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@c.ComplaintID" />
+                                <select name="status" class="text-xs rounded border-lavender-200 bg-transparent px-2 py-1">
+                                    <option value="Open" selected="@(c.Status == "Open")">Open</option>
+                                    <option value="InProgress" selected="@(c.Status == "InProgress")">In Progress</option>
+                                    <option value="Resolved" selected="@(c.Status == "Resolved")">Resolved</option>
+                                </select>
+                                <button type="submit" class="text-lavender-500 hover:underline text-xs">Save</button>
+                            </form>
+                        </td>
+                        <td class="px-4 py-3 text-end">
+                            <form asp-action="Delete" method="post" onsubmit="return confirm('Delete this complaint?')">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@c.ComplaintID" />
+                                <button type="submit" class="text-red-500 hover:underline text-xs">Delete</button>
+                            </form>
+                            <a asp-action="Edit" asp-route-id="@c.ComplaintID" class="text-lavender-500 hover:underline text-xs me-2">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

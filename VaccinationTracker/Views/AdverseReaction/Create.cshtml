@@ -1,0 +1,97 @@
+﻿@using VaccinationTracker.ViewModels
+@model AdverseReactionViewModel
+
+@{
+    ViewData["Title"] = "Report Adverse Reaction";
+}
+
+<h2><i class="fas fa-exclamation-triangle"></i> Report Adverse Reaction for @ViewBag.ChildName</h2>
+<div class="mx-auto max-w-2xl">
+
+    <div class="glass-card p-6 sm:p-8">
+
+        <h1 class="mb-2 text-2xl font-bold text-slate-800 dark:text-white">
+            Report Adverse Reaction
+        </h1>
+
+        <p class="mb-6 text-slate-500">
+            Submit any side effects noticed after vaccination.
+        </p>
+
+        <form asp-action="Create" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="ChildID" />
+
+            <div class="space-y-5">
+
+                <div>
+                    <label class="tefly-label">Vaccine</label>
+
+                    <select asp-for="VaccineID"
+                            asp-items="ViewBag.Vaccines"
+                            class="tefly-input w-full">
+
+                        <option value="">
+                            -- Select Vaccine --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="VaccineID"
+                          class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label class="tefly-label">
+                        Reaction Date
+                    </label>
+
+                    <input asp-for="Date"
+                           type="date"
+                           class="tefly-input w-full" />
+
+                    <span asp-validation-for="Date"
+                          class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label class="tefly-label">
+                        Description
+                    </label>
+
+                    <textarea asp-for="Description"
+                              rows="5"
+                              class="tefly-input w-full"
+                              placeholder="Describe the reaction..."></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-xs text-red-500"></span>
+                </div>
+
+            </div>
+
+            <div class="mt-8 flex gap-3">
+
+                <button type="submit"
+                        class="btn-tefly">
+                    Submit Report
+                </button>
+
+                <a asp-action="ByChild"
+                   asp-route-childId="@Model.ChildID"
+                   class="btn-tefly-outline">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

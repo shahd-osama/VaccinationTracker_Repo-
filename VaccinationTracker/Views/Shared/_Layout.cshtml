@@ -1,76 +1,177 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using Microsoft.AspNetCore.Identity
+@using VaccinationTracker.DAL.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var isAuthLayout = ViewData["LayoutMode"]?.ToString() == "auth";
+    var hideFooter = ViewData["HideFooter"] as bool? ?? isAuthLayout;
+    var userName = SignInManager.IsSignedIn(User) ? (UserManager.GetUserName(User) ?? "User") : "";
+    var userInitials = string.IsNullOrWhiteSpace(userName) ? "?" :
+        string.Concat(userName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])));
+    var notificationCount = ViewData["NotificationCount"] as int? ?? 3;
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="h-full">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - VaccinationTracker</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <title>@ViewData["Title"] - Tefly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Production: run `npm run build:css` and swap CDN for ~/css/tefly.min.css -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="~/js/tailwind-config.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="~/css/tefly-components.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/VaccinationTracker.styles.css" asp-append-version="true" />
+    <script>
+        (function () {
+            var t = localStorage.getItem('tefly-theme');
+            if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches))
+                document.documentElement.classList.add('dark');
+        })();
+    </script>
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">VaccinationTracker</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+<body class="flex min-h-full flex-col" x-data="{ mobileOpen: false, moreOpen: false, profileOpen: false }" @@click.outside="moreOpen = false; profileOpen = false">
+
+@if (!isAuthLayout)
+{
+    <header class="sticky top-0 z-50 border-b border-white/40 bg-white/75 backdrop-blur-xl dark:border-lavender-300/10 dark:bg-navy-950/85">
+        <nav class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            <a asp-controller="Home" asp-action="Index" class="group flex shrink-0 items-center gap-2.5">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent-gradient text-lg shadow-md transition-transform duration-300 group-hover:scale-105">💉</span>
+                <span class="hidden text-xl font-extrabold tracking-tight text-gradient-brand sm:block" data-i18n="brand">Tefly</span>
+            </a>
+
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <div class="hidden flex-1 items-center gap-1 lg:flex" aria-label="Main">
+                    <a asp-area=""  asp-controller="Home" asp-action="Index" class="nav-pill @(currentController == "Home" ? "nav-pill-active" : "")" data-i18n="nav.dashboard">Dashboard</a>
+                    <a  asp-area="" asp-controller="VaccinationRecord" asp-action="ByChild" class="nav-pill @(currentController == "VaccinationRecord" ? "nav-pill-active" : "")" data-i18n="nav.vaccinations">Vaccinations</a>
+                    <a  asp-area="" asp-controller="Appointment" asp-action="ByChild" class="nav-pill @(currentController == "Appointment" ? "nav-pill-active" : "")" data-i18n="nav.appointments">Appointments</a>
+                    <a  asp-area="" asp-controller="Child" asp-action="Index" class="nav-pill @(currentController == "Child" ? "nav-pill-active" : "")" data-i18n="nav.children">Children</a>
+                    <a  asp-area="" asp-controller="AdverseReaction" asp-action="ByChild" class="nav-pill opacity-60" data-i18n="nav.reports">Reports</a>
                 </div>
+
+                <div class="hidden lg:block" aria-label="More">
+                    <div class="relative">
+                        <button type="button" @@click.stop="moreOpen = !moreOpen" class="icon-btn" aria-haspopup="true" :aria-expanded="moreOpen">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zm0 4a2 2 0 110-4 2 2 0 010 4zm0 4a2 2 0 110-4 2 2 0 010 4z" /></svg>
+                        </button>
+                        <div x-show="moreOpen" x-transition.opacity.scale.95 class="dropdown-panel end-0" style="display:none;">
+                                <a asp-area="" asp-controller="HealthcareProvider" asp-action="Index" class="dropdown-item" data-i18n="nav.healthCenters">Health Centers</a>
+                            <a  asp-area="" asp-controller="AdverseReaction" asp-action="ByChild" class="dropdown-item" data-i18n="nav.sideEffects">Side Effects</a>
+                            <a  asp-area="" asp-controller="Awareness" asp-action="Index" class="dropdown-item" data-i18n="nav.awareness">Awareness</a>
+                            <a  asp-area="" asp-controller="Complaint" asp-action="Index" class="dropdown-item" data-i18n="nav.complaints">Complaints</a>
+                            @if (User.IsInRole("Admin") || User.IsInRole("HealthcareProvider"))
+                            {
+                                <div class="my-1 h-px bg-lavender-100 dark:bg-lavender-300/10"></div>
+                                <a asp-area="Admin" asp-controller="Vaccine" asp-action="Index" class="dropdown-item" data-i18n="nav.vaccinesAdmin">Vaccines (Admin)</a>  
+                                @* <a asp-area="" asp-controller="HealthcareProvider" asp-action="Index" class="dropdown-item" data-i18n="nav.manageProviders">Manage Providers</a> *@
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="ms-auto flex items-center gap-2 sm:gap-3">
+                <button type="button" data-lang-switch class="hidden items-center gap-1.5 rounded-full border border-lavender-200/80 bg-white/70 px-3 py-1.5 text-xs font-semibold text-slate-600 backdrop-blur-md transition-all duration-300 hover:border-lavender-300 sm:inline-flex dark:border-lavender-300/20 dark:bg-navy-800/80 dark:text-slate-200">
+                    <span>🌐</span><span data-lang-label>EN</span>
+                </button>
+                <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+                    <svg data-icon="sun" class="h-5 w-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2M5.64 5.64l1.41 1.41m10.1 10.1l1.41 1.41M3 12h2m14 0h2M5.64 18.36l1.41-1.41m10.1-10.1l1.41-1.41M12 8a4 4 0 100 8 4 4 0 000-8z" /></svg>
+                    <svg data-icon="moon" class="hidden h-5 w-5 text-lavender-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+                </button>
+
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <a asp-controller="Notification" asp-action="Index" class="icon-btn relative" data-i18n-aria="notifications.title">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4.5-5.8V4a1.5 1.5 0 00-3 0v1.2A6 6 0 006 11v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                        @if (notificationCount > 0) { <span class="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-pink-500 px-1 text-[10px] font-bold text-white">@notificationCount</span> }
+                    </a>
+
+                    <div class="relative">
+                        <button type="button" @@click.stop="profileOpen = !profileOpen" class="flex items-center gap-2 rounded-full border border-lavender-200/60 bg-white/60 py-1 pe-2 ps-1 backdrop-blur-md transition-all duration-300 hover:border-lavender-300 dark:border-lavender-300/20 dark:bg-navy-800/70">
+                            <span class="relative">
+                                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-accent-gradient text-sm font-bold text-navy-950">@userInitials</span>
+                                <span class="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-400 dark:border-navy-900"></span>
+                            </span>
+                            <span class="hidden max-w-[120px] truncate text-sm font-semibold text-slate-700 dark:text-slate-200 md:block">@userName</span>
+                        </button>
+                        <div x-show="profileOpen" x-transition.opacity.scale.95 class="dropdown-panel end-0 w-64" style="display:none;">
+                            <div class="mb-2 rounded-2xl bg-lavender-50/80 px-3 py-2.5 dark:bg-lavender-300/10">
+                                <p class="text-sm font-bold text-slate-800 dark:text-white">@userName</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Parent account</p>
+                            </div>
+                                <a asp-controller="Account" asp-action="Profile" class="dropdown-item"><span data-i18n="profile.viewProfile">View Profile</span></a>
+                                <a asp-controller="Account" asp-action="Profile" class="dropdown-item"><span data-i18n="profile.editPersonal">Edit Personal Information</span></a>
+                            <a asp-controller="Child" asp-action="Index" class="dropdown-item"><span data-i18n="profile.myChildren">My Children</span></a>
+                            <div class="my-1 h-px bg-lavender-100 dark:bg-lavender-300/10"></div>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="w-full">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="dropdown-item w-full text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10"><span data-i18n="profile.logout">Logout</span></button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <button type="button" class="icon-btn lg:hidden" @@click="mobileOpen = !mobileOpen" aria-label="Menu">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn-tefly-outline text-sm" data-i18n="auth.login">Login</a>
+                    <a asp-controller="Account" asp-action="Register" class="btn-tefly text-sm" data-i18n="auth.register">Register</a>
+                }
             </div>
         </nav>
+
+        @if (SignInManager.IsSignedIn(User))
+        {
+            <div x-show="mobileOpen" x-transition class="border-t border-lavender-100/80 bg-white/90 px-4 py-3 backdrop-blur-xl dark:border-lavender-300/10 dark:bg-navy-900/95 lg:hidden" style="display:none;">
+                <div class="flex flex-col gap-1">
+                    <a asp-controller="Home" asp-action="Index" class="nav-pill" data-i18n="nav.dashboard">Dashboard</a>
+                    <a asp-controller="VaccinationRecord" asp-action="ByChild" class="nav-pill" data-i18n="nav.vaccinations">Vaccinations</a>
+                    <a asp-controller="Appointment" asp-action="ByChild" class="nav-pill" data-i18n="nav.appointments">Appointments</a>
+                    <a asp-controller="Child" asp-action="Index" class="nav-pill" data-i18n="nav.children">Children</a>
+                    <a asp-controller="Notification" asp-action="Index" class="nav-pill" data-i18n="notifications.title">Notifications</a>
+                    <button type="button" data-lang-switch class="nav-pill text-start">🌐 <span data-lang-label>EN</span></button>
+                </div>
+            </div>
+        }
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+}
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - VaccinationTracker - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
+<main id="main-content" class="@(isAuthLayout ? "flex-1" : "mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8")" role="main">
+    @RenderBody()
+</main>
+
+@if (!hideFooter && !isAuthLayout)
+{
+    <footer class="mt-auto border-t border-white/40 bg-white/50 py-6 backdrop-blur-md dark:border-lavender-300/10 dark:bg-navy-950/60">
+        <p class="text-center text-sm text-slate-500 dark:text-slate-400" data-i18n="footer.copyright">© 2026 Tefly — Centralized Pediatric Health Platform</p>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
-    <form asp-controller="Account" asp-action="Logout" method="post">
-        <button type="submit">Logout</button>
-    </form>
-    @* <ul class="navbar-nav">
+}
 
-        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
-
-        <li><a asp-controller="Child" asp-action="Index">Children</a></li>
-
-        <li><a asp-controller="Vaccine" asp-action="Index">Vaccines</a></li>
-
-        <li><a asp-controller="Appointment" asp-action="ByChild">Appointments</a></li>
-
-        <li><a asp-controller="VaccinationRecord" asp-action="ByChild">Records</a></li>
-
-        <li><a asp-controller="HealthcareProvider" asp-action="Index">Providers</a></li>
-
-        <li><a asp-controller="AdverseReaction" asp-action="ByChild">Reactions</a></li>
-
-        <li><a asp-controller="Awareness" asp-action="Index">Awareness</a></li>
-
-        <li><a asp-controller="Complaint" asp-action="Index">Complaints</a></li>
-
-        <li><a asp-controller="Notification" asp-action="Index">Notifications</a></li>
-
-    </ul> *@
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+<script src="~/js/tefly-i18n.js" asp-append-version="true"></script>
+<script src="~/js/tefly-app.js" asp-append-version="true"></script>
+<script>
+    document.addEventListener('tefly:lang-changed', function (e) {
+        document.querySelectorAll('[data-lang-label]').forEach(function (el) {
+            el.textContent = e.detail.lang === 'ar' ? 'EN' : 'ع';
+        });
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+        var lang = localStorage.getItem('tefly-lang') || 'en';
+        document.querySelectorAll('[data-lang-label]').forEach(function (el) {
+            el.textContent = lang === 'ar' ? 'EN' : 'ع';
+        });
+    });
+</script>
+@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+

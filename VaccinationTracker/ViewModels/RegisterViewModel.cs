@@ -36,5 +36,12 @@ namespace VaccinationTracker.ViewModels
         [Compare(nameof(Password), ErrorMessage = "Passwords do not match.")]
         [Display(Name = "Confirm Password")]
         public string ConfirmPassword { get; set; } = string.Empty;
+
+        [Display(Name = "First Child's Name (optional)")]
+        public string? FirstChildName { get; set; }
+
+        [Range(0, 18, ErrorMessage = "Age must be between 0 and 18.")]
+        [Display(Name = "First Child's Age (optional)")]
+        public int? FirstChildAge { get; set; }
     }
 }

@@ -7,13 +7,13 @@ namespace VaccinationTracker.DAL.Repositories
 {
     public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
-        protected readonly AppDbContext _ctx;
-        protected readonly DbSet<T> _set;
-
-        public GenericRepository(AppDbContext ctx)
+         private readonly AppDbContext _context;
+        private readonly DbSet<T> _set;
+ 
+        public GenericRepository(AppDbContext context)
         {
-            _ctx = ctx;
-            _set = ctx.Set<T>();
+            _context = context;
+            _set = context.Set<T>();
         }
 
         public async Task<IEnumerable<T>> GetAllAsync()
@@ -33,5 +33,8 @@ namespace VaccinationTracker.DAL.Repositories
 
         public void Delete(T entity)
             => _set.Remove(entity);
+
+        public async Task SaveAsync()
+            => await _context.SaveChangesAsync();
     }
 }

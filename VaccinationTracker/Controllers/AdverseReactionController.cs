@@ -1,9 +1,11 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using VaccinationTracker.BLL.DTOs;
 using VaccinationTracker.BLL.Services.Interfaces;
+using VaccinationTracker.DAL.Models;
 using VaccinationTracker.ViewModels;
 
 namespace VaccinationTracker.Controllers
@@ -14,40 +16,73 @@ namespace VaccinationTracker.Controllers
         private readonly IAdverseReactionService _service;
         private readonly IChildService _childService;
         private readonly IVaccineService _vaccineService;
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly IMapper _mapper;
 
         public AdverseReactionController(
             IAdverseReactionService service,
             IChildService childService,
             IVaccineService vaccineService,
+            UserManager<ApplicationUser> userManager,
             IMapper mapper)
         {
             _service = service;
             _childService = childService;
             _vaccineService = vaccineService;
+            _userManager = userManager;
             _mapper = mapper;
         }
 
-        // GET: /AdverseReaction/ByChild?childId=1
-        public async Task<IActionResult> ByChild(int childId)
+        // GET: /AdverseReaction/ByChild?childId=5 (اختياري)
+        public async Task<IActionResult> ByChild(int? childId)
         {
-            var data = await _service.GetByChildAsync(childId);
-            ViewBag.ChildID = childId;
+            if (User.IsInRole("Admin"))
+                return RedirectToAction(
+                    "Index",
+                    "AdverseReactions",
+                    new { area = "Admin" });
 
+            var userId = _userManager.GetUserId(User);
+            var children = await _childService.GetByParentAsync(userId);
+
+            if (children == null || !children.Any())
+            {
+                TempData["Error"] = "You don't have any children. Please add a child first.";
+                return RedirectToAction("Index", "Child");
+            }
+
+            // إذا لم يتم إعطاء childId، خذ أول طفل
+            int selectedChildId = childId ?? children.First().ChildID;
+            var child = children.FirstOrDefault(c => c.ChildID == selectedChildId);
+            if (child == null)
+            {
+                // إذا أعطى childId لا يخصه، استخدم أول طفل
+                selectedChildId = children.First().ChildID;
+            }
+
+            var data = await _service.GetByChildAsync(selectedChildId);
+            ViewBag.ChildID = selectedChildId;
+            ViewBag.Children = new SelectList(children, "ChildID", "Name", selectedChildId);
             return View(_mapper.Map<IEnumerable<AdverseReactionViewModel>>(data));
         }
 
         // GET: Create
         public async Task<IActionResult> Create(int childId)
         {
+            // تحقق من صحة الطفل وصلاحية المستخدم
+            var userId = _userManager.GetUserId(User);
+            var children = await _childService.GetByParentAsync(userId);
+            if (!children.Any(c => c.ChildID == childId))
+            {
+                return RedirectToAction("ByChild");
+            }
+
             var vaccines = await _vaccineService.GetAllAsync();
-
             ViewBag.Vaccines = new SelectList(vaccines, "VaccineID", "Name");
-            ViewBag.ChildID = childId;
-
             return View(new AdverseReactionViewModel
             {
-                ChildID = childId
+                ChildID = childId,
+                Date = DateOnly.FromDateTime(DateTime.Today)
             });
         }
 
@@ -56,32 +91,39 @@ namespace VaccinationTracker.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(AdverseReactionViewModel vm)
         {
-            if (!ModelState.IsValid)
+            // التحقق من وجود الطفل وصلاحية المستخدم
+            var userId = _userManager.GetUserId(User);
+            var children = await _childService.GetByParentAsync(userId);
+            if (!children.Any(c => c.ChildID == vm.ChildID))
             {
-                var vaccines = await _vaccineService.GetAllAsync();
-                ViewBag.Vaccines = new SelectList(vaccines, "VaccineID", "Name");
-
+                ModelState.AddModelError("", "Invalid child selected.");
+                await LoadViewBags();
                 return View(vm);
             }
-         
 
-            await _service.CreateAsync(_mapper.Map<AdverseReactionDto>(vm));
+            if (!ModelState.IsValid)
+            {
+                await LoadViewBags();
+                return View(vm);
+            }
 
+            // تعيين التاريخ إذا لم يتم تعيينه
+            if (vm.Date == default)
+                vm.Date = DateOnly.FromDateTime(DateTime.Today);
+
+            var dto = _mapper.Map<AdverseReactionDto>(vm);
+            await _service.CreateAsync(dto);
             TempData["Success"] = "Reaction reported successfully.";
-
             return RedirectToAction(nameof(ByChild), new { childId = vm.ChildID });
         }
 
         // DELETE
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(int id, int childId)
+      
+
+        private async Task LoadViewBags()
         {
-            await _service.DeleteAsync(id);
-
-            TempData["Success"] = "Reaction deleted.";
-
-            return RedirectToAction(nameof(ByChild), new { childId });
+            var vaccines = await _vaccineService.GetAllAsync();
+            ViewBag.Vaccines = new SelectList(vaccines, "VaccineID", "Name");
         }
     }
 }

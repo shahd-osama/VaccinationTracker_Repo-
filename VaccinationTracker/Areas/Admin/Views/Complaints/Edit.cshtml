@@ -1,0 +1,54 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@using VaccinationTracker.ViewModels
+@model ComplaintViewModel
+@{
+    ViewData["Title"] = "Edit Complaint";
+}
+
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500">Manage Complaints</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">Edit Complaint #@Model.ComplaintID</span>
+    </nav>
+
+    <div class="glass-card p-6 sm:p-8">
+        <h1 class="mb-2 text-2xl font-bold text-slate-800 dark:text-white">Edit Complaint</h1>
+        <p class="mb-6 text-slate-500">User: <span class="font-semibold">@Model.UserName</span> | Date: @Model.Date.ToString("dd MMM yyyy")</p>
+
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="ComplaintID" />
+
+            <div class="space-y-4">
+                <div>
+                    <label asp-for="Description" class="tefly-label">Description</label>
+                    <textarea asp-for="Description" rows="6" class="tefly-input w-full"></textarea>
+                    <span asp-validation-for="Description" class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Status" class="tefly-label">Status</label>
+                    <select asp-for="Status" class="tefly-input w-full">
+                        <option value="Open">Open</option>
+                        <option value="InProgress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+                <button type="submit" class="btn-tefly">Save Changes</button>
+                <a asp-action="Index" class="btn-tefly-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

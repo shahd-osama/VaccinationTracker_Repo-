@@ -15,12 +15,13 @@ namespace VaccinationTracker.Controllers
         private readonly IChildService _childService;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IMapper _mapper;
-
-        public ChildController(IChildService childService, UserManager<ApplicationUser> userManager, IMapper mapper)
+        private readonly INotificationService _notificationService;
+        public ChildController(IChildService childService, UserManager<ApplicationUser> userManager, IMapper mapper , INotificationService notificationService)
         {
             _childService = childService;
             _userManager = userManager;
             _mapper = mapper;
+            _notificationService = notificationService;
         }
 
         public async Task<IActionResult> Index()
@@ -43,6 +44,15 @@ namespace VaccinationTracker.Controllers
             dto.UserID = user!.Id;
 
             await _childService.CreateAsync(dto);
+            var notification = new NotificationDto
+            {
+                UserID = user.Id,
+                Message = $"✅ Child '{vm.Name}' has been successfully registered to TEFLY.",
+                Date = DateOnly.FromDateTime(DateTime.Today),
+                Type = "Child"
+            };
+            await _notificationService.CreateAsync(notification);
+
             TempData["Success"] = "Child profile created successfully.";
             return RedirectToAction(nameof(Index));
         }
@@ -81,7 +91,9 @@ namespace VaccinationTracker.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             await _childService.DeleteAsync(id);
+           
             TempData["Success"] = "Child profile deleted.";
+
             return RedirectToAction(nameof(Index));
         }
     }

@@ -1,43 +1,95 @@
-﻿@model VaccinationTracker.ViewModels.RegisterViewModel
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+    ViewData["LayoutMode"] = "auth";
+    ViewData["HideFooter"] = true;
+}
 
+<section class="auth-page relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden px-4 py-10" data-auth-page x-data="{ step: 1 }">
+    <div class="auth-blob auth-blob--lavender" aria-hidden="true"></div>
+    <div class="auth-blob auth-blob--pink" aria-hidden="true"></div>
 
-<h2>Register</h2>
+    <div class="relative z-10 grid w-full max-w-6xl items-start gap-10 lg:grid-cols-2">
+        <div class="hidden flex-col items-center pt-8 text-center lg:flex">
+            <partial name="_BabyMascot" />
+            <h2 class="mt-6 text-3xl font-extrabold text-gradient-brand" data-i18n="auth.registerWelcome">Join Tefly</h2>
+            <p class="mt-2 max-w-sm text-slate-600 dark:text-slate-300" data-i18n="auth.registerSubtitle">A warm, trusted home for your family's vaccination journey</p>
+        </div>
 
-<form asp-action="Register" method="post">
-    @Html.AntiForgeryToken()
+        <div class="glass-card mx-auto w-full max-w-lg p-8 sm:p-10">
+            <h1 class="text-2xl font-bold text-slate-800 dark:text-white" data-i18n="auth.register">Create account</h1>
+            <p class="mb-4 text-sm text-slate-500" data-i18n="auth.registerSteps">Step <span x-text="step"></span> of 2</p>
+            <div class="mb-6 flex gap-2">
+                <div class="h-1.5 flex-1 rounded-full bg-lavender-200 dark:bg-lavender-300/20" :class="step >= 1 && 'bg-lavender-400'"></div>
+                <div class="h-1.5 flex-1 rounded-full bg-lavender-200 dark:bg-lavender-300/20" :class="step >= 2 && 'bg-lavender-400'"></div>
+            </div>
 
-    <div asp-validation-summary="All" class="text-danger"></div>
-    <input asp-for="Name" placeholder="Full Name" />
-    <span asp-validation-for="Name"></span>
-    <br />
+            <form asp-action="Register" method="post" class="space-y-4" novalidate>
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-600 dark:bg-red-500/10"></div>
 
-    <input asp-for="Email" placeholder="Email" />
-    <span asp-validation-for="Email"></span>
-    <br />
+                <div x-show="step === 1" x-transition class="space-y-4">
+                    <div>
+                        <label asp-for="Name" class="tefly-label" data-i18n="profile.fullName">Full Name</label>
+                        <input asp-for="Name" class="tefly-input" />
+                        <span asp-validation-for="Name" class="text-sm text-red-500"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Email" class="tefly-label" data-i18n="auth.email">Email</label>
+                        <input asp-for="Email" type="email" class="tefly-input" />
+                        <span asp-validation-for="Email" class="text-sm text-red-500"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Phone" class="tefly-label" data-i18n="profile.phone">Phone</label>
+                        <input asp-for="Phone" class="tefly-input" />
+                        <span asp-validation-for="Phone" class="text-sm text-red-500"></span>
+                    </div>
+                    <button type="button" @@click="step = 2" class="btn-tefly w-full justify-center" data-i18n="auth.continue">Continue</button>
+                </div>
 
-    <input asp-for="Phone" placeholder="Phone" />
-    <span asp-validation-for="Phone"></span>
-    <br />
+                <div x-show="step === 2" x-transition class="space-y-4" style="display:none;">
+                    <div>
+                        <label asp-for="Password" class="tefly-label" data-i18n="auth.password">Password</label>
+                        <input asp-for="Password" type="password" class="tefly-input" data-password-strength />
+                        <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-lavender-100 dark:bg-navy-700">
+                            <div data-strength-bar class="h-full w-0 transition-all duration-300"></div>
+                        </div>
+                        <p class="mt-1 text-xs text-slate-500"><span data-strength-label></span></p>
+                        <span asp-validation-for="Password" class="text-sm text-red-500"></span>
+                    </div>
+                    <div>
+                        <label asp-for="ConfirmPassword" class="tefly-label" data-i18n="auth.confirmPassword">Confirm Password</label>
+                        <input asp-for="ConfirmPassword" type="password" class="tefly-input" />
+                        <span asp-validation-for="ConfirmPassword" class="text-sm text-red-500"></span>
+                    </div>
+                    <div class="rounded-2xl border border-lavender-200/60 bg-lavender-50/50 p-4 dark:border-lavender-300/15 dark:bg-lavender-300/5">
+                        <p class="mb-2 text-xs font-semibold uppercase text-lavender-500" data-i18n="auth.optionalChild">Optional — first child</p>
+                        <div class="grid gap-3 sm:grid-cols-2">
+                            <div>
+                                <label asp-for="FirstChildName" class="tefly-label" data-i18n="auth.childName">Child name</label>
+                                <input asp-for="FirstChildName" class="tefly-input" />
+                            </div>
+                            <div>
+                                <label asp-for="FirstChildAge" class="tefly-label" data-i18n="auth.childAge">Age</label>
+                                <input asp-for="FirstChildAge" type="number" min="0" max="18" class="tefly-input" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" @@click="step = 1" class="btn-tefly-outline flex-1 justify-center" data-i18n="auth.back">Back</button>
+                        <button type="submit" class="btn-tefly flex-1 justify-center" data-i18n="auth.register">Register</button>
+                    </div>
+                </div>
+            </form>
+            <p class="mt-6 text-center text-sm text-slate-500">
+                <span data-i18n="auth.haveAccount">Already have an account?</span>
+                <a asp-action="Login" class="font-semibold text-lavender-500 hover:underline" data-i18n="auth.login">Login</a>
+            </p>
+        </div>
+    </div>
+</section>
 
-    <input asp-for="NationalID" placeholder="National ID" />
-    <br />
-
-    <input asp-for="City" placeholder="City" />
-    <br />
-
-    <input asp-for="Address" placeholder="Address" />
-    <br />
-
-    <input asp-for="Age" placeholder="Age" />
-    <br />
-
-    <input asp-for="Password" type="password" placeholder="Password" />
-    <span asp-validation-for="Password" class="text-danger"></span>
-     <br />
-
-    <input asp-for="ConfirmPassword" type="password" placeholder="Confirm Password" />
-    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-     <br />
-
-    <button type="submit">Register</button>
-</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/tefly-baby.js" asp-append-version="true"></script>
+}

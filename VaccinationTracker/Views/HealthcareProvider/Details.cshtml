@@ -1,5 +1,67 @@
-﻿@using VaccinationTracker.ViewModels
 @model HealthcareProviderViewModel
+@{
+    ViewData["Title"] = Model.Name;
+    var isAdmin = User.IsInRole("Admin");
+}
 
-<h2>@Model.Name</h2>
-<p>@Model.Type</p>
+<nav class="mb-6 text-sm text-slate-500">
+    <a asp-action="Index" class="hover:text-lavender-500" data-i18n="providers.directoryTitle">Health Centers</a>
+    <span class="mx-2">/</span>
+    <span class="text-slate-700 dark:text-slate-200">@Model.Name</span>
+</nav>
+
+<article class="glass-card overflow-hidden">
+    <div class="bg-accent-gradient px-6 py-8 sm:px-10">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <span class="badge-upcoming mb-2">@(Model.Type ?? "Provider")</span>
+                <h1 class="text-3xl font-extrabold text-navy-950">@Model.Name</h1>
+                @if (!string.IsNullOrWhiteSpace(Model.Specialties))
+                {
+                    <p class="mt-2 text-navy-900/80">@Model.Specialties</p>
+                }
+            </div>
+            <div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/40 text-4xl backdrop-blur">🏥</div>
+        </div>
+    </div>
+
+    <div class="grid gap-6 p-6 sm:grid-cols-2 sm:p-10">
+        <section>
+            <h2 class="mb-3 text-sm font-bold uppercase tracking-wide text-lavender-500" data-i18n="providers.contact">Contact</h2>
+            <ul class="space-y-2 text-slate-700 dark:text-slate-200">
+                @if (!string.IsNullOrWhiteSpace(Model.Phone))
+                {
+                    <li>📞 <a href="tel:@Model.Phone" class="hover:text-lavender-500">@Model.Phone</a></li>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Email))
+                {
+                    <li>✉️ <a href="mailto:@Model.Email" class="hover:text-lavender-500">@Model.Email</a></li>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Location))
+                {
+                    <li>📍 @Model.Location</li>
+                }
+            </ul>
+        </section>
+        <section>
+            <h2 class="mb-3 text-sm font-bold uppercase tracking-wide text-lavender-500" data-i18n="providers.hours">Hours</h2>
+            <p class="text-slate-700 dark:text-slate-200">@(Model.WorkingHours ?? "Contact provider for schedule")</p>
+        </section>
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <section class="sm:col-span-2">
+                <h2 class="mb-3 text-sm font-bold uppercase tracking-wide text-lavender-500" data-i18n="providers.about">About</h2>
+                <p class="leading-relaxed text-slate-600 dark:text-slate-300">@Model.Description</p>
+            </section>
+        }
+    </div>
+
+    <footer class="flex flex-wrap gap-3 border-t border-lavender-100 px-6 py-4 dark:border-lavender-300/10 sm:px-10">
+        <a asp-controller="Appointment" asp-action="Book" class="btn-tefly" data-i18n="dashboard.bookAppointment">Book appointment</a>
+        <a asp-action="Index" class="btn-tefly-outline" data-i18n="providers.back">Back to list</a>
+        @if (isAdmin)
+        {
+            <a asp-area="Admin" asp-controller="HealthcareProviders" asp-action="Index" class="btn-tefly-outline ms-auto" data-i18n="nav.manageProviders">Manage (Admin)</a>
+        }
+    </footer>
+</article>

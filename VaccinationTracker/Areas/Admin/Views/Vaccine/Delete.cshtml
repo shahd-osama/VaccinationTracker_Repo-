@@ -1,0 +1,54 @@
+﻿@using VaccinationTracker.ViewModels
+@model VaccineViewModel
+@{
+    ViewData["Title"] = "Delete Vaccine";
+}
+
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500">Vaccines</a>
+        <span class="mx-2">/</span>
+        <a asp-action="Details" asp-route-id="@Model.VaccineID" class="hover:text-lavender-500">@Model.Name</a>
+        <span class="mx-2">/</span>
+        <span class="text-red-600">Delete</span>
+    </nav>
+
+    <div class="glass-card overflow-hidden border-red-200 dark:border-red-500/30">
+        <div class="bg-red-50 px-6 py-4 dark:bg-red-950/20">
+            <div class="flex items-center gap-3">
+                <svg class="h-8 w-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                <h1 class="text-xl font-bold text-red-700 dark:text-red-300">Warning! This action cannot be undone.</h1>
+            </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+            <p class="mb-4 text-slate-600 dark:text-slate-300">Are you sure you want to delete the following vaccine?</p>
+
+            <dl class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                    <dt class="text-sm font-semibold text-slate-500">Name</dt>
+                    <dd class="text-slate-800 dark:text-white">@Model.Name</dd>
+                </div>
+                <div>
+                    <dt class="text-sm font-semibold text-slate-500">Recommended Age</dt>
+                    <dd class="text-slate-800 dark:text-white">@Model.RecommendedAge</dd>
+                </div>
+                <div class="sm:col-span-2">
+                    <dt class="text-sm font-semibold text-slate-500">Description</dt>
+                    <dd class="text-slate-800 dark:text-white">@Model.Description</dd>
+                </div>
+                <div class="sm:col-span-2">
+                    <dt class="text-sm font-semibold text-slate-500">Dosage Info</dt>
+                    <dd class="text-slate-800 dark:text-white">@Model.DosageInfo</dd>
+                </div>
+            </dl>
+
+            <form asp-action="Delete" method="post" class="mt-6 flex flex-wrap gap-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="VaccineID" />
+                <button type="submit" class="rounded-2xl bg-red-500 px-5 py-2.5 font-semibold text-white hover:bg-red-600">Confirm Delete</button>
+                <a asp-action="Index" class="btn-tefly-outline">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

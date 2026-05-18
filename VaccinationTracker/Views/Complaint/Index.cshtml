@@ -1,22 +1,64 @@
 ﻿@using VaccinationTracker.ViewModels
 @model IEnumerable<ComplaintViewModel>
-
-<h2>My Complaints</h2>
-
-<a asp-action="Submit" class="btn btn-primary mb-3">
-    Submit New Complaint
-</a>
-
-@if (Model == null || !Model.Any())
-{
-    <p>No complaints found.</p>
+@{
+    ViewData["Title"] = "My Complaints";
 }
-else
-{
-    foreach (var c in Model)
+
+<div class="space-y-6">
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-800 dark:text-white" data-i18n="complaints.title">My Complaints</h1>
+            <p class="text-slate-500" data-i18n="complaints.subtitle">Track and manage your support requests</p>
+        </div>
+        <a asp-action="Submit" class="btn-tefly inline-flex items-center gap-2">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+            <span data-i18n="complaints.submitNew">Submit New Complaint</span>
+        </a>
+    </header>
+
+    @if (TempData["SuccessMessage"] != null)
     {
-        <div class="border p-2 mb-2">
-            <p>@c.Description</p>
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-red-700 dark:bg-red-500/10">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <span class="mb-2 text-4xl">📝</span>
+            <p data-i18n="complaints.noComplaints">No complaints submitted yet.</p>
+            <a asp-action="Submit" class="mt-4 inline-block btn-tefly" data-i18n="complaints.submitFirst">Submit your first complaint</a>
         </div>
     }
-}
+    else
+    {
+        <div class="grid gap-4">
+            @foreach (var complaint in Model)
+            {
+                <article class="glass-card p-5 transition hover:shadow-md">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-lavender-100 text-lg dark:bg-lavender-300/15">
+                                @(complaint.Status == "Open" ? "🟡" : (complaint.Status == "InProgress" ? "🔵" : "✅"))
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500">@complaint.Date.ToString("dd MMM yyyy")</p>
+                                <p class="font-semibold text-slate-800 dark:text-white">ID: @complaint.ComplaintID</p>
+                            </div>
+                        </div>
+                        <span class="rounded-full px-2.5 py-0.5 text-xs font-medium
+                                    @(complaint.Status == "Open" ? "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300" :
+                                                            (complaint.Status == "InProgress" ? "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300" :
+                                                            "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300"))">
+                            @complaint.Status
+                        </span>
+                    </div>
+                    <p class="mt-3 text-slate-700 dark:text-slate-200">@complaint.Description</p>
+                </article>
+            }
+        </div>
+    }
+</div>
