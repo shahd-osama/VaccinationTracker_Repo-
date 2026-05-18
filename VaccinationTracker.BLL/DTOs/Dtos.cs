@@ -62,6 +62,10 @@
         public string? Type { get; set; }
         public string? Location { get; set; }
         public string? Phone { get; set; }
+        public string? Email { get; set; }
+        public string? Specialties { get; set; }
+        public string? Description { get; set; }
+        public string? WorkingHours { get; set; }
     }
 
     // ── Appointment ────────────────────────────────────────────
@@ -134,7 +138,7 @@
         public string UserID { get; set; } = string.Empty;
         public string? Description { get; set; }
         public string Status { get; set; } = "Open";
-        public DateOnly Date { get; set; }
+        public DateTime Date { get; set; }
     }
 
     // ── Awareness ──────────────────────────────────────────────

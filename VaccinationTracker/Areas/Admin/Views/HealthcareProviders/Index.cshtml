@@ -1,0 +1,151 @@
+@model IEnumerable<HealthcareProviderViewModel>
+@{
+    ViewData["Title"] = "Manage Healthcare Providers";
+    var types = ViewBag.Types as List<string> ?? new List<string>();
+}
+
+<div x-data="providerAdmin()" class="space-y-6">
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-800 dark:text-white" data-i18n="admin.providersTitle">Healthcare Providers</h1>
+            <p class="text-slate-500" data-i18n="admin.providersSubtitle">Add, edit, and manage provider directory</p>
+        </div>
+        <button type="button" @@click="openCreate()" class="btn-tefly">
+            <span data-i18n="admin.addProvider">Add provider</span>
+        </button>
+    </header>
+
+    @if (TempData["AdminSuccess"] != null)
+    {
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">@TempData["AdminSuccess"]</div>
+    }
+    @if (TempData["AdminError"] != null)
+    {
+        <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-red-700 dark:bg-red-500/10">@TempData["AdminError"]</div>
+    }
+
+    <form method="get" class="glass-card flex flex-wrap items-end gap-3 p-4">
+        <div class="min-w-[200px] flex-1">
+            <label class="tefly-label" data-i18n="admin.search">Search</label>
+            <input type="search" name="q" value="@ViewBag.Search" class="tefly-input" placeholder="Name, location…" />
+        </div>
+        <div class="w-40">
+            <label class="tefly-label" data-i18n="admin.type">Type</label>
+            <select name="type" class="tefly-input">
+                <option value="">All</option>
+                @foreach (var t in types)
+                {
+                    <option value="@t" selected="@(ViewBag.TypeFilter as string == t)">@t</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn-tefly-outline" data-i18n="admin.filter">Filter</button>
+    </form>
+
+    <div class="hidden overflow-hidden rounded-3xl border border-lavender-100/80 bg-white/60 backdrop-blur-xl dark:border-lavender-300/10 dark:bg-navy-900/50 md:block">
+        <table class="w-full text-sm">
+            <thead class="border-b border-lavender-100 bg-lavender-50/50 text-start text-xs uppercase tracking-wide text-slate-500 dark:border-lavender-300/10 dark:bg-lavender-300/5">
+                <tr>
+                    <th class="px-4 py-3" data-i18n="admin.colName">Name</th>
+                    <th class="px-4 py-3" data-i18n="admin.colType">Type</th>
+                    <th class="px-4 py-3" data-i18n="admin.colLocation">Location</th>
+                    <th class="px-4 py-3" data-i18n="admin.colPhone">Phone</th>
+                    <th class="px-4 py-3 text-end" data-i18n="admin.colActions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr class="border-b border-lavender-50 transition hover:bg-lavender-50/40 dark:border-lavender-300/5 dark:hover:bg-lavender-300/5">
+                        <td class="px-4 py-3 font-semibold text-slate-800 dark:text-white">@p.Name</td>
+                        <td class="px-4 py-3">@p.Type</td>
+                        <td class="px-4 py-3">@p.Location</td>
+                        <td class="px-4 py-3">@p.Phone</td>
+                        <td class="px-4 py-3 text-end">
+                            <button type="button" class="text-lavender-500 hover:underline" @@click='openEdit(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(p)))'>Edit</button>
+                            <button type="button" class="ms-3 text-red-500 hover:underline" @@click="confirmDelete(@p.ProviderID, '@p.Name.Replace("'", "\\'")')">Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid gap-4 md:hidden">
+        @foreach (var p in Model)
+        {
+            <article class="glass-card p-4">
+                <h3 class="font-bold text-slate-800 dark:text-white">@p.Name</h3>
+                <p class="text-sm text-slate-500">@p.Type · @p.Location</p>
+                <div class="mt-3 flex gap-2">
+                    <button type="button" class="btn-tefly-outline text-xs" @@click='openEdit(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(p)))'>Edit</button>
+                    <button type="button" class="text-xs text-red-500" @@click="confirmDelete(@p.ProviderID, '@p.Name')">Delete</button>
+                </div>
+            </article>
+        }
+    </div>
+
+    <!-- Modal form -->
+    <div x-show="modalOpen" x-transition class="fixed inset-0 z-[100] flex items-center justify-center bg-navy-950/50 p-4 backdrop-blur-sm" style="display:none;">
+        <div @@click.outside="modalOpen=false" class="glass-card max-h-[90vh] w-full max-w-lg overflow-y-auto p-6">
+            <h2 class="mb-4 text-xl font-bold" x-text="isEdit ? 'Edit provider' : 'Add provider'"></h2>
+            <form :action="isEdit ? '@Url.Action("Edit")' : '@Url.Action("Create")'" method="post" class="space-y-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ProviderID" x-model="form.ProviderID" />
+                <div><label class="tefly-label">Name</label><input name="Name" x-model="form.Name" required class="tefly-input" /></div>
+                <div><label class="tefly-label">Type</label><input name="Type" x-model="form.Type" class="tefly-input" /></div>
+                <div><label class="tefly-label">Location</label><input name="Location" x-model="form.Location" class="tefly-input" /></div>
+                <div><label class="tefly-label">Phone</label><input name="Phone" x-model="form.Phone" class="tefly-input" /></div>
+                <div><label class="tefly-label">Email</label><input name="Email" type="email" x-model="form.Email" class="tefly-input" /></div>
+                <div><label class="tefly-label">Specialties</label><input name="Specialties" x-model="form.Specialties" class="tefly-input" /></div>
+                <div><label class="tefly-label">Working hours</label><input name="WorkingHours" x-model="form.WorkingHours" class="tefly-input" /></div>
+                <div><label class="tefly-label">Description</label><textarea name="Description" x-model="form.Description" rows="3" class="tefly-input"></textarea></div>
+                <div class="flex gap-2 pt-2">
+                    <button type="submit" class="btn-tefly flex-1 justify-center" data-i18n="admin.save">Save</button>
+                    <button type="button" @@click="modalOpen=false" class="btn-tefly-outline" data-i18n="profile.cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete confirm -->
+    <div x-show="deleteOpen" x-transition class="fixed inset-0 z-[110] flex items-center justify-center bg-navy-950/50 p-4 backdrop-blur-sm" style="display:none;">
+        <div class="glass-card w-full max-w-md p-6 text-center">
+            <p class="mb-2 text-lg font-bold text-slate-800 dark:text-white" data-i18n="admin.deleteTitle">Delete provider?</p>
+            <p class="mb-6 text-sm text-slate-500" x-text="deleteName"></p>
+            <form asp-action="Delete" method="post" class="flex justify-center gap-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" x-bind:value="deleteId" />
+                <button type="button" @@click="deleteOpen=false" class="btn-tefly-outline" data-i18n="profile.cancel">Cancel</button>
+                <button type="submit" class="rounded-2xl bg-red-500 px-5 py-2.5 font-semibold text-white hover:bg-red-600" data-i18n="admin.confirmDelete">Delete</button>
+            </form>
+        </div>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @foreach (var p in Model)
+        {
+            <a asp-action="Details" asp-route-id="@p.ProviderID" class="glass-card block p-5 transition hover:-translate-y-1">
+                <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-lavender-50 text-2xl dark:bg-lavender-300/15">🏥</div>
+                <h3 class="font-bold text-slate-800 dark:text-white">@p.Name</h3>
+                <p class="text-sm text-lavender-500">@(p.Type ?? "Healthcare")</p>
+                <p class="mt-2 text-xs text-slate-500">📍 @p.Location</p>
+                <span class="mt-3 inline-flex text-xs font-semibold text-lavender-500" data-i18n="providers.viewDetails">View details →</span>
+            </a>
+        }
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function providerAdmin() {
+  return {
+    modalOpen: false, deleteOpen: false, isEdit: false,
+    deleteId: 0, deleteName: '',
+    form: { ProviderID: 0, Name: '', Type: '', Location: '', Phone: '', Email: '', Specialties: '', WorkingHours: '', Description: '' },
+    openCreate() { this.isEdit = false; this.form = { ProviderID: 0, Name: '', Type: '', Location: '', Phone: '', Email: '', Specialties: '', WorkingHours: '', Description: '' }; this.modalOpen = true; },
+    openEdit(p) { this.isEdit = true; this.form = { ...p }; this.modalOpen = true; },
+    confirmDelete(id, name) { this.deleteId = id; this.deleteName = name; this.deleteOpen = true; }
+  };
+}
+</script>
+}

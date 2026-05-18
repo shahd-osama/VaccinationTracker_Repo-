@@ -1,25 +1,167 @@
-﻿@using VaccinationTracker.ViewModels
+﻿
 @model IEnumerable<ChildViewModel>
+@{
+    ViewData["Title"] = "My Children";
+    var hasChildren = Model != null && Model.Any();
+}
 
-<h2>Children</h2>
-<a asp-action="Create" class="btn btn-primary">Add Child</a>
+<div x-data="childrenManager()" class="space-y-6">
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-800 dark:text-white" data-i18n="children.title">My Children</h1>
+            <p class="text-slate-500" data-i18n="children.subtitle">Manage your children's profiles and vaccination records</p>
+        </div>
+        <a asp-action="Create" class="btn-tefly inline-flex items-center gap-2">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+            <span data-i18n="children.addChild">Add Child</span>
+        </a>
+    </header>
 
-<table class="table">
-    <tr><th>Name</th><th>Actions</th></tr>
-    @foreach (var c in Model)
+    @if (TempData["SuccessMessage"] != null)
     {
-        <tr>
-            <td>@c.Name</td>
-            <td>
-                <a asp-action="Details" asp-route-id="@c.ChildID">Details</a> |
-                <a asp-action="Edit" asp-route-id="@c.ChildID">Edit</a>
-            </td>
-            <td>
-                <form asp-action="Delete" method="post" onsubmit="return confirm('Are you sure?');">
-                    <input type="hidden" name="id" value="@c.ChildID" />
-                    <button class="btn btn-danger">Delete</button>
-                </form>
-            </td>
-        </tr>
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">@TempData["SuccessMessage"]</div>
     }
-</table>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-red-700 dark:bg-red-500/10">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (!hasChildren)
+    {
+        <div class="empty-state">
+            <span class="mb-2 text-4xl">👶</span>
+            <p data-i18n="children.empty">No children added yet. Click "Add Child" to get started.</p>
+        </div>
+    }
+    else
+    {
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach (var child in Model)
+            {
+                <article class="glass-card p-5 transition hover:-translate-y-1">
+                    <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-lavender-50 text-2xl dark:bg-lavender-300/15">
+                        👶
+                    </div>
+                    <h3 class="font-bold text-slate-800 dark:text-white">@child.Name</h3>
+                    <div class="mt-1 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                        <p class="flex items-center gap-1">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <span data-i18n="children.age">Age</span>: @child.Age years
+                        </p>
+                        <p class="flex items-center gap-1">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" /></svg>
+                            <span data-i18n="children.nationalId">National ID</span>: @child.NationalID
+                        </p>
+                    </div>
+                    <div class="mt-3">
+                        @if (child.HasDiseases)
+                        {
+                            <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+                                <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                                <span data-i18n="children.hasDiseases">Has Diseases</span>
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300">
+                                <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                <span data-i18n="children.healthy">Healthy</span>
+                            </span>
+                        }
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <a asp-action="Details" asp-route-id="@child.ChildID" class="btn-tefly-outline text-xs inline-flex items-center gap-1">
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <span data-i18n="children.details">Details</span>
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@child.ChildID" class="btn-tefly-outline text-xs inline-flex items-center gap-1">
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                            <span data-i18n="children.edit">Edit</span>
+                        </a>
+                        <button type="button" @@click="confirmDelete(@child.ChildID, '@child.Name.Replace("'", "\\'")')" class="text-xs text-red-500 hover:text-red-700 inline-flex items-center gap-1">
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            <span data-i18n="children.delete">Delete</span>
+                        </button>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+
+    <!-- Delete confirmation modal -->
+    <div x-show="deleteOpen" x-transition class="fixed inset-0 z-[110] flex items-center justify-center bg-navy-950/50 p-4 backdrop-blur-sm" style="display:none;">
+        <div class="glass-card w-full max-w-md p-6 text-center">
+            <p class="mb-2 text-lg font-bold text-slate-800 dark:text-white" data-i18n="children.deleteTitle">Delete child?</p>
+            <p class="mb-6 text-sm text-slate-500" x-text="deleteName"></p>
+            <form asp-action="Delete" method="post" class="flex justify-center gap-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" x-bind:value="deleteId" />
+                <button type="button" @@click="deleteOpen=false" class="btn-tefly-outline" data-i18n="profile.cancel">Cancel</button>
+                <button type="submit" class="rounded-2xl bg-red-500 px-5 py-2.5 font-semibold text-white hover:bg-red-600" data-i18n="admin.confirmDelete">Delete</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function childrenManager() {
+    return {
+        deleteOpen: false,
+        deleteId: 0,
+        deleteName: '',
+        confirmDelete(id, name) {
+            this.deleteId = id;
+            this.deleteName = name;
+            this.deleteOpen = true;
+        }
+    };
+}
+</script>
+}
+
+@* @using VaccinationTracker.ViewModels
+@model IEnumerable<ChildViewModel>
+@{
+    ViewData["Title"] = "My Children";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-child"></i> My Children</h2>
+    <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus"></i> Add Child</a>
+</div>
+
+<div class="row">
+    @foreach (var child in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@child.Name</h5>
+                    <p class="card-text">
+                        <i class="fas fa-birthday-cake"></i> Age: @child.Age years<br />
+                        <i class="fas fa-id-card"></i> National ID: @child.NationalID
+                    </p>
+                    <p>
+                        @if (child.HasDiseases)
+                        {
+                            <span class="badge bg-warning text-dark"><i class="fas fa-exclamation-triangle"></i> Has Diseases</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Healthy</span>
+                        }
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a asp-action="Details" asp-route-id="@child.ChildID" class="btn btn-sm btn-outline-primary"><i class="fas fa-info-circle"></i> Details</a>
+                    <a asp-action="Edit" asp-route-id="@child.ChildID" class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i> Edit</a>
+                    <form asp-action="Delete" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@child.ChildID" />
+                        <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this child?')"><i class="fas fa-trash"></i> Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div> *@

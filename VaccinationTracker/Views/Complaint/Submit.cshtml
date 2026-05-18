@@ -1,7 +1,39 @@
 ﻿@using VaccinationTracker.ViewModels
 @model ComplaintViewModel
+@{
+    ViewData["Title"] = "Submit Complaint";
+}
 
-<form asp-action="Submit">
-    <textarea asp-for="Description"></textarea>
-    <button type="submit">Send</button>
-</form>
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500" data-i18n="complaints.title">My Complaints</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200" data-i18n="complaints.submitNew">Submit New</span>
+    </nav>
+
+    <div class="glass-card p-6 sm:p-8">
+        <h1 class="mb-2 text-2xl font-bold text-slate-800 dark:text-white" data-i18n="complaints.submitComplaint">Submit a Complaint</h1>
+        <p class="mb-6 text-slate-500" data-i18n="complaints.submitInfo">Please describe your issue in detail. Our team will review it shortly.</p>
+
+        <form asp-action="Submit" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="space-y-4">
+                <div>
+                    <label asp-for="Description" class="tefly-label" data-i18n="complaints.description">Description</label>
+                    <textarea asp-for="Description" rows="6" class="tefly-input w-full" placeholder="Write your complaint here..."></textarea>
+                    <span asp-validation-for="Description" class="text-xs text-red-500"></span>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+                <button type="submit" class="btn-tefly" data-i18n="complaints.send">Send Complaint</button>
+                <a asp-action="Index" class="btn-tefly-outline" data-i18n="profile.cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

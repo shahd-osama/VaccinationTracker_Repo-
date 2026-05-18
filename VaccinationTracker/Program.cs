@@ -5,8 +5,9 @@ using VaccinationTracker.BLL.Services;
 using VaccinationTracker.BLL.Services.Interfaces;
 using VaccinationTracker.DAL.Data;
 using VaccinationTracker.DAL.Models;
-using VaccinationTracker.DAL.UnitOfWork;
 using VaccinationTracker.Mappings;
+using VaccinationTracker.DAL.Repositories;
+using VaccinationTracker.DAL.Repositories.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,9 +18,6 @@ builder.Services.AddAutoMapper(
     typeof(ViewModelMappingProfile)
 );
 
-
-//var conn = builder.Configuration.GetConnectionString("DefaultConnection");
-//Console.WriteLine($"CONN = {conn}");
 
 // ── Database ──────────────────────────────────────────────────
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -43,12 +41,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Account/Login";
 });
 
-
-// ── AutoMapper ────────────────────────────────────────────────
-//builder.Services.AddAutoMapper(typeof(MappingProfile));
-
-// ── Unit of Work ──────────────────────────────────────────────
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
 // ── BLL Services ──────────────────────────────────────────────
 builder.Services.AddScoped<IChildService, ChildService>();
@@ -70,6 +63,13 @@ builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    await DataSeeder.SeedRolesAsync(services);
+    await DataSeeder.SeedAdminAsync(services);
+}
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -83,17 +83,18 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
 app.MapRazorPages();
 
-// ── Seed roles ────────────────────────────────────────────────
-//using (var scope = app.Services.CreateScope())
-//{
-//    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-//    foreach (var role in new[] { "Admin", "Parent" })
-//        if (!await roleManager.RoleExistsAsync(role))
-//            await roleManager.CreateAsync(new IdentityRole(role));
-//}
+
 using (var scope = app.Services.CreateScope())
 {
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();

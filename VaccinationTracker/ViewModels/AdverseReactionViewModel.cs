@@ -1,4 +1,6 @@
-﻿namespace VaccinationTracker.ViewModels
+﻿using VaccinationTracker.DAL.Models;
+
+namespace VaccinationTracker.ViewModels
 {
     public class AdverseReactionViewModel
     {
@@ -8,6 +10,9 @@
 
         public int VaccineID { get; set; }
 
+
+        public Vaccine? Vaccine { get; set; }
+        public Child? Child { get; set; }
         public string? Description { get; set; }
 
         public DateOnly Date { get; set; }

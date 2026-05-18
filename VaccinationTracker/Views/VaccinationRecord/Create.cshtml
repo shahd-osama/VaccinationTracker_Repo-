@@ -1,7 +1,137 @@
 ﻿@using VaccinationTracker.ViewModels
 @model VaccinationRecordViewModel
+@{
+    ViewData["Title"] = "Add Vaccination Record";
 
-<form asp-action="Create">
-    <select asp-for="VaccineID" asp-items="ViewBag.Vaccines"></select>
-    <button type="submit">Save</button>
-</form>
+    // FIX: uppercase D — now matches controller
+    var childId = ViewBag.ChildID as int?;
+    var childName = ViewBag.ChildName as string ?? "Child";
+}
+
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="ByChild" asp-route-childId="@childId"
+           class="hover:text-lavender-500">Vaccination Records</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">@childName</span>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">Add Record</span>
+    </nav>
+
+    <div class="glass-card p-6 sm:p-8">
+        <h1 class="mb-2 text-2xl font-bold text-slate-800 dark:text-white">
+            Add Vaccination Record
+        </h1>
+        <p class="mb-6 text-slate-500">
+            Record a vaccine administered to
+            <span class="font-semibold text-slate-700 dark:text-slate-200">@childName</span>
+        </p>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly"
+                 class="mb-4 text-sm text-red-500"></div>
+
+            <input type="hidden" asp-for="ChildID" />
+
+            <div class="space-y-4">
+                <div>
+                    <label asp-for="VaccineID" class="tefly-label">Vaccine</label>
+                    <select asp-for="VaccineID"
+                            asp-items="ViewBag.Vaccines"
+                            class="tefly-input w-full">
+                        <option value="">-- Select Vaccine --</option>
+                    </select>
+                    <span asp-validation-for="VaccineID" class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label asp-for="ProviderID" class="tefly-label">Healthcare Provider</label>
+                    <select asp-for="ProviderID"
+                            asp-items="ViewBag.Providers"
+                            class="tefly-input w-full">
+                        <option value="">-- Select Provider --</option>
+                    </select>
+                    <span asp-validation-for="ProviderID" class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label asp-for="DateGiven" class="tefly-label">Date Given</label>
+                    <input asp-for="DateGiven" type="date" class="tefly-input w-full" />
+                    <span asp-validation-for="DateGiven" class="text-xs text-red-500"></span>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+                <button type="submit" class="btn-tefly">Save Record</button>
+                <a asp-action="ByChild" asp-route-childId="@childId"
+                   class="btn-tefly-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+@* @using VaccinationTracker.ViewModels
+@model VaccinationRecordViewModel
+@{
+    ViewData["Title"] = "Add Vaccination Record";
+    var childId = ViewBag.ChildID as int?;
+    var childName = ViewBag.ChildName as string ?? "Child";
+}
+
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="ByChild" asp-route-childId="@childId" class="hover:text-lavender-500">Vaccination Records</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">@childName</span>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">Add Record</span>
+    </nav>
+
+    <div class="glass-card p-6 sm:p-8">
+        <h1 class="mb-6 text-2xl font-bold text-slate-800 dark:text-white">Add Vaccination Record</h1>
+        <p class="mb-4 text-slate-500">Record a vaccine given to <span class="font-semibold">@childName</span></p>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="All" class="mb-4 text-sm text-red-500"></div>
+            <input type="hidden" asp-for="ChildID" />
+
+            <div class="space-y-4">
+                <div>
+                    <label asp-for="VaccineID" class="tefly-label">Vaccine</label>
+                    <select asp-for="VaccineID" class="tefly-input w-full" asp-items="ViewBag.Vaccines">
+                        <option value="">-- Select Vaccine --</option>
+                    </select>
+                    <span asp-validation-for="VaccineID" class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label asp-for="ProviderID" class="tefly-label">Healthcare Provider</label>
+                    <select asp-for="ProviderID" class="tefly-input w-full" asp-items="ViewBag.Providers">
+                        <option value="">-- Select Provider --</option>
+                    </select>
+                    <span asp-validation-for="ProviderID" class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label asp-for="DateGiven" class="tefly-label">Date Given</label>
+                    <input asp-for="DateGiven" type="date" class="tefly-input w-full" />
+                    <span asp-validation-for="DateGiven" class="text-xs text-red-500"></span>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+                <button type="submit" class="btn-tefly">Save Record</button>
+                <a asp-action="ByChild" asp-route-childId="@childId" class="btn-tefly-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} *@

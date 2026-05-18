@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using VaccinationTracker.BLL.Services.Interfaces;
-using VaccinationTracker.DAL.Models;
 using VaccinationTracker.ViewModels;
 
 namespace VaccinationTracker.Controllers
@@ -19,19 +18,32 @@ namespace VaccinationTracker.Controllers
             _mapper = mapper;
         }
 
-        public async Task<IActionResult> Index()
+        
+        public async Task<IActionResult> Index(string? q)
         {
-            var data = await _service.GetAllAsync();
+            if (User.IsInRole("Admin"))
+                return RedirectToAction("Index", "HealthcareProviders", new { area = "Admin" });
 
-            return View(_mapper.Map<IEnumerable<HealthcareProviderViewModel>>(data));
+            var all = (await _service.GetAllAsync()).ToList();
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                var term = q.Trim();
+                all = all.Where(p =>
+                    p.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                    (p.Location?.Contains(term, StringComparison.OrdinalIgnoreCase) ?? false)).ToList();
+            }
+
+            ViewBag.Search = q;
+            return View(_mapper.Map<IEnumerable<HealthcareProviderViewModel>>(all));
         }
 
         public async Task<IActionResult> Details(int id)
         {
+            if (User.IsInRole("Admin"))
+                return RedirectToAction("Details", "HealthcareProviders", new { area = "Admin" });
+
             var item = await _service.GetByIdAsync(id);
-
-            if (item == null) return NotFound();
-
+            if (item is null) return NotFound();
             return View(_mapper.Map<HealthcareProviderViewModel>(item));
         }
     }

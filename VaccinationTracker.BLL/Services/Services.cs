@@ -1,307 +1,785 @@
 ﻿using AutoMapper;
+using Microsoft.EntityFrameworkCore;
 using VaccinationTracker.BLL.DTOs;
 using VaccinationTracker.BLL.Services.Interfaces;
+using VaccinationTracker.DAL.Data;
 using VaccinationTracker.DAL.Models;
-using VaccinationTracker.DAL.UnitOfWork;
+using VaccinationTracker.DAL.Repositories;
+using VaccinationTracker.DAL.Repositories.Interfaces;
 
 namespace VaccinationTracker.BLL.Services
 {
-    // ── Child ──────────────────────────────────────────────────
+    // ─── Child ───────────────────────────────────────────────
     public class ChildService : IChildService
     {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public ChildService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
+        private readonly IGenericRepository<Child> _repo;
+        private readonly IMapper _mapper;
 
-        public async Task<IEnumerable<ChildDto>> GetByParentAsync(string userId)
-            => _map.Map<IEnumerable<ChildDto>>(await _uow.Children.GetByParentAsync(userId));
+        public ChildService(IGenericRepository<Child> repo, IMapper mapper)
+        {
+            _repo = repo;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<ChildDto>> GetAllAsync()
+            => _mapper.Map<IEnumerable<ChildDto>>(await _repo.GetAllAsync());
 
         public async Task<ChildDto?> GetByIdAsync(int id)
         {
-            var c = await _uow.Children.GetByIdAsync(id); return c is null ? null : _map.Map<ChildDto>(c);
+            var entity = await _repo.GetByIdAsync(id);
+            return entity is null ? null : _mapper.Map<ChildDto>(entity);
         }
 
-        public async Task<ChildDto> CreateAsync(ChildDto dto)
+           public async Task<IEnumerable<ChildDto>> GetByParentAsync(string userId)
         {
-            var e = _map.Map<Child>(dto); await _uow.Children.AddAsync(e);
-            await _uow.SaveChangesAsync(); return _map.Map<ChildDto>(e);
+            var children = await _repo.FindAsync(c => c.UserID == userId);
+            return _mapper.Map<IEnumerable<ChildDto>>(children);
         }
 
-        public async Task UpdateAsync(ChildDto dto) { _uow.Children.Update(_map.Map<Child>(dto)); await _uow.SaveChangesAsync(); }
+        public async Task CreateAsync(ChildDto dto)
+        {
+            await _repo.AddAsync(_mapper.Map<Child>(dto));
+            await _repo.SaveAsync();
+        }
+
+        public async Task UpdateAsync(ChildDto dto)
+        {
+            _repo.Update(_mapper.Map<Child>(dto));
+            await _repo.SaveAsync();
+        }
 
         public async Task DeleteAsync(int id)
         {
-            var e = await _uow.Children.GetByIdAsync(id) ?? throw new KeyNotFoundException($"Child {id} not found.");
-            _uow.Children.Delete(e); await _uow.SaveChangesAsync();
+            var entity = await _repo.GetByIdAsync(id);
+            if (entity is not null)
+            {
+                _repo.Delete(entity);
+                await _repo.SaveAsync();
+            }
         }
     }
 
-    // ── Vaccine ────────────────────────────────────────────────
+    // ─── Vaccine ─────────────────────────────────────────────
     public class VaccineService : IVaccineService
     {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public VaccineService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
+        private readonly IGenericRepository<Vaccine> _repo;
+        private readonly IMapper _mapper;
+
+        public VaccineService(IGenericRepository<Vaccine> repo, IMapper mapper)
+        {
+            _repo = repo;
+            _mapper = mapper;
+        }
 
         public async Task<IEnumerable<VaccineDto>> GetAllAsync()
-            => _map.Map<IEnumerable<VaccineDto>>(await _uow.Vaccines.GetAllAsync());
+            => _mapper.Map<IEnumerable<VaccineDto>>(await _repo.GetAllAsync());
 
         public async Task<VaccineDto?> GetByIdAsync(int id)
-        { var v = await _uow.Vaccines.GetByIdAsync(id); return v is null ? null : _map.Map<VaccineDto>(v); }
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            return entity is null ? null : _mapper.Map<VaccineDto>(entity);
+        }
 
-        public async Task<VaccineDto?> GetWithDetailsAsync(int id)
-        { var v = await _uow.Vaccines.GetWithSchedulesAndEffectsAsync(id); return v is null ? null : _map.Map<VaccineDto>(v); }
+        public async Task AddAsync(VaccineDto dto)     
+        {
+            await _repo.AddAsync(_mapper.Map<Vaccine>(dto));
+            await _repo.SaveAsync();
+        }
 
-        public async Task<VaccineDto> CreateAsync(VaccineDto dto)
-        { var e = _map.Map<Vaccine>(dto); await _uow.Vaccines.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<VaccineDto>(e); }
-
-        public async Task UpdateAsync(VaccineDto dto) { _uow.Vaccines.Update(_map.Map<Vaccine>(dto)); await _uow.SaveChangesAsync(); }
+        public async Task UpdateAsync(VaccineDto dto)
+        {
+            _repo.Update(_mapper.Map<Vaccine>(dto));
+            await _repo.SaveAsync();
+        }
 
         public async Task DeleteAsync(int id)
-        { var e = await _uow.Vaccines.GetByIdAsync(id) ?? throw new KeyNotFoundException($"Vaccine {id} not found."); _uow.Vaccines.Delete(e); await _uow.SaveChangesAsync(); }
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            if (entity is not null)
+            {
+                _repo.Delete(entity);
+                await _repo.SaveAsync();
+            }
+        }
     }
-
-    // ── VaccineSideEffect ──────────────────────────────────────
+    // ─── VaccineSideEffect ───────────────────────────────────
     public class VaccineSideEffectService : IVaccineSideEffectService
     {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public VaccineSideEffectService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
+        private readonly IGenericRepository<VaccineSideEffect> _repo;
+        private readonly IMapper _mapper;
+
+        public VaccineSideEffectService(IGenericRepository<VaccineSideEffect> repo, IMapper mapper)
+        {
+            _repo = repo;
+            _mapper = mapper;
+        }
 
         public async Task<IEnumerable<VaccineSideEffectDto>> GetAllAsync()
-            => _map.Map<IEnumerable<VaccineSideEffectDto>>(await _uow.VaccineSideEffects.GetAllAsync());
+            => _mapper.Map<IEnumerable<VaccineSideEffectDto>>(await _repo.GetAllAsync());
 
-        public async Task<IEnumerable<VaccineSideEffectDto>> GetCommonAsync()
-            => _map.Map<IEnumerable<VaccineSideEffectDto>>(await _uow.VaccineSideEffects.GetCommonEffectsAsync());
+        public async Task<VaccineSideEffectDto?> GetByIdAsync(int id)
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            return entity is null ? null : _mapper.Map<VaccineSideEffectDto>(entity);
+        }
 
-        public async Task<VaccineSideEffectDto> CreateAsync(VaccineSideEffectDto dto)
-        { var e = _map.Map<VaccineSideEffect>(dto); await _uow.VaccineSideEffects.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<VaccineSideEffectDto>(e); }
+        public async Task AddAsync(VaccineSideEffectDto dto)
+        {
+            await _repo.AddAsync(_mapper.Map<VaccineSideEffect>(dto));
+            await _repo.SaveAsync();
+        }
+
+        public async Task UpdateAsync(VaccineSideEffectDto dto)
+        {
+            _repo.Update(_mapper.Map<VaccineSideEffect>(dto));
+            await _repo.SaveAsync();
+        }
 
         public async Task DeleteAsync(int id)
-        { var e = await _uow.VaccineSideEffects.GetByIdAsync(id) ?? throw new KeyNotFoundException(); _uow.VaccineSideEffects.Delete(e); await _uow.SaveChangesAsync(); }
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            if (entity is not null) { _repo.Delete(entity); await _repo.SaveAsync(); }
+        }
     }
 
-    // ── VaccinationSchedule ────────────────────────────────────
+    // ─── VaccineInventory ────────────────────────────────────
+    public class VaccineInventoryService : IVaccineInventoryService
+    {
+        private readonly AppDbContext _context;
+        private readonly IMapper _mapper;
+
+        public VaccineInventoryService(AppDbContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<VaccineInventoryDto>> GetAllAsync()
+        {
+            var list = await _context.VaccineInventories
+                .Include(v => v.Vaccine)
+                .Include(v => v.Provider)
+                .ToListAsync();
+            return _mapper.Map<IEnumerable<VaccineInventoryDto>>(list);
+        }
+
+        public async Task<VaccineInventoryDto?> GetByIdAsync(int id)
+        {
+            var entity = await _context.VaccineInventories
+                .Include(v => v.Vaccine)
+                .Include(v => v.Provider)
+                .FirstOrDefaultAsync(v => v.InventoryID == id);
+            return entity is null ? null : _mapper.Map<VaccineInventoryDto>(entity);
+        }
+
+        public async Task AddAsync(VaccineInventoryDto dto)
+        {
+            _context.VaccineInventories.Add(_mapper.Map<VaccineInventory>(dto));
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task UpdateAsync(VaccineInventoryDto dto)
+        {
+            _context.VaccineInventories.Update(_mapper.Map<VaccineInventory>(dto));
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var entity = await _context.VaccineInventories.FindAsync(id);
+            if (entity is not null) { _context.VaccineInventories.Remove(entity); await _context.SaveChangesAsync(); }
+        }
+    }
+
+    // ─── VaccinationSchedule ─────────────────────────────────
     public class VaccinationScheduleService : IVaccinationScheduleService
     {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public VaccinationScheduleService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
+        private readonly AppDbContext _context;
+        private readonly IMapper _mapper;
 
-        public async Task<IEnumerable<VaccinationScheduleDto>> GetByVaccineAsync(int vaccineId)
-            => _map.Map<IEnumerable<VaccinationScheduleDto>>(await _uow.VaccinationSchedules.GetByVaccineAsync(vaccineId));
-
-        public async Task<VaccinationScheduleDto> CreateAsync(VaccinationScheduleDto dto)
-        { var e = _map.Map<VaccinationSchedule>(dto); await _uow.VaccinationSchedules.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<VaccinationScheduleDto>(e); }
-
-        public async Task DeleteAsync(int id)
-        { var e = await _uow.VaccinationSchedules.GetByIdAsync(id) ?? throw new KeyNotFoundException(); _uow.VaccinationSchedules.Delete(e); await _uow.SaveChangesAsync(); }
-    }
-
-    // ── HealthcareProvider ─────────────────────────────────────
-    public class HealthcareProviderService : IHealthcareProviderService
-    {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public HealthcareProviderService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
-
-        public async Task<IEnumerable<HealthcareProviderDto>> GetAllAsync()
-            => _map.Map<IEnumerable<HealthcareProviderDto>>(await _uow.HealthcareProviders.GetAllAsync());
-
-        public async Task<HealthcareProviderDto?> GetByIdAsync(int id)
-        { var p = await _uow.HealthcareProviders.GetByIdAsync(id); return p is null ? null : _map.Map<HealthcareProviderDto>(p); }
-
-        public async Task<HealthcareProviderDto> CreateAsync(HealthcareProviderDto dto)
-        { var e = _map.Map<HealthcareProvider>(dto); await _uow.HealthcareProviders.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<HealthcareProviderDto>(e); }
-
-        public async Task UpdateAsync(HealthcareProviderDto dto) { _uow.HealthcareProviders.Update(_map.Map<HealthcareProvider>(dto)); await _uow.SaveChangesAsync(); }
-
-        public async Task DeleteAsync(int id)
-        { var e = await _uow.HealthcareProviders.GetByIdAsync(id) ?? throw new KeyNotFoundException(); _uow.HealthcareProviders.Delete(e); await _uow.SaveChangesAsync(); }
-    }
-
-    // ── Appointment ────────────────────────────────────────────
-    public class AppointmentService : IAppointmentService
-    {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public AppointmentService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
-
-        public async Task<IEnumerable<AppointmentDto>> GetByChildAsync(int childId)
-            => _map.Map<IEnumerable<AppointmentDto>>(await _uow.Appointments.GetByChildAsync(childId));
-
-        public async Task<IEnumerable<AppointmentDto>> GetUpcomingAsync(int daysAhead = 7)
-            => _map.Map<IEnumerable<AppointmentDto>>(await _uow.Appointments.GetUpcomingAsync(daysAhead));
-
-        public async Task<IEnumerable<AppointmentDto>> GetByProviderAsync(int providerId)
-            => _map.Map<IEnumerable<AppointmentDto>>(await _uow.Appointments.GetByProviderAsync(providerId));
-
-        public async Task<AppointmentDto> BookAsync(AppointmentDto dto)
-        { var e = _map.Map<Appointment>(dto); e.Status = "Pending"; await _uow.Appointments.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<AppointmentDto>(e); }
-
-        public async Task UpdateStatusAsync(int id, string status)
-        { var e = await _uow.Appointments.GetByIdAsync(id) ?? throw new KeyNotFoundException(); e.Status = status; _uow.Appointments.Update(e); await _uow.SaveChangesAsync(); }
-
-        public async Task DeleteAsync(int id)
-        { var e = await _uow.Appointments.GetByIdAsync(id) ?? throw new KeyNotFoundException(); _uow.Appointments.Delete(e); await _uow.SaveChangesAsync(); }
-
-        public async Task CancelAppointmentAsync(int id)
+        public VaccinationScheduleService(AppDbContext context, IMapper mapper)
         {
-            var e = await _uow.Appointments.GetByIdAsync(id)
-                     ?? throw new KeyNotFoundException();
-
-            e.Status = "Cancelled";
-            _uow.Appointments.Update(e);
-            await _uow.SaveChangesAsync();
+            _context = context;
+            _mapper = mapper;
         }
 
-        public async Task ConfirmAppointmentAsync(int id)
+        public async Task<IEnumerable<VaccinationScheduleDto>> GetAllAsync()
         {
-            var e = await _uow.Appointments.GetByIdAsync(id)
-                     ?? throw new KeyNotFoundException();
+            var list = await _context.VaccinationSchedules.Include(s => s.Vaccine).ToListAsync();
+            return _mapper.Map<IEnumerable<VaccinationScheduleDto>>(list);
+        }
 
-            e.Status = "Confirmed";
-            _uow.Appointments.Update(e);
-            await _uow.SaveChangesAsync();
+        public async Task<VaccinationScheduleDto?> GetByIdAsync(int id)
+        {
+            var entity = await _context.VaccinationSchedules.Include(s => s.Vaccine)
+                .FirstOrDefaultAsync(s => s.ScheduleID == id);
+            return entity is null ? null : _mapper.Map<VaccinationScheduleDto>(entity);
+        }
+
+        public async Task AddAsync(VaccinationScheduleDto dto)
+        {
+            _context.VaccinationSchedules.Add(_mapper.Map<VaccinationSchedule>(dto));
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task UpdateAsync(VaccinationScheduleDto dto)
+        {
+            _context.VaccinationSchedules.Update(_mapper.Map<VaccinationSchedule>(dto));
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var entity = await _context.VaccinationSchedules.FindAsync(id);
+            if (entity is not null) { _context.VaccinationSchedules.Remove(entity); await _context.SaveChangesAsync(); }
         }
     }
 
-    // ── VaccinationRecord ──────────────────────────────────────
+    // ─── VaccinationRecord ───────────────────────────────────
     public class VaccinationRecordService : IVaccinationRecordService
     {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public VaccinationRecordService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
+        private readonly AppDbContext _context;
+        private readonly IMapper _mapper;
 
-        public async Task<IEnumerable<VaccinationRecordDto>> GetByChildAsync(int childId)
-            => _map.Map<IEnumerable<VaccinationRecordDto>>(await _uow.VaccinationRecords.GetByChildAsync(childId));
-
-        public async Task<IEnumerable<VaccinationRecordDto>> GetByProviderAsync(int providerId)
-            => _map.Map<IEnumerable<VaccinationRecordDto>>(await _uow.VaccinationRecords.GetByProviderAsync(providerId));
-
-        public async Task<VaccinationRecordDto> CreateAsync(VaccinationRecordDto dto)
-        { var e = _map.Map<VaccinationRecord>(dto); await _uow.VaccinationRecords.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<VaccinationRecordDto>(e); }
-
-        public async Task DeleteAsync(int id)
-        { var e = await _uow.VaccinationRecords.GetByIdAsync(id) ?? throw new KeyNotFoundException(); _uow.VaccinationRecords.Delete(e); await _uow.SaveChangesAsync(); }
-
-        public async Task MarkAsCompletedAsync(int id, DateTime date, string by, string? batch)
+        public VaccinationRecordService(AppDbContext context, IMapper mapper)
         {
-            var e = await _uow.VaccinationRecords.GetByIdAsync(id)
-                     ?? throw new KeyNotFoundException();
-
-            e.DateGiven = DateOnly.FromDateTime(date);
-            e.GivenBy = by;
-            e.BatchNumber = batch;
-            e.Status = "Completed";
-
-            _uow.VaccinationRecords.Update(e);
-            await _uow.SaveChangesAsync();
+            _context = context;
+            _mapper = mapper;
         }
 
+        public async Task<IEnumerable<VaccinationRecordDto>> GetAllAsync()
+        {
+            var list = await _context.VaccinationRecords
+                .Include(r => r.Child).Include(r => r.Vaccine).Include(r => r.Provider)
+                .ToListAsync();
+            return _mapper.Map<IEnumerable<VaccinationRecordDto>>(list);
+        }
+
+        public async Task<VaccinationRecordDto?> GetByIdAsync(int id)
+        {
+            var entity = await _context.VaccinationRecords
+                .Include(r => r.Child).Include(r => r.Vaccine).Include(r => r.Provider)
+                .FirstOrDefaultAsync(r => r.RecordID == id);
+            return entity is null ? null : _mapper.Map<VaccinationRecordDto>(entity);
+        }
         public async Task<IEnumerable<VaccinationRecordDto>> GetUpcomingRemindersAsync(int days)
         {
-            var data = await _uow.VaccinationRecords.GetAllAsync();
-            return _map.Map<IEnumerable<VaccinationRecordDto>>(data);
+            var targetDate = DateOnly.FromDateTime(DateTime.Today.AddDays(days));
+            // نفترض أن السجلات التي حالتها "Scheduled" أو "Pending" وتاريخها قادم
+            var upcoming = await _context.VaccinationRecords
+                .Where(r => r.Status == "Pending" && r.DateGiven <= targetDate)
+                .Include(r => r.Child)
+                .Include(r => r.Vaccine)
+                .Include(r => r.Provider)
+                .OrderBy(r => r.DateGiven)
+                .ToListAsync();
+            return _mapper.Map<IEnumerable<VaccinationRecordDto>>(upcoming);
         }
 
         public async Task<IEnumerable<VaccinationRecordDto>> GetOverdueRecordsAsync()
         {
-            var data = await _uow.VaccinationRecords.GetAllAsync();
-            return _map.Map<IEnumerable<VaccinationRecordDto>>(data);
+            var today = DateOnly.FromDateTime(DateTime.Today);
+            var overdue = await _context.VaccinationRecords
+                .Where(r => r.Status == "Pending" && r.DateGiven < today)
+                .Include(r => r.Child)
+                .Include(r => r.Vaccine)
+                .Include(r => r.Provider)
+                .OrderBy(r => r.DateGiven)
+                .ToListAsync();
+            return _mapper.Map<IEnumerable<VaccinationRecordDto>>(overdue);
         }
-    }
+        public async Task<IEnumerable<VaccinationRecordDto>> GetByChildAsync(int childId)
+        {
+            var records = await _context.VaccinationRecords
+                .Where(r => r.ChildID == childId)
+                .Include(r => r.Vaccine)
+                .Include(r => r.Provider)
+                .ToListAsync();
+            return _mapper.Map<IEnumerable<VaccinationRecordDto>>(records);
+        }
 
-    // ── Notification ───────────────────────────────────────────
-    public class NotificationService : INotificationService
-    {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public NotificationService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
+        public async Task CreateAsync(VaccinationRecordDto dto)
+        {
+            _context.VaccinationRecords.Add(_mapper.Map<VaccinationRecord>(dto));
+            await _context.SaveChangesAsync();
+        }
 
-        public async Task<IEnumerable<NotificationDto>> GetByUserAsync(string userId)
-            => _map.Map<IEnumerable<NotificationDto>>(await _uow.Notifications.GetByUserAsync(userId));
+        public async Task UpdateAsync(VaccinationRecordDto dto)
+        {
+            _context.VaccinationRecords.Update(_mapper.Map<VaccinationRecord>(dto));
+            await _context.SaveChangesAsync();
+        }
 
-        public async Task<NotificationDto> CreateAsync(NotificationDto dto)
-        { var e = _map.Map<Notification>(dto); await _uow.Notifications.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<NotificationDto>(e); }
-
-        public async Task DeleteAsync(int id)
-        { var e = await _uow.Notifications.GetByIdAsync(id) ?? throw new KeyNotFoundException(); _uow.Notifications.Delete(e); await _uow.SaveChangesAsync(); }
-    }
-
-    // ── AdverseReaction ────────────────────────────────────────
-    public class AdverseReactionService : IAdverseReactionService
-    {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public AdverseReactionService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
-
-        public async Task<IEnumerable<AdverseReactionDto>> GetByChildAsync(int childId)
-            => _map.Map<IEnumerable<AdverseReactionDto>>(await _uow.AdverseReactions.GetByChildAsync(childId));
-
-        public async Task<AdverseReactionDto> CreateAsync(AdverseReactionDto dto)
-        { var e = _map.Map<AdverseReaction>(dto); await _uow.AdverseReactions.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<AdverseReactionDto>(e); }
-
-        public async Task UpdateStatusAsync(int id, string status)
-        { var e = await _uow.AdverseReactions.GetByIdAsync(id) ?? throw new KeyNotFoundException(); e.Status = status; _uow.AdverseReactions.Update(e); await _uow.SaveChangesAsync(); }
-       
         public async Task DeleteAsync(int id)
         {
-            var e = await _uow.AdverseReactions.GetByIdAsync(id)
-                     ?? throw new KeyNotFoundException();
+            var entity = await _context.VaccinationRecords.FindAsync(id);
+            if (entity is not null)
+            {
+                _context.VaccinationRecords.Remove(entity);
+                await _context.SaveChangesAsync();
+            }
+        }
 
-            _uow.AdverseReactions.Delete(e);
-            await _uow.SaveChangesAsync();
+        // جديد: تحديد الجرعة كمكتملة
+        public async Task MarkAsCompletedAsync(int recordId, DateTime administeredDate, string administeredBy, string? batchNumber)
+        {
+            var record = await _context.VaccinationRecords.FindAsync(recordId);
+            if (record != null)
+            {
+                record.Status = "Completed";
+                record.DateGiven = DateOnly.FromDateTime(administeredDate);
+                record.GivenBy = administeredBy;
+                record.BatchNumber = batchNumber;
+                await _context.SaveChangesAsync();
+            }
         }
     }
 
-    // ── VaccineInventory ───────────────────────────────────────
-    public class VaccineInventoryService : IVaccineInventoryService
+    // ─── Appointment ─────────────────────────────────────────
+    public class AppointmentService : IAppointmentService
     {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public VaccineInventoryService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
+        private readonly AppDbContext _context;
+        private readonly IMapper _mapper;
 
-        public async Task<IEnumerable<VaccineInventoryDto>> GetByProviderAsync(int providerId)
-            => _map.Map<IEnumerable<VaccineInventoryDto>>(await _uow.VaccineInventories.GetByProviderAsync(providerId));
+        public AppointmentService(AppDbContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
 
-        public async Task<IEnumerable<VaccineInventoryDto>> GetLowStockAsync(int threshold = 10)
-            => _map.Map<IEnumerable<VaccineInventoryDto>>(await _uow.VaccineInventories.GetLowStockAsync(threshold));
+        public async Task<IEnumerable<AppointmentDto>> GetAllAsync()
+        {
+            var list = await _context.Appointments
+                .Include(a => a.Child).Include(a => a.Vaccine).Include(a => a.Provider)
+                .ToListAsync();
+            return _mapper.Map<IEnumerable<AppointmentDto>>(list);
+        }
 
-        public async Task<VaccineInventoryDto> CreateAsync(VaccineInventoryDto dto)
-        { var e = _map.Map<VaccineInventory>(dto); await _uow.VaccineInventories.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<VaccineInventoryDto>(e); }
+        public async Task<AppointmentDto?> GetByIdAsync(int id)
+        {
+            var entity = await _context.Appointments
+                .Include(a => a.Child).Include(a => a.Vaccine).Include(a => a.Provider)
+                .FirstOrDefaultAsync(a => a.AppointmentID == id);
+            return entity is null ? null : _mapper.Map<AppointmentDto>(entity);
+        }
 
-        public async Task UpdateQuantityAsync(int id, int quantity)
-        { var e = await _uow.VaccineInventories.GetByIdAsync(id) ?? throw new KeyNotFoundException(); e.Quantity = quantity; _uow.VaccineInventories.Update(e); await _uow.SaveChangesAsync(); }
-    }
+        public async Task<IEnumerable<AppointmentDto>> GetByChildAsync(int childId)
+        {
+            var appointments = await _context.Appointments
+                .Where(a => a.ChildID == childId)
+                .Include(a => a.Vaccine)
+                .Include(a => a.Provider)
+                .ToListAsync();
+            return _mapper.Map<IEnumerable<AppointmentDto>>(appointments);
+        }
 
-    // ── Complaint ──────────────────────────────────────────────
-    public class ComplaintService : IComplaintService
-    {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public ComplaintService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
+        public async Task CreateAsync(AppointmentDto dto)
+        {
+            _context.Appointments.Add(_mapper.Map<Appointment>(dto));
+            await _context.SaveChangesAsync();
+        }
 
-        public async Task<IEnumerable<ComplaintDto>> GetByUserAsync(string userId)
-            => _map.Map<IEnumerable<ComplaintDto>>(await _uow.Complaints.GetByUserAsync(userId));
-
-        public async Task<ComplaintDto> SubmitAsync(ComplaintDto dto)
-        { var e = _map.Map<Complaint>(dto); e.Date = DateOnly.FromDateTime(DateTime.Today); await _uow.Complaints.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<ComplaintDto>(e); }
-
-        public async Task UpdateStatusAsync(int id, string status)
-        { var e = await _uow.Complaints.GetByIdAsync(id) ?? throw new KeyNotFoundException(); e.Status = status; _uow.Complaints.Update(e); await _uow.SaveChangesAsync(); }
-    }
-
-    // ── Awareness ──────────────────────────────────────────────
-    public class AwarenessService : IAwarenessService
-    {
-        private readonly IUnitOfWork _uow; private readonly IMapper _map;
-        public AwarenessService(IUnitOfWork uow, IMapper map) { _uow = uow; _map = map; }
-
-        public async Task<IEnumerable<AwarenessDto>> GetPublishedAsync()
-            => _map.Map<IEnumerable<AwarenessDto>>(await _uow.AwarenessItems.GetPublishedAsync());
-
-        public async Task<IEnumerable<AwarenessDto>> GetByCategoryAsync(string category)
-            => _map.Map<IEnumerable<AwarenessDto>>(await _uow.AwarenessItems.GetByCategoryAsync(category));
-
-        public async Task<AwarenessDto?> GetByIdAsync(int id)
-        { var a = await _uow.AwarenessItems.GetByIdAsync(id); return a is null ? null : _map.Map<AwarenessDto>(a); }
-
-        public async Task<AwarenessDto> CreateAsync(AwarenessDto dto)
-        { var e = _map.Map<Awareness>(dto); await _uow.AwarenessItems.AddAsync(e); await _uow.SaveChangesAsync(); return _map.Map<AwarenessDto>(e); }
-
-        public async Task UpdateAsync(AwarenessDto dto) { _uow.AwarenessItems.Update(_map.Map<Awareness>(dto)); await _uow.SaveChangesAsync(); }
+        public async Task UpdateAsync(AppointmentDto dto)
+        {
+            _context.Appointments.Update(_mapper.Map<Appointment>(dto));
+            await _context.SaveChangesAsync();
+        }
 
         public async Task DeleteAsync(int id)
-        { var e = await _uow.AwarenessItems.GetByIdAsync(id) ?? throw new KeyNotFoundException(); _uow.AwarenessItems.Delete(e); await _uow.SaveChangesAsync(); }
+        {
+            var entity = await _context.Appointments.FindAsync(id);
+            if (entity is not null)
+            {
+                _context.Appointments.Remove(entity);
+                await _context.SaveChangesAsync();
+            }
+        }
+        public async Task<IEnumerable<AppointmentDto>> GetUpcomingAsync(int days)
+        {
+            var targetDate = DateOnly.FromDateTime(DateTime.Today.AddDays(days));
+            var appointments = await _context.Appointments
+                .Where(a => a.Date <= targetDate && a.Status != "Cancelled")
+                .Include(a => a.Child)
+                .Include(a => a.Vaccine)
+                .Include(a => a.Provider)
+                .OrderBy(a => a.Date)
+                .ToListAsync();
+            return _mapper.Map<IEnumerable<AppointmentDto>>(appointments);
+        }
+        public async Task BookAsync(AppointmentDto dto)
+        {
+            // يمكن إضافة تحقق من عدم تعارض المواعيد
+            await CreateAsync(dto);
+        }
+
+        public async Task CancelAppointmentAsync(int appointmentId)
+        {
+            var appointment = await _context.Appointments.FindAsync(appointmentId);
+            if (appointment != null)
+            {
+                appointment.Status = "Cancelled";
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        public async Task ConfirmAppointmentAsync(int appointmentId)
+        {
+            var appointment = await _context.Appointments.FindAsync(appointmentId);
+            if (appointment != null)
+            {
+                appointment.Status = "Confirmed";
+                await _context.SaveChangesAsync();
+            }
+        }
+    }
+
+    // ─── AdverseReaction ─────────────────────────────────────
+    //public class AdverseReactionService : IAdverseReactionService
+    //{
+    //    private readonly AppDbContext _context;
+    //    private readonly IMapper _mapper;
+
+    //    public AdverseReactionService(AppDbContext context, IMapper mapper)
+    //    {
+    //        _context = context;
+    //        _mapper = mapper;
+    //    }
+
+    //    public async Task<IEnumerable<AdverseReactionDto>> GetByChildAsync(int childId)
+    //    {
+    //        var reactions = await _context.AdverseReactions
+    //            .Where(r => r.ChildID == childId)
+    //            .Include(r => r.Vaccine)
+    //            .ToListAsync();
+    //        return _mapper.Map<IEnumerable<AdverseReactionDto>>(reactions);
+    //    }
+
+    //    public async Task CreateAsync(AdverseReactionDto dto)
+    //    {
+    //        // تحقق إضافي: هل الطفل موجود؟
+    //        var childExists = await _context.Children.AnyAsync(c => c.ChildID == dto.ChildID);
+    //        if (!childExists)
+    //            throw new InvalidOperationException("Cannot report reaction: Child does not exist.");
+
+    //        var entity = _mapper.Map<AdverseReaction>(dto);
+    //        _context.AdverseReactions.Add(entity);
+    //        await _context.SaveChangesAsync();
+    //    }
+    //    public async Task<IEnumerable<AdverseReactionDto>> GetAllAsync()
+    //    {
+    //        var list = await _context.AdverseReactions
+    //            .Include(r => r.Child).Include(r => r.Vaccine)
+    //            .ToListAsync();
+    //        return _mapper.Map<IEnumerable<AdverseReactionDto>>(list);
+    //    }
+
+    //    public async Task<AdverseReactionDto?> GetByIdAsync(int id)
+    //    {
+    //        var entity = await _context.AdverseReactions
+    //            .Include(r => r.Child).Include(r => r.Vaccine)
+    //            .FirstOrDefaultAsync(r => r.ReactionID == id);
+    //        return entity is null ? null : _mapper.Map<AdverseReactionDto>(entity);
+    //    }
+
+    //    public Task UpdateAsync(AdverseReactionDto dto)
+    //    {
+    //        throw new NotImplementedException();
+    //    }
+
+    //    public Task DeleteAsync(int id)
+    //    {
+    //        throw new NotImplementedException();
+    //    }
+    //}
+
+    // ─── AdverseReaction ─────────────────────────────────────
+    public class AdverseReactionService : IAdverseReactionService
+    {
+        private readonly AppDbContext _context;
+        private readonly IMapper _mapper;
+
+        public AdverseReactionService(AppDbContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<AdverseReactionDto>> GetByChildAsync(int childId)
+        {
+            var reactions = await _context.AdverseReactions
+                .Where(r => r.ChildID == childId)
+                .Include(r => r.Child)
+                .Include(r => r.Vaccine)
+                .ToListAsync();
+
+            return _mapper.Map<IEnumerable<AdverseReactionDto>>(reactions);
+        }
+
+        public async Task<IEnumerable<AdverseReactionDto>> GetAllAsync()
+        {
+            var list = await _context.AdverseReactions
+                .Include(r => r.Child)
+                .Include(r => r.Vaccine)
+                .ToListAsync();
+
+            return _mapper.Map<IEnumerable<AdverseReactionDto>>(list);
+        }
+
+        public async Task<AdverseReactionDto?> GetByIdAsync(int id)
+        {
+            var entity = await _context.AdverseReactions
+                .Include(r => r.Child)
+                .Include(r => r.Vaccine)
+                .FirstOrDefaultAsync(r => r.ReactionID == id);
+
+            return entity is null
+                ? null
+                : _mapper.Map<AdverseReactionDto>(entity);
+        }
+
+        public async Task CreateAsync(AdverseReactionDto dto)
+        {
+            // التأكد إن الطفل موجود
+            var childExists = await _context.Children
+                .AnyAsync(c => c.ChildID == dto.ChildID);
+
+            if (!childExists)
+                throw new InvalidOperationException("Child does not exist.");
+
+            // التأكد إن التطعيم موجود
+            var vaccineExists = await _context.Vaccines
+                .AnyAsync(v => v.VaccineID == dto.VaccineID);
+
+            if (!vaccineExists)
+                throw new InvalidOperationException("Vaccine does not exist.");
+
+            var entity = _mapper.Map<AdverseReaction>(dto);
+
+            _context.AdverseReactions.Add(entity);
+
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task UpdateAsync(AdverseReactionDto dto)
+        {
+            var entity = await _context.AdverseReactions
+                .FirstOrDefaultAsync(r => r.ReactionID == dto.ReactionID);
+
+            if (entity == null)
+                throw new InvalidOperationException("Reaction not found.");
+
+            entity.Description = dto.Description;
+            entity.Date = dto.Date;
+            entity.VaccineID = dto.VaccineID;
+            entity.ChildID = dto.ChildID;
+
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var entity = await _context.AdverseReactions
+                .FirstOrDefaultAsync(r => r.ReactionID == id);
+
+            if (entity != null)
+            {
+                _context.AdverseReactions.Remove(entity);
+
+                await _context.SaveChangesAsync();
+            }
+        }
+    }
+
+    // ─── HealthcareProvider ──────────────────────────────────
+    public class HealthcareProviderService : IHealthcareProviderService
+    {
+        private readonly IGenericRepository<HealthcareProvider> _repo;
+        private readonly IMapper _mapper;
+
+        public HealthcareProviderService(IGenericRepository<HealthcareProvider> repo, IMapper mapper)
+        {
+            _repo = repo;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<HealthcareProviderDto>> GetAllAsync()
+            => _mapper.Map<IEnumerable<HealthcareProviderDto>>(await _repo.GetAllAsync());
+
+        public async Task<HealthcareProviderDto?> GetByIdAsync(int id)
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            return entity is null ? null : _mapper.Map<HealthcareProviderDto>(entity);
+        }
+
+        public async Task AddAsync(HealthcareProviderDto dto)
+        {
+            await _repo.AddAsync(_mapper.Map<HealthcareProvider>(dto));
+            await _repo.SaveAsync();
+        }
+
+        public async Task UpdateAsync(HealthcareProviderDto dto)
+        {
+            _repo.Update(_mapper.Map<HealthcareProvider>(dto));
+            await _repo.SaveAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            if (entity is not null) { _repo.Delete(entity); await _repo.SaveAsync(); }
+        }
+    }
+
+    public class NotificationService : INotificationService
+    {
+        private readonly IGenericRepository<Notification> _repo;
+        private readonly IMapper _mapper;
+
+        public NotificationService(IGenericRepository<Notification> repo, IMapper mapper)
+        {
+            _repo = repo;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<NotificationDto>> GetAllAsync()
+            => _mapper.Map<IEnumerable<NotificationDto>>(await _repo.GetAllAsync());
+
+        public async Task<NotificationDto?> GetByIdAsync(int id)
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            return entity is null ? null : _mapper.Map<NotificationDto>(entity);
+        }
+
+        public async Task<IEnumerable<NotificationDto>> GetByUserAsync(string userId)
+        {
+            var notifications = await _repo.FindAsync(n => n.UserID == userId);
+            return _mapper.Map<IEnumerable<NotificationDto>>(notifications);
+        }
+
+        public async Task CreateAsync(NotificationDto dto)
+        {
+            await _repo.AddAsync(_mapper.Map<Notification>(dto));
+            await _repo.SaveAsync();
+        }
+
+        public async Task UpdateAsync(NotificationDto dto)
+        {
+            _repo.Update(_mapper.Map<Notification>(dto));
+            await _repo.SaveAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            if (entity is not null)
+            {
+                _repo.Delete(entity);
+                await _repo.SaveAsync();
+            }
+        }
+    }
+
+    // ─── Complaint ───────────────────────────────────────────
+    public class ComplaintService : IComplaintService
+    {
+        private readonly IGenericRepository<Complaint> _repo;
+        private readonly IMapper _mapper;
+
+        public ComplaintService(IGenericRepository<Complaint> repo, IMapper mapper)
+        {
+            _repo = repo;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<ComplaintDto>> GetAllAsync()
+            => _mapper.Map<IEnumerable<ComplaintDto>>(await _repo.GetAllAsync());
+
+        public async Task<ComplaintDto?> GetByIdAsync(int id)
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            return entity is null ? null : _mapper.Map<ComplaintDto>(entity);
+        }
+
+        public async Task<IEnumerable<ComplaintDto>> GetByUserAsync(string userId)
+        {
+            var complaints = await _repo.FindAsync(c => c.UserID == userId);
+            return _mapper.Map<IEnumerable<ComplaintDto>>(complaints);
+        }
+
+        public async Task SubmitAsync(ComplaintDto dto)
+        {
+            await CreateAsync(dto);
+        }
+
+        public async Task CreateAsync(ComplaintDto dto)
+        {
+            await _repo.AddAsync(_mapper.Map<Complaint>(dto));
+            await _repo.SaveAsync();
+        }
+
+        public async Task UpdateAsync(ComplaintDto dto)
+        {
+            _repo.Update(_mapper.Map<Complaint>(dto));
+            await _repo.SaveAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            if (entity is not null)
+            {
+                _repo.Delete(entity);
+                await _repo.SaveAsync();
+            }
+        }
+    }
+    // ─── Awareness ───────────────────────────────────────────
+    public class AwarenessService : IAwarenessService
+    {
+        private readonly IGenericRepository<Awareness> _repo;
+        private readonly IMapper _mapper;
+
+        public AwarenessService(IGenericRepository<Awareness> repo, IMapper mapper)
+        {
+            _repo = repo;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<AwarenessDto>> GetAllAsync()
+            => _mapper.Map<IEnumerable<AwarenessDto>>(await _repo.GetAllAsync());
+
+        public async Task<AwarenessDto?> GetByIdAsync(int id)
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            return entity is null ? null : _mapper.Map<AwarenessDto>(entity);
+        }
+
+        public async Task<IEnumerable<AwarenessDto>> GetPublishedAsync()
+        {
+            var published = await _repo.FindAsync(a => a.Status == "Published"); // حسب تعريف الحقل Status
+            return _mapper.Map<IEnumerable<AwarenessDto>>(published);
+        }
+
+        public async Task CreateAsync(AwarenessDto dto)
+        {
+            await _repo.AddAsync(_mapper.Map<Awareness>(dto));
+            await _repo.SaveAsync();
+        }
+
+        public async Task UpdateAsync(AwarenessDto dto)
+        {
+            _repo.Update(_mapper.Map<Awareness>(dto));
+            await _repo.SaveAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var entity = await _repo.GetByIdAsync(id);
+            if (entity is not null)
+            {
+                _repo.Delete(entity);
+                await _repo.SaveAsync();
+            }
+        }
     }
 }

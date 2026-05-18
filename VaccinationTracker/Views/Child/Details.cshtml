@@ -1,27 +1,70 @@
 ﻿@using VaccinationTracker.ViewModels
 @model ChildViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
 
-<h2>Child Details</h2>
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500" data-i18n="children.title">My Children</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">@Model.Name</span>
+    </nav>
 
-<div class="card p-3">
+    <div class="glass-card overflow-hidden">
+        <div class="bg-accent-gradient px-6 py-8 sm:px-10">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-navy-950">@Model.Name</h1>
+                    <p class="mt-1 text-navy-900/80">
+                        <span data-i18n="children.age">Age</span>: @Model.Age years
+                    </p>
+                </div>
+                <div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/40 text-4xl backdrop-blur">👶</div>
+            </div>
+        </div>
 
-    <p><strong>Name:</strong> @Model.Name</p>
+        <div class="grid gap-6 p-6 sm:p-10">
+            <section>
+                <h2 class="mb-3 text-sm font-bold uppercase tracking-wide text-lavender-500" data-i18n="children.personalInfo">Personal Information</h2>
+                <ul class="space-y-2 text-slate-700 dark:text-slate-200">
+                    <li>
+                        <span class="font-semibold" data-i18n="children.nationalId">National ID</span>: @Model.NationalID
+                    </li>
+                    <li>
+                        <span class="font-semibold" data-i18n="children.hasDiseases">Has Diseases</span>:
+                        @if (Model.HasDiseases)
+                        {
+                            <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+                                <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                                Yes
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300">
+                                <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                No
+                            </span>
+                        }
+                    </li>
+                </ul>
+            </section>
 
-    <p><strong>Age:</strong> @Model.Age</p>
+            @if (Model.HasDiseases && !string.IsNullOrWhiteSpace(Model.DiseasesDescription))
+            {
+                <section>
+                    <h2 class="mb-3 text-sm font-bold uppercase tracking-wide text-lavender-500" data-i18n="children.medicalDetails">Medical Details</h2>
+                    <div class="rounded-xl bg-lavender-50/50 p-4 dark:bg-lavender-300/5">
+                        <p class="whitespace-pre-wrap text-slate-700 dark:text-slate-300">@Model.DiseasesDescription</p>
+                    </div>
+                </section>
+            }
+        </div>
 
-    <p><strong>National ID:</strong> @Model.NationalID</p>
-
-    <p>
-        <strong>Has Diseases:</strong>
-        @(Model.HasDiseases ? "Yes" : "No")
-    </p>
-
-    @if (Model.HasDiseases)
-    {
-        <p><strong>Diseases Description:</strong> @Model.DiseasesDescription</p>
-    }
-
+        <footer class="flex flex-wrap gap-3 border-t border-lavender-100 px-6 py-4 dark:border-lavender-300/10 sm:px-10">
+            <a asp-action="Edit" asp-route-id="@Model.ChildID" class="btn-tefly" data-i18n="children.edit">Edit</a>
+            <a asp-action="Index" class="btn-tefly-outline" data-i18n="providers.back">Back to list</a>
+        </footer>
+    </div>
 </div>
-
-<a asp-action="Index" class="btn btn-secondary mt-3">Back</a>
-<a asp-action="Edit" asp-route-id="@Model.ChildID" class="btn btn-primary mt-3">Edit</a>

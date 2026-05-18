@@ -1,0 +1,69 @@
+﻿@using VaccinationTracker.ViewModels
+@model IEnumerable<VaccineViewModel>
+@{
+    ViewData["Title"] = "Vaccines";
+}
+
+<div class="space-y-6">
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-800 dark:text-white">Vaccines</h1>
+            <p class="text-slate-500">Manage vaccine information and schedules</p>
+        </div>
+        <a asp-action="Create" class="btn-tefly inline-flex items-center gap-2">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+            <span>Create New Vaccine</span>
+        </a>
+    </header>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <span class="mb-2 text-4xl">💉</span>
+            <p>No vaccines found.</p>
+        </div>
+    }
+    else
+    {
+        <div class="overflow-hidden rounded-3xl border border-lavender-100/80 bg-white/60 backdrop-blur-xl dark:border-lavender-300/10 dark:bg-navy-900/50">
+            <table class="w-full text-sm">
+                <thead class="border-b border-lavender-100 bg-lavender-50/50 text-start text-xs uppercase tracking-wide text-slate-500 dark:border-lavender-300/10 dark:bg-lavender-300/5">
+                    <tr>
+                        <th class="px-4 py-3">Name</th>
+                        <th class="px-4 py-3">Recommended Age</th>
+                        <th class="px-4 py-3">Description</th>
+                        <th class="px-4 py-3 text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var v in Model)
+                    {
+                        <tr class="border-b border-lavender-50 transition hover:bg-lavender-50/40 dark:border-lavender-300/5 dark:hover:bg-lavender-300/5">
+                            <td class="px-4 py-3 font-semibold text-slate-800 dark:text-white">@v.Name</td>
+                            <td class="px-4 py-3">@v.RecommendedAge</td>
+                            <td class="px-4 py-3 max-w-md truncate">@v.Description</td>
+                            <td class="px-4 py-3 text-end space-x-2">
+                                <a asp-action="Details" asp-route-id="@v.VaccineID" class="inline-flex items-center gap-1 text-lavender-500 hover:underline text-xs">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                    Details
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@v.VaccineID" class="inline-flex items-center gap-1 text-lavender-500 hover:underline text-xs">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                                    Edit
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@v.VaccineID" class="inline-flex items-center gap-1 text-red-500 hover:underline text-xs">
+                                    <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <div>
+        <a asp-action="Index" asp-controller="Home" class="btn-tefly-outline">Back to Home</a>
+    </div>
+</div>

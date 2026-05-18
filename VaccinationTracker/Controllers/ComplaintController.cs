@@ -25,6 +25,9 @@ namespace VaccinationTracker.Controllers
 
         public async Task<IActionResult> Index()
         {
+            if (User.IsInRole("Admin"))
+                return RedirectToAction("Index", "Complaints", new { area = "Admin" });
+
             var user = await _userManager.GetUserAsync(User);
 
             var data = await _service.GetByUserAsync(user!.Id);
@@ -32,8 +35,9 @@ namespace VaccinationTracker.Controllers
             return View(_mapper.Map<IEnumerable<ComplaintViewModel>>(data));
         }
 
-        public IActionResult Submit() => View();
-
+        public IActionResult Submit(){
+            return View(new ComplaintViewModel());
+        }
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Submit(ComplaintViewModel vm)
@@ -44,13 +48,36 @@ namespace VaccinationTracker.Controllers
             var user = await _userManager.GetUserAsync(User);
 
             var dto = _mapper.Map<ComplaintDto>(vm);
+
             dto.UserID = user!.Id;
+            dto.Date = DateTime.Now;
+            dto.Status = "Open";
 
             await _service.SubmitAsync(dto);
 
-            TempData["Success"] = "Complaint submitted successfully.";
+            TempData["SuccessMessage"] = "Complaint submitted successfully.";
 
             return RedirectToAction(nameof(Index));
         }
+
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> Submit(ComplaintViewModel vm)
+        //{
+
+        //    if (!ModelState.IsValid)
+        //        return View(vm);
+
+        //    var user = await _userManager.GetUserAsync(User);
+
+        //    var dto = _mapper.Map<ComplaintDto>(vm);
+        //    dto.UserID = user!.Id;
+
+        //    await _service.SubmitAsync(dto);
+
+        //    TempData["Success"] = "Complaint submitted successfully.";
+
+        //    return RedirectToAction(nameof(Index));
+        //}
     }
 }

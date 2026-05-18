@@ -1,0 +1,161 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+    var saved = TempData["ProfileSaved"] as bool? == true;
+    var initials = string.IsNullOrWhiteSpace(Model.Name) ? "?" :
+        string.Concat(Model.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])));
+}
+
+<div x-data="{ editMode: false, saving: false, showSuccess: @(saved ? "true" : "false") }" x-init="if(showSuccess){ setTimeout(()=> showSuccess=false, 4000) }">
+    @if (saved)
+    {
+        <div x-show="showSuccess" x-transition class="mb-6 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
+            <span class="text-xl">✓</span>
+            <span data-i18n="profile.savedSuccess">Profile saved successfully!</span>
+        </div>
+    }
+
+    <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-800 dark:text-white" data-i18n="profile.title">My Profile</h1>
+            <p class="text-slate-500" data-i18n="profile.subtitle">Manage your personal and family information</p>
+        </div>
+        <button type="button" @@click="editMode = !editMode" class="btn-tefly-outline" x-show="!editMode">
+            <span data-i18n="profile.edit">Edit Profile</span>
+        </button>
+    </header>
+
+    <form asp-action="Profile" method="post" enctype="multipart/form-data" @@submit="saving = true">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ProfileImageUrl" />
+
+        <div class="grid gap-6 lg:grid-cols-3">
+            <aside class="glass-card p-6 text-center lg:col-span-1">
+                <div class="relative mx-auto mb-4 h-32 w-32">
+                    @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                    {
+                        <img src="@Model.ProfileImageUrl" alt="@Model.Name" class="h-32 w-32 rounded-full border-4 border-lavender-200 object-cover dark:border-lavender-300/30" />
+                    }
+                    else
+                    {
+                        <span class="flex h-32 w-32 items-center justify-center rounded-full bg-accent-gradient text-4xl font-bold text-navy-950">@initials</span>
+                    }
+                    <span class="absolute bottom-1 end-1 h-4 w-4 rounded-full border-2 border-white bg-emerald-400"></span>
+                </div>
+                <h2 class="text-xl font-bold text-slate-800 dark:text-white">@Model.Name</h2>
+                <p class="text-sm text-slate-500">@Model.Email</p>
+                <p class="mt-2 text-xs text-lavender-500"><span data-i18n="profile.childrenRegistered">Children:</span> @Model.ChildrenCount</p>
+                <div x-show="editMode" class="mt-4" style="display:none;">
+                    <label class="tefly-label" data-i18n="profile.changePhoto">Change photo</label>
+                    <input type="file" name="profilePhoto" accept="image/*" class="mt-1 w-full text-sm" />
+                </div>
+            </aside>
+
+            <div class="space-y-6 lg:col-span-2">
+                <section class="glass-card p-6">
+                    <h3 class="mb-4 text-lg font-bold text-slate-800 dark:text-white" data-i18n="profile.personalInfo">Personal Information</h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div class="sm:col-span-2">
+                            <label asp-for="Name" class="tefly-label" data-i18n="profile.fullName">Full Name</label>
+                            <input asp-for="Name" class="tefly-input" readonly x-bind:readonly="!editMode" />
+                            <span asp-validation-for="Name" class="text-sm text-red-500"></span>
+                        </div>
+                        <div>
+                            <label asp-for="DateOfBirth" class="tefly-label" data-i18n="profile.dob">Date of Birth</label>
+                            <input asp-for="DateOfBirth" type="date" class="tefly-input" readonly x-bind:readonly="!editMode" />
+                        </div>
+                        <div>
+                            <label asp-for="Gender" class="tefly-label" data-i18n="profile.gender">Gender</label>
+                            <select asp-for="Gender" class="tefly-input" disabled x-bind:disabled="!editMode">
+                                <option value="">—</option>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label asp-for="NationalID" class="tefly-label" data-i18n="profile.nationalId">National ID</label>
+                            <input asp-for="NationalID" class="tefly-input" readonly x-bind:readonly="!editMode" />
+                        </div>
+                        <div>
+                            <label asp-for="Age" class="tefly-label" data-i18n="profile.age">Age</label>
+                            <input asp-for="Age" type="number" class="tefly-input" readonly x-bind:readonly="!editMode" />
+                        </div>
+                        <div>
+                            <label asp-for="Email" class="tefly-label" data-i18n="auth.email">Email</label>
+                            <input asp-for="Email" class="tefly-input" readonly x-bind:readonly="!editMode" />
+                            <span asp-validation-for="Email" class="text-sm text-red-500"></span>
+                        </div>
+                        <div>
+                            <label asp-for="Phone" class="tefly-label" data-i18n="profile.phone">Phone</label>
+                            <input asp-for="Phone" class="tefly-input" readonly x-bind:readonly="!editMode" />
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label asp-for="Address" class="tefly-label" data-i18n="profile.address">Address</label>
+                            <input asp-for="Address" class="tefly-input" readonly x-bind:readonly="!editMode" />
+                        </div>
+                        <div>
+                            <label asp-for="City" class="tefly-label" data-i18n="profile.city">City</label>
+                            <input asp-for="City" class="tefly-input" readonly x-bind:readonly="!editMode" />
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-card p-6">
+                    <h3 class="mb-4 text-lg font-bold" data-i18n="profile.emergency">Emergency Contact</h3>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <label asp-for="EmergencyContactName" class="tefly-label" data-i18n="profile.emergencyName">Contact Name</label>
+                            <input asp-for="EmergencyContactName" class="tefly-input" readonly x-bind:readonly="!editMode" />
+                        </div>
+                        <div>
+                            <label asp-for="EmergencyContactPhone" class="tefly-label" data-i18n="profile.emergencyPhone">Contact Phone</label>
+                            <input asp-for="EmergencyContactPhone" class="tefly-input" readonly x-bind:readonly="!editMode" />
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-card p-6">
+                    <h3 class="mb-4 text-lg font-bold" data-i18n="profile.family">Family Information</h3>
+                    <label asp-for="FamilyNotes" class="tefly-label" data-i18n="profile.familyNotes">Notes</label>
+                    <textarea asp-for="FamilyNotes" rows="3" class="tefly-input" readonly x-bind:readonly="!editMode"></textarea>
+                </section>
+
+                <section class="glass-card p-6">
+                    <h3 class="mb-4 text-lg font-bold" data-i18n="profile.preferences">Notification & Privacy</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3">
+                            <input asp-for="NotifyByEmail" type="checkbox" class="h-4 w-4 rounded" disabled x-bind:disabled="!editMode" />
+                            <span data-i18n="profile.notifyEmail">Email notifications</span>
+                        </label>
+                        <label class="flex items-center gap-3">
+                            <input asp-for="NotifyBySms" type="checkbox" class="h-4 w-4 rounded" disabled x-bind:disabled="!editMode" />
+                            <span data-i18n="profile.notifySms">SMS notifications</span>
+                        </label>
+                        <label class="flex items-center gap-3">
+                            <input asp-for="NotifyAppointmentReminders" type="checkbox" class="h-4 w-4 rounded" disabled x-bind:disabled="!editMode" />
+                            <span data-i18n="profile.notifyAppointments">Appointment reminders</span>
+                        </label>
+                        <label class="flex items-center gap-3">
+                            <input asp-for="NotifyVaccinationUpdates" type="checkbox" class="h-4 w-4 rounded" disabled x-bind:disabled="!editMode" />
+                            <span data-i18n="profile.notifyVaccines">Vaccination updates</span>
+                        </label>
+                        <label class="flex items-center gap-3">
+                            <input asp-for="ShareDataWithProviders" type="checkbox" class="h-4 w-4 rounded" disabled x-bind:disabled="!editMode" />
+                            <span data-i18n="profile.shareProviders">Share data with healthcare providers</span>
+                        </label>
+                    </div>
+                </section>
+
+                <div x-show="editMode" class="flex flex-wrap gap-3" style="display:none;">
+                    <button type="submit" class="btn-tefly min-w-[140px] justify-center" :disabled="saving">
+                        <span x-show="!saving" data-i18n="profile.save">Save changes</span>
+                        <span x-show="saving" data-i18n="profile.saving">Saving…</span>
+                    </button>
+                    <button type="button" @@click="editMode = false; saving = false" class="btn-tefly-outline" data-i18n="profile.cancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

@@ -7,24 +7,14 @@ using System.Text;
 namespace VaccinationTracker.DAL.Models
 {
     public class Notification
-    {
-        // ERD: NotificationID int PK
-        [Key]
+    {   [Key]
         public int NotificationID { get; set; }
-
-        // ERD: UserID int FK → User
-        [Required]
+ [Required]
         public string UserID { get; set; } = string.Empty;
         [ForeignKey(nameof(UserID))]
         public ApplicationUser? User { get; set; }
-
-        // ERD: Message text
         public string? Message { get; set; }
-
-        // ERD: Date date
         public DateOnly Date { get; set; }
-
-        // ERD: Type varchar  (e.g. "Reminder", "Alert", "Info")
         [MaxLength(50)]
         public string? Type { get; set; }
     }

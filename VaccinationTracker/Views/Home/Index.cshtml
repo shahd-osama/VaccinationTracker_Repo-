@@ -1,46 +1,78 @@
-﻿@using VaccinationTracker.ViewModels
-@* @{
-    ViewData["Title"] = "Home Page";
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div> *@
-
-@model DashboardViewModel
-
-<h2>Dashboard</h2>
-
-<div class="row">
-    <div class="col-md-3">Children: @Model.TotalChildren</div>
-    <div class="col-md-3">Upcoming: @Model.UpcomingVaccinations</div>
-    <div class="col-md-3">Overdue: @Model.OverdueVaccinations</div>
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <i class="fas fa-child fa-2x text-primary"></i>
+            <h3>@Model.TotalChildren</h3>
+            <p>Total Children</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <i class="fas fa-syringe fa-2x text-warning"></i>
+            <h3>@Model.UpcomingVaccinations</h3>
+            <p>Upcoming</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <i class="fas fa-exclamation-triangle fa-2x text-danger"></i>
+            <h3>@Model.OverdueVaccinations</h3>
+            <p>Overdue</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <i class="fas fa-calendar-alt fa-2x text-success"></i>
+            <h3>@Model.UpcomingAppointments.Count()</h3>
+            <p>Appointments</p>
+        </div>
+    </div>
 </div>
 
-<div>
-    <ul class="navbar-nav">
-   
-    
-        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
-
-        <li><a asp-controller="Child" asp-action="Index">Children</a></li>
-
-        <li><a asp-controller="Vaccine" asp-action="Index">Vaccines</a></li>
-
-        <li><a asp-controller="Appointment" asp-action="ByChild">Appointments</a></li>
-
-        <li><a asp-controller="VaccinationRecord" asp-action="ByChild">Records</a></li>
-
-        <li><a asp-controller="HealthcareProvider" asp-action="Index">Providers</a></li>
-
-        <li><a asp-controller="AdverseReaction" asp-action="ByChild">Reactions</a></li>
-
-        <li><a asp-controller="Awareness" asp-action="Index">Awareness</a></li>
-
-        <li><a asp-controller="Complaint" asp-action="Index">Complaints</a></li>
-
-        <li><a asp-controller="Notification" asp-action="Index">Notifications</a></li>
-
-    </ul>  
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white"><i class="fas fa-calendar-week"></i> Upcoming Appointments</div>
+            <div class="card-body">
+                @if (!Model.UpcomingAppointments.Any())
+                {
+                    <p class="text-muted">No upcoming appointments</p>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var app in Model.UpcomingAppointments)
+                        {
+                            <li class="list-group-item">@app.Date.ToString("dd MMM yyyy") - @app.Vaccine?.Name</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white"><i class="fas fa-notes-medical"></i> Recent Vaccinations</div>
+            <div class="card-body">
+                @if (!Model.RecentRecords.Any())
+                {
+                    <p class="text-muted">No recent records</p>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var rec in Model.RecentRecords)
+                        {
+                            <li class="list-group-item">@rec.DateGiven.ToString("dd MMM yyyy") - @rec.Vaccine?.Name</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
 </div>

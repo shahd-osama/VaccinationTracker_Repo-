@@ -1,0 +1,56 @@
+﻿@using VaccinationTracker.ViewModels
+@model VaccineViewModel
+@{
+    ViewData["Title"] = "Create Vaccine";
+}
+
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500">Vaccines</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">Create New</span>
+    </nav>
+
+    <div class="glass-card p-6 sm:p-8">
+        <h1 class="mb-6 text-2xl font-bold text-slate-800 dark:text-white">Create New Vaccine</h1>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="space-y-4">
+                <div>
+                    <label asp-for="Name" class="tefly-label">Vaccine Name</label>
+                    <input asp-for="Name" class="tefly-input w-full" />
+                    <span asp-validation-for="Name" class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Description" class="tefly-label">Description</label>
+                    <textarea asp-for="Description" rows="3" class="tefly-input w-full"></textarea>
+                    <span asp-validation-for="Description" class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label asp-for="RecommendedAge" class="tefly-label">Recommended Age</label>
+                    <input asp-for="RecommendedAge" class="tefly-input w-full" placeholder="e.g., 2 months, 4-6 years" />
+                    <span asp-validation-for="RecommendedAge" class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label asp-for="DosageInfo" class="tefly-label">Dosage Info</label>
+                    <textarea asp-for="DosageInfo" rows="2" class="tefly-input w-full" placeholder="e.g., 0.5 ml intramuscular"></textarea>
+                    <span asp-validation-for="DosageInfo" class="text-xs text-red-500"></span>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+                <button type="submit" class="btn-tefly">Save</button>
+                <a asp-action="Index" class="btn-tefly-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

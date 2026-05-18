@@ -1,35 +1,61 @@
 ﻿@using VaccinationTracker.ViewModels
 @model ChildViewModel
+@{
+    ViewData["Title"] = "Add Child";
+}
 
-<form asp-action="Create">
-    <form asp-action="Create">
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500" data-i18n="children.title">My Children</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200" data-i18n="children.addChild">Add Child</span>
+    </nav>
 
-        <div class="mb-3">
-            <label>Name</label>
-            <input asp-for="Name" class="form-control" />
-        </div>
+    <div class="glass-card p-6 sm:p-8">
+        <h1 class="mb-6 text-2xl font-bold text-slate-800 dark:text-white" data-i18n="children.addNew">Add New Child</h1>
 
-        <div class="mb-3">
-            <label>Age</label>
-            <input asp-for="Age" class="form-control" />
-        </div>
+        <form asp-action="Create" method="post" x-data="{ hasDiseases: false }" x-init="hasDiseases = @(Model?.HasDiseases.ToString().ToLower() ?? "false")">
+            @Html.AntiForgeryToken()
 
-        <div class="mb-3">
-            <label>National ID</label>
-            <input asp-for="NationalID" class="form-control" />
-        </div>
+            <div class="space-y-4">
+                <div>
+                    <label asp-for="Name" class="tefly-label" data-i18n="children.name">Name</label>
+                    <input asp-for="Name" class="tefly-input w-full" />
+                    <span asp-validation-for="Name" class="text-xs text-red-500"></span>
+                </div>
 
-        <div class="form-check mb-3">
-            <input asp-for="HasDiseases" class="form-check-input" />
-            <label class="form-check-label">Has Diseases</label>
-        </div>
+                <div>
+                    <label asp-for="Age" class="tefly-label" data-i18n="children.age">Age</label>
+                    <input asp-for="Age" type="number" class="tefly-input w-full" />
+                    <span asp-validation-for="Age" class="text-xs text-red-500"></span>
+                </div>
 
-        <div class="mb-3">
-            <label>Diseases Description</label>
-            <textarea asp-for="DiseasesDescription" class="form-control"></textarea>
-        </div>
+                <div>
+                    <label asp-for="NationalID" class="tefly-label" data-i18n="children.nationalId">National ID</label>
+                    <input asp-for="NationalID" class="tefly-input w-full" />
+                    <span asp-validation-for="NationalID" class="text-xs text-red-500"></span>
+                </div>
 
-        <button type="submit" class="btn btn-success">Save</button>
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" asp-for="HasDiseases" class="h-4 w-4 rounded border-lavender-300 text-lavender-500 focus:ring-lavender-500" x-model="hasDiseases" />
+                    <label asp-for="HasDiseases" class="text-sm font-medium text-slate-700 dark:text-slate-200" data-i18n="children.hasDiseases">Has Diseases</label>
+                </div>
 
-    </form>
-</form>
+                <div x-show="hasDiseases" x-transition.duration.200ms>
+                    <label asp-for="DiseasesDescription" class="tefly-label" data-i18n="children.diseasesDesc">Diseases Description</label>
+                    <textarea asp-for="DiseasesDescription" rows="3" class="tefly-input w-full"></textarea>
+                    <span asp-validation-for="DiseasesDescription" class="text-xs text-red-500"></span>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+                <button type="submit" class="btn-tefly" data-i18n="children.save">Save</button>
+                <a asp-action="Index" class="btn-tefly-outline" data-i18n="profile.cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

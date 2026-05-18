@@ -3,176 +3,112 @@
   "WorkspaceRootPath": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\child\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\child\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\vaccinationrecord\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\vaccinationrecord\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\childcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\childcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\child\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\child\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\child\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\child\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\complaintcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\complaintcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\adversereactioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\adversereactioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\adversereactionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\adversereactionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\adversereaction\\report.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\adversereaction\\report.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\adversereaction\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\adversereaction\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\appointment\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\appointment\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\appointment\\book.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\appointment\\book.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\complaint\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\complaint\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.bll\\services\\services.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|solutionrelative:vaccinationtracker.bll\\services\\services.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.bll\\services\\interfaces\\iservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|solutionrelative:vaccinationtracker.bll\\services\\interfaces\\iservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\repositories\\interfaces\\ispecificrepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\repositories\\interfaces\\ispecificrepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\models\\complaint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\models\\complaint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.bll\\dtos\\dtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|solutionrelative:vaccinationtracker.bll\\dtos\\dtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\complaint\\submit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\complaint\\submit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\models\\adversereaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\models\\adversereaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\models\\vaccine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\models\\vaccine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\models\\child.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\models\\child.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\child\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\child\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\childviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\childviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\home\\welcome.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\home\\welcome.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\mappings\\viewmodelmappingprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\mappings\\viewmodelmappingprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\vaccine\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\vaccine\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\vaccine\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\vaccine\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\vaccinationrecordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\vaccinationrecordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\vaccinationrecord\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\vaccinationrecord\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\vaccinationrecord\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\vaccinationrecord\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\vaccinationrecordcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\vaccinationrecordcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\notification\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\notification\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.bll\\services\\services.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|solutionrelative:vaccinationtracker.bll\\services\\services.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\controllers\\adversereactionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\controllers\\adversereactionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\controllers\\complaintscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\controllers\\complaintscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\adversereactions\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\adversereactions\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\adversereactions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\adversereactions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\adversereactionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\adversereactionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\adversereactioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\adversereactioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\healthcareprovidercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\healthcareprovidercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\adversereaction\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\adversereaction\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\adversereaction\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\adversereaction\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\controllers\\vaccinecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\controllers\\vaccinecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\controllers\\healthcareproviderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\controllers\\healthcareproviderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\models\\complaint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\models\\complaint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\complaintviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\complaintviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\complaintcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\complaintcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.bll\\dtos\\dtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|solutionrelative:vaccinationtracker.bll\\dtos\\dtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\complaints\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\complaints\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\complaint\\submit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\complaint\\submit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\complaint\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\complaint\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\complaints\\submit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\complaints\\submit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\complaints\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\complaints\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\data\\dataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\data\\dataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\healthcareprovider\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -183,64 +119,192 @@
       "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\healthcareprovider\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\awareness\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\awareness\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\awareness\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\awareness\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\appointment\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\appointment\\bychild.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\vaccinationrecordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\vaccinationrecordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\appointment\\book.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\appointment\\book.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\models\\vaccinationrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\models\\vaccinationrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Migrations\\20260429215641_InitialCreate1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:VaccinationTracker.DAL\\Migrations\\20260429215641_InitialCreate1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\healthcareproviders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\healthcareproviders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\vaccinationtracker.dal.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\vaccinationtracker.dal.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\vaccine\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\vaccine\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.bll\\vaccinationtracker.bll.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{6C0DD052-64EE-10F6-A604-349CCB6688B4}|VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj|solutionrelative:vaccinationtracker.bll\\vaccinationtracker.bll.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\vaccine\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\vaccine\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\vaccinationtracker.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\vaccinationtracker.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\vaccine\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\vaccine\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\vaccine\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\vaccine\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\vaccine\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\vaccine\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\healthcareproviderviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\healthcareproviderviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\vaccinationrecordcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\vaccinationrecordcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\awareness\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\awareness\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\vaccinecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\vaccinecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\awareness\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\awareness\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\repositories\\concreterepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\repositories\\concreterepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\models\\awareness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\models\\awareness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\awarenessviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\awarenessviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\appointmentviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\appointmentviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\models\\healthcareprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\models\\healthcareprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\vaccinationtracker.dal.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\vaccinationtracker.dal.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\child\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\child\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\child\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\child\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\child\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\child\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\child\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\child\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\healthcareproviders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\healthcareproviders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\areas\\admin\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\areas\\admin\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\shared\\_babymascot.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\shared\\_babymascot.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker.dal\\migrations\\20260517160427_final.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A500DC7-15F9-BB06-DE23-D50A683242E9}|VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj|solutionrelative:vaccinationtracker.dal\\migrations\\20260517160427_final.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\notificationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\notificationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\controllers\\awarenesscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\controllers\\awarenesscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\notification\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\notification\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\home\\welcome.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\home\\welcome.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\wwwroot\\js\\theme-switcher.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\wwwroot\\js\\theme-switcher.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|c:\\users\\shahd\\source\\repos\\vaccinationtracker\\vaccinationtracker\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83E1DCC3-4FFF-5826-B0D5-CD7D5D603A85}|VaccinationTracker\\VaccinationTracker.csproj|solutionrelative:vaccinationtracker\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -250,227 +314,227 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "AppointmentController.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AppointmentController.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\AppointmentController.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AppointmentController.cs",
-              "RelativeToolTip": "VaccinationTracker\\Controllers\\AppointmentController.cs",
-              "ViewState": "AgIAAC8AAAAAAAAAAAAuwD4AAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T19:49:27.173Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ChildController.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\ChildController.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\ChildController.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\ChildController.cs",
-              "RelativeToolTip": "VaccinationTracker\\Controllers\\ChildController.cs",
-              "ViewState": "AgIAAEEAAAAAAAAAAAAzwEwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T19:49:30.844Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "ComplaintController.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\ComplaintController.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\ComplaintController.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\ComplaintController.cs",
-              "RelativeToolTip": "VaccinationTracker\\Controllers\\ComplaintController.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T19:48:04.908Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Create.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Child\\Create.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Create.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Child\\Create.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:00:24.56Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Edit.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Child\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Edit.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Child\\Edit.cshtml",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAQwDQAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:02:30.774Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Index.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Child\\Index.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Index.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Child\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T21:59:33.551Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\AccountController.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "VaccinationTracker\\Controllers\\AccountController.cs",
-              "ViewState": "AgIAAEUAAAAAAAAAAAAAwF4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T22:36:51.568Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "AdverseReactionController.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AdverseReactionController.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\AdverseReactionController.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AdverseReactionController.cs",
-              "RelativeToolTip": "VaccinationTracker\\Controllers\\AdverseReactionController.cs",
-              "ViewState": "AgIAAD4AAAAAAAAAAAAAwFIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T19:49:24.641Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "AdverseReactionViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\AdverseReactionViewModel.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\AdverseReactionViewModel.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\AdverseReactionViewModel.cs",
-              "RelativeToolTip": "VaccinationTracker\\ViewModels\\AdverseReactionViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T00:47:57.126Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Report.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\AdverseReaction\\Report.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\AdverseReaction\\Report.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\AdverseReaction\\Report.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\AdverseReaction\\Report.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T21:44:26.234Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "ByChild.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\AdverseReaction\\ByChild.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\AdverseReaction\\ByChild.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\AdverseReaction\\ByChild.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\AdverseReaction\\ByChild.cshtml",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAQwCMAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T21:44:12.419Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "ByChild.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Appointment\\ByChild.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Appointment\\ByChild.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Appointment\\ByChild.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Appointment\\ByChild.cshtml",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAADMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T21:44:47.713Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Book.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Appointment\\Book.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Appointment\\Book.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Appointment\\Book.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Appointment\\Book.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T21:44:45.155Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Complaint\\Index.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Complaint\\Index.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Complaint\\Index.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Complaint\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:16:35.845Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
               "Title": "Services.cs",
               "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.BLL\\Services\\Services.cs",
               "RelativeDocumentMoniker": "VaccinationTracker.BLL\\Services\\Services.cs",
               "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.BLL\\Services\\Services.cs",
               "RelativeToolTip": "VaccinationTracker.BLL\\Services\\Services.cs",
-              "ViewState": "AgIAAAgBAAAAAAAAAAAYwBYBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAOEBAAAAAAAAAAAmwO0BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T20:32:34.211Z",
+              "WhenOpened": "2026-05-18T17:45:02.672Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AdverseReactionsController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Controllers\\AdverseReactionsController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Controllers\\AdverseReactionsController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Controllers\\AdverseReactionsController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Controllers\\AdverseReactionsController.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAkwDgAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T16:44:07.322Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ByChild.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\VaccinationRecord\\ByChild.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\VaccinationRecord\\ByChild.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\VaccinationRecord\\ByChild.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\VaccinationRecord\\ByChild.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAC8AAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T13:00:16.419Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\VaccinationRecord\\Create.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\VaccinationRecord\\Create.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\VaccinationRecord\\Create.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\VaccinationRecord\\Create.cshtml",
+              "ViewState": "AgIAABcAAAAAAAAAAAAkwEsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T13:00:32.366Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "VaccinationRecordViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\VaccinationRecordViewModel.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\VaccinationRecordViewModel.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\VaccinationRecordViewModel.cs",
+              "RelativeToolTip": "VaccinationTracker\\ViewModels\\VaccinationRecordViewModel.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAwwBIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T15:03:39.513Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "VaccinationRecordController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\VaccinationRecordController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\VaccinationRecordController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\VaccinationRecordController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Controllers\\VaccinationRecordController.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAQwJYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T13:23:56.15Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ComplaintsController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Controllers\\ComplaintsController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Controllers\\ComplaintsController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Controllers\\ComplaintsController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Controllers\\ComplaintsController.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAuwGcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T14:48:50.548Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\AdverseReactions\\Delete.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\AdverseReactions\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\AdverseReactions\\Delete.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\AdverseReactions\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAG4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T16:45:20.015Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\AdverseReactions\\Index.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\AdverseReactions\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\AdverseReactions\\Index.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\AdverseReactions\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T16:44:57.953Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AdverseReactionViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\AdverseReactionViewModel.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\AdverseReactionViewModel.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\AdverseReactionViewModel.cs",
+              "RelativeToolTip": "VaccinationTracker\\ViewModels\\AdverseReactionViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAoAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T17:19:28.167Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AdverseReactionController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AdverseReactionController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\AdverseReactionController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AdverseReactionController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Controllers\\AdverseReactionController.cs",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAYwHgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T16:33:56.588Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 15,
-              "Title": "IServices.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.BLL\\Services\\Interfaces\\IServices.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker.BLL\\Services\\Interfaces\\IServices.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.BLL\\Services\\Interfaces\\IServices.cs",
-              "RelativeToolTip": "VaccinationTracker.BLL\\Services\\Interfaces\\IServices.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAUwDIAAAA6AAAAAAAAAA==",
+              "Title": "VaccineController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Controllers\\VaccineController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Controllers\\VaccineController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Controllers\\VaccineController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Controllers\\VaccineController.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAwwEYAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T20:32:22.431Z",
+              "WhenOpened": "2026-05-16T13:38:00.66Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAJsAAAAAAAAAAAAkwLEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:59:24.464Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ByChild.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\AdverseReaction\\ByChild.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\AdverseReaction\\ByChild.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\AdverseReaction\\ByChild.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\AdverseReaction\\ByChild.cshtml",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAkwIcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:56:34.41Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\AdverseReaction\\Create.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\AdverseReaction\\Create.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\AdverseReaction\\Create.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\AdverseReaction\\Create.cshtml",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAkwF4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T14:25:12.846Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HealthcareProviderController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\HealthcareProviderController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\HealthcareProviderController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\HealthcareProviderController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Controllers\\HealthcareProviderController.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T13:33:05.789Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 16,
-              "Title": "ISpecificRepositories.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Repositories\\Interfaces\\ISpecificRepositories.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Repositories\\Interfaces\\ISpecificRepositories.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Repositories\\Interfaces\\ISpecificRepositories.cs",
-              "RelativeToolTip": "VaccinationTracker.DAL\\Repositories\\Interfaces\\ISpecificRepositories.cs",
-              "ViewState": "AgIAACcAAAAAAAAAAAAuwA4AAAA7AAAAAAAAAA==",
+              "Title": "HealthcareProvidersController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Controllers\\HealthcareProvidersController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Controllers\\HealthcareProvidersController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Controllers\\HealthcareProvidersController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Controllers\\HealthcareProvidersController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T20:06:09.956Z",
+              "WhenOpened": "2026-05-18T13:25:45.015Z",
               "EditorCaption": ""
             },
             {
@@ -481,556 +545,749 @@
               "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Models\\Complaint.cs",
               "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Complaint.cs",
               "RelativeToolTip": "VaccinationTracker.DAL\\Models\\Complaint.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAYwB0AAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAsAAAAAAAAAAIA8wBMAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T01:00:23.331Z",
+              "WhenOpened": "2026-05-18T14:46:53.847Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 18,
-              "Title": "Dtos.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.BLL\\DTOs\\Dtos.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker.BLL\\DTOs\\Dtos.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.BLL\\DTOs\\Dtos.cs",
-              "RelativeToolTip": "VaccinationTracker.BLL\\DTOs\\Dtos.cs",
-              "ViewState": "AgIAAHwAAAAAAAAAAAAcwIkAAAAFAAAAAAAAAA==",
+              "Title": "ComplaintViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\ComplaintViewModel.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\ComplaintViewModel.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\ComplaintViewModel.cs",
+              "RelativeToolTip": "VaccinationTracker\\ViewModels\\ComplaintViewModel.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAnwA4AAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T00:59:53.85Z",
+              "WhenOpened": "2026-05-18T16:04:48.07Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 19,
-              "Title": "Submit.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Complaint\\Submit.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Complaint\\Submit.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Complaint\\Submit.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Complaint\\Submit.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:17:12.964Z",
+              "Title": "ComplaintController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\ComplaintController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\ComplaintController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\ComplaintController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Controllers\\ComplaintController.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAmwDwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T14:56:23.079Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 20,
-              "Title": "AdverseReaction.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\AdverseReaction.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Models\\AdverseReaction.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\AdverseReaction.cs",
-              "RelativeToolTip": "VaccinationTracker.DAL\\Models\\AdverseReaction.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Title": "Dtos.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.BLL\\DTOs\\Dtos.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker.BLL\\DTOs\\Dtos.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.BLL\\DTOs\\Dtos.cs",
+              "RelativeToolTip": "VaccinationTracker.BLL\\DTOs\\Dtos.cs",
+              "ViewState": "AgIAAIAAAAAAAAAAAIA1wIwAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T00:48:57.809Z",
+              "WhenOpened": "2026-05-18T16:16:36.638Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 21,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAABoAAAAAAAAAAAAUwBYAAAADAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Index.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Index.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Index.cshtml",
+              "ViewState": "AgIAACgAAAAAAAAAAAAuwDUAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T21:58:40.976Z",
+              "WhenOpened": "2026-05-18T14:49:40.317Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 22,
-              "Title": "Vaccine.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Vaccine.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Models\\Vaccine.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Vaccine.cs",
-              "RelativeToolTip": "VaccinationTracker.DAL\\Models\\Vaccine.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAIwCAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T22:07:56.983Z",
+              "Title": "Submit.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Complaint\\Submit.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Complaint\\Submit.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Complaint\\Submit.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Complaint\\Submit.cshtml",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAqwBgAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:58:25.643Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 23,
-              "Title": "Child.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Child.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Models\\Child.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Child.cs",
-              "RelativeToolTip": "VaccinationTracker.DAL\\Models\\Child.cs",
-              "ViewState": "AgIAABQAAAAAAAAAAAA2wCgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T00:04:15.4Z",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Complaint\\Index.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Complaint\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Complaint\\Index.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Complaint\\Index.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAqwD8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:58:16.678Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 24,
-              "Title": "Appointment.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Appointment.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Models\\Appointment.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Appointment.cs",
-              "RelativeToolTip": "VaccinationTracker.DAL\\Models\\Appointment.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAiwCsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T00:42:25.992Z",
+              "Title": "Submit.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Submit.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Submit.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Submit.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Submit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T16:00:32.149Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 25,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\HomeController.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "VaccinationTracker\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAA1wEAAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T19:49:36.592Z",
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Edit.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Edit.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\Complaints\\Edit.cshtml",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAqwDUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T14:49:54.27Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 26,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAACUAAAAAAAAAAAAUwDMAAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T23:02:34.861Z",
+              "Title": "DataSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Data\\DataSeeder.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Data\\DataSeeder.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Data\\DataSeeder.cs",
+              "RelativeToolTip": "VaccinationTracker.DAL\\Data\\DataSeeder.cs",
+              "ViewState": "AgIAANQAAAAAAAAAAAAqwDoAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T14:41:37.614Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 27,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Details.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Child\\Details.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Details.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Child\\Details.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:02:03.629Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "ChildViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\ChildViewModel.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\ChildViewModel.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\ChildViewModel.cs",
-              "RelativeToolTip": "VaccinationTracker\\ViewModels\\ChildViewModel.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T00:06:20.964Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "Welcome.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Home\\Welcome.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Home\\Welcome.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Home\\Welcome.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Home\\Welcome.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T23:50:17.413Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "Register.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Account\\Register.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Account\\Register.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Account\\Register.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Account\\Register.cshtml",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAAB8AAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:44:31.059Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Account\\Login.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Account\\Login.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Account\\Login.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Account\\Login.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:44:12.02Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Program.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Program.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Program.cs",
-              "RelativeToolTip": "VaccinationTracker\\Program.cs",
-              "ViewState": "AgIAAEgAAAAAAAAAAAAAAG8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T22:47:26.018Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "_ValidationScriptsPartial.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T23:17:33.359Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "_LoginPartial.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_LoginPartial.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Shared\\_LoginPartial.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_LoginPartial.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Shared\\_LoginPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T23:18:11.727Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
-              "Title": "ViewModelMappingProfile.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Mappings\\ViewModelMappingProfile.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Mappings\\ViewModelMappingProfile.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Mappings\\ViewModelMappingProfile.cs",
-              "RelativeToolTip": "VaccinationTracker\\Mappings\\ViewModelMappingProfile.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T23:00:26.376Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "LoginViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\LoginViewModel.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\LoginViewModel.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\LoginViewModel.cs",
-              "RelativeToolTip": "VaccinationTracker\\ViewModels\\LoginViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T22:39:59.556Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 37,
-              "Title": "RegisterViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\RegisterViewModel.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\RegisterViewModel.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\RegisterViewModel.cs",
-              "RelativeToolTip": "VaccinationTracker\\ViewModels\\RegisterViewModel.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAiwCgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T22:38:32.072Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 43,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\HealthcareProvider\\Index.cshtml",
               "RelativeDocumentMoniker": "VaccinationTracker\\Views\\HealthcareProvider\\Index.cshtml",
               "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\HealthcareProvider\\Index.cshtml",
               "RelativeToolTip": "VaccinationTracker\\Views\\HealthcareProvider\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T21:50:59.676Z",
+              "WhenOpened": "2026-05-16T12:58:41.896Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Notification\\Index.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Notification\\Index.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Notification\\Index.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Notification\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:18:00.024Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 41,
-              "Title": "ByChild.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\VaccinationRecord\\ByChild.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\VaccinationRecord\\ByChild.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\VaccinationRecord\\ByChild.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\VaccinationRecord\\ByChild.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:06:29.226Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 38,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Vaccine\\Details.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Vaccine\\Details.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Vaccine\\Details.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Vaccine\\Details.cshtml",
-              "ViewState": "AgIAAAQAAAAAAAAAAAAAAAQAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:03:50.785Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 28,
               "Title": "Details.cshtml",
               "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\HealthcareProvider\\Details.cshtml",
               "RelativeDocumentMoniker": "VaccinationTracker\\Views\\HealthcareProvider\\Details.cshtml",
               "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\HealthcareProvider\\Details.cshtml",
               "RelativeToolTip": "VaccinationTracker\\Views\\HealthcareProvider\\Details.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAiAAAAAAAAAA==",
+              "ViewState": "AgIAACsAAAAAAAAAAAAqwDwAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T21:50:21.773Z",
+              "WhenOpened": "2026-05-16T12:58:34.109Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\VaccinationRecord\\Create.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\VaccinationRecord\\Create.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\VaccinationRecord\\Create.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\VaccinationRecord\\Create.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAHAAAAAAAAAA==",
+              "DocumentIndex": 29,
+              "Title": "GenericRepository.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Repositories\\GenericRepository.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Repositories\\GenericRepository.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Repositories\\GenericRepository.cs",
+              "RelativeToolTip": "VaccinationTracker.DAL\\Repositories\\GenericRepository.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T15:38:57.475Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "ByChild.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Appointment\\ByChild.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Appointment\\ByChild.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Appointment\\ByChild.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Appointment\\ByChild.cshtml",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAqwGwAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:10:51.86Z",
+              "WhenOpened": "2026-05-16T12:57:11.215Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Book.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Appointment\\Book.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Appointment\\Book.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Appointment\\Book.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Appointment\\Book.cshtml",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAqwEcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:56:55.635Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "AppointmentController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AppointmentController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\AppointmentController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AppointmentController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Controllers\\AppointmentController.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAqwD8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-17T12:45:28.338Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Program.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Program.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Program.cs",
+              "RelativeToolTip": "VaccinationTracker\\Program.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAAF0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T13:15:16.921Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\HealthcareProviders\\Details.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\HealthcareProviders\\Details.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\HealthcareProviders\\Details.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\HealthcareProviders\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T13:30:01.567Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Delete.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Delete.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Delete.cshtml",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAqwDUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T13:42:16.378Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Details.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Details.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Details.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Details.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAqwC0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T13:00:40.469Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Edit.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Edit.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Edit.cshtml",
+              "ViewState": "AgIAACIAAAAAAAAAAAAqwDoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T13:42:02.672Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Create.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Create.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Create.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Create.cshtml",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAqwDcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T13:41:36.728Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 39,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Vaccine\\Index.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Vaccine\\Index.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Vaccine\\Index.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Vaccine\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABCAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Index.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Index.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\Vaccine\\Index.cshtml",
+              "ViewState": "AgIAACwAAAAAAAAAAAAqwEQAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:03:23.691Z",
+              "WhenOpened": "2026-05-16T13:00:49.421Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Awareness\\Index.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Awareness\\Index.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Awareness\\Index.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Awareness\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:14:51.388Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 46,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Awareness\\Details.cshtml",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Awareness\\Details.cshtml",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Awareness\\Details.cshtml",
-              "RelativeToolTip": "VaccinationTracker\\Views\\Awareness\\Details.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-29T22:15:31.663Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 47,
-              "Title": "VaccinationRecordViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\VaccinationRecordViewModel.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\VaccinationRecordViewModel.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\VaccinationRecordViewModel.cs",
-              "RelativeToolTip": "VaccinationTracker\\ViewModels\\VaccinationRecordViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T21:32:06.229Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 49,
-              "Title": "DashboardViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\DashboardViewModel.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\DashboardViewModel.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\DashboardViewModel.cs",
-              "RelativeToolTip": "VaccinationTracker\\ViewModels\\DashboardViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAgAAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T20:24:45.999Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 48,
-              "Title": "VaccinationRecord.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\VaccinationRecord.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Models\\VaccinationRecord.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\VaccinationRecord.cs",
-              "RelativeToolTip": "VaccinationTracker.DAL\\Models\\VaccinationRecord.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAYwB4AAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T21:28:08.76Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 50,
-              "Title": "20260429215641_InitialCreate1.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Migrations\\20260429215641_InitialCreate1.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Migrations\\20260429215641_InitialCreate1.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Migrations\\20260429215641_InitialCreate1.cs",
-              "RelativeToolTip": "VaccinationTracker.DAL\\Migrations\\20260429215641_InitialCreate1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T21:56:42.47Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 51,
-              "Title": "VaccinationTracker.DAL",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj",
-              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj",
-              "RelativeToolTip": "VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-04-29T21:55:26.781Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 52,
-              "Title": "VaccinationTracker.BLL",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj",
-              "RelativeDocumentMoniker": "VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj",
-              "RelativeToolTip": "VaccinationTracker.BLL\\VaccinationTracker.BLL.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-04-29T21:55:12.949Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 40,
               "Title": "HealthcareProviderViewModel.cs",
               "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\HealthcareProviderViewModel.cs",
               "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\HealthcareProviderViewModel.cs",
               "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\HealthcareProviderViewModel.cs",
               "RelativeToolTip": "VaccinationTracker\\ViewModels\\HealthcareProviderViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA1wAIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T21:52:18.339Z",
+              "WhenOpened": "2026-05-17T15:18:26.98Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Awareness\\Index.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Awareness\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Awareness\\Index.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Awareness\\Index.cshtml",
+              "ViewState": "AgIAABQAAAAAAAAAAAAqwCwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:57:29.364Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Awareness\\Details.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Awareness\\Details.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Awareness\\Details.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Awareness\\Details.cshtml",
+              "ViewState": "AgIAABcAAAAAAAAAAAAqwCMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:57:21.723Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Awareness.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Awareness.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Models\\Awareness.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Awareness.cs",
+              "RelativeToolTip": "VaccinationTracker.DAL\\Models\\Awareness.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAswBcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T14:41:00.541Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "AwarenessViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\AwarenessViewModel.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\AwarenessViewModel.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\AwarenessViewModel.cs",
+              "RelativeToolTip": "VaccinationTracker\\ViewModels\\AwarenessViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T14:40:48.234Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "AppointmentViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\AppointmentViewModel.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\AppointmentViewModel.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\AppointmentViewModel.cs",
+              "RelativeToolTip": "VaccinationTracker\\ViewModels\\AppointmentViewModel.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwAwAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-17T13:24:32.101Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Appointment.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Appointment.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Models\\Appointment.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\Appointment.cs",
+              "RelativeToolTip": "VaccinationTracker.DAL\\Models\\Appointment.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwBIAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T14:36:16.828Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "HealthcareProvider.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\HealthcareProvider.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Models\\HealthcareProvider.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Models\\HealthcareProvider.cs",
+              "RelativeToolTip": "VaccinationTracker.DAL\\Models\\HealthcareProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-18T14:37:59.055Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "VaccinationTracker.DAL",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj",
+              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj",
+              "RelativeToolTip": "VaccinationTracker.DAL\\VaccinationTracker.DAL.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-05-18T14:36:10.71Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Details.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Child\\Details.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Details.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Child\\Details.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAqwDMAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:57:49.468Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Edit.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Child\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Edit.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Child\\Edit.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAqwD8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:57:58.466Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Create.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Child\\Create.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Create.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Child\\Create.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAqwDwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:57:38.733Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Index.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Child\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Child\\Index.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Child\\Index.cshtml",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAqwHkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:58:07.222Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 53,
-              "Title": "VaccinationTracker",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\VaccinationTracker.csproj",
-              "RelativeDocumentMoniker": "VaccinationTracker\\VaccinationTracker.csproj",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\VaccinationTracker.csproj",
-              "RelativeToolTip": "VaccinationTracker\\VaccinationTracker.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-04-29T20:50:55.04Z",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\HealthcareProviders\\Index.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\HealthcareProviders\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\HealthcareProviders\\Index.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\HealthcareProviders\\Index.cshtml",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAqwHkAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T13:30:13.127Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Areas\\Admin\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T13:57:18.444Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 55,
-              "Title": "VaccinationRecordController.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\VaccinationRecordController.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\VaccinationRecordController.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\VaccinationRecordController.cs",
-              "RelativeToolTip": "VaccinationTracker\\Controllers\\VaccinationRecordController.cs",
-              "ViewState": "AgIAAC8AAAAAAAAAAAAAAEcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T19:49:39.677Z",
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:54:02.618Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 56,
-              "Title": "VaccineController.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\VaccineController.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\VaccineController.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\VaccineController.cs",
-              "RelativeToolTip": "VaccinationTracker\\Controllers\\VaccineController.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAAAlwDMAAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T19:49:41.392Z",
+              "Title": "_BabyMascot.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_BabyMascot.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Shared\\_BabyMascot.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_BabyMascot.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Shared\\_BabyMascot.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T12:55:49.823Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 57,
-              "Title": "ConcreteRepositories.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Repositories\\ConcreteRepositories.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Repositories\\ConcreteRepositories.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Repositories\\ConcreteRepositories.cs",
-              "RelativeToolTip": "VaccinationTracker.DAL\\Repositories\\ConcreteRepositories.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAcAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T20:08:43.625Z",
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:59:54.146Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 58,
-              "Title": "NotificationController.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\NotificationController.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\NotificationController.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\NotificationController.cs",
-              "RelativeToolTip": "VaccinationTracker\\Controllers\\NotificationController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAMYAAAAAAAAAAAAIwHsAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T19:48:39.734Z",
+              "WhenOpened": "2026-05-18T12:54:09.887Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 59,
-              "Title": "AwarenessController.cs",
-              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AwarenessController.cs",
-              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\AwarenessController.cs",
-              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\AwarenessController.cs",
-              "RelativeToolTip": "VaccinationTracker\\Controllers\\AwarenessController.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAYwCEAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-29T19:47:30.807Z",
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Account\\Profile.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Account\\Profile.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Account\\Profile.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Account\\Profile.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-18T12:53:41.851Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "20260517160427_final.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Migrations\\20260517160427_final.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker.DAL\\Migrations\\20260517160427_final.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker.DAL\\Migrations\\20260517160427_final.cs",
+              "RelativeToolTip": "VaccinationTracker.DAL\\Migrations\\20260517160427_final.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-17T16:04:28.691Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Notification\\Index.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Notification\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Notification\\Index.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Notification\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:59:17.535Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAuwEIAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-17T14:32:53.732Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "DashboardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\DashboardViewModel.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\ViewModels\\DashboardViewModel.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\ViewModels\\DashboardViewModel.cs",
+              "RelativeToolTip": "VaccinationTracker\\ViewModels\\DashboardViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-17T14:32:48.974Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "NotificationController.cs",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\NotificationController.cs",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Controllers\\NotificationController.cs",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Controllers\\NotificationController.cs",
+              "RelativeToolTip": "VaccinationTracker\\Controllers\\NotificationController.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAiwB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T14:06:12.413Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "Welcome.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Home\\Welcome.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Home\\Welcome.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Home\\Welcome.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Home\\Welcome.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:59:06.388Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAEIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:58:51.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "VaccinationTracker\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "VaccinationTracker\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAL4DAAAAAAAAAAAcwAEEAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-16T13:23:18.21Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "theme-switcher.js",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\wwwroot\\js\\theme-switcher.js",
+              "RelativeDocumentMoniker": "VaccinationTracker\\wwwroot\\js\\theme-switcher.js",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\wwwroot\\js\\theme-switcher.js",
+              "RelativeToolTip": "VaccinationTracker\\wwwroot\\js\\theme-switcher.js",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAAKYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-16T13:21:14.39Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T13:01:01.887Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T13:00:58.682Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "_Layout.cshtml.css",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_Layout.cshtml.css",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Shared\\_Layout.cshtml.css",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_Layout.cshtml.css",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Shared\\_Layout.cshtml.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-05-16T12:59:35.865Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAmwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T13:00:06.762Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAmwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:59:46.325Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:59:00.328Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "VaccinationTracker\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\shahd\\source\\repos\\VaccinationTracker\\VaccinationTracker\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "VaccinationTracker\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAABMAAAAAAAAAAAAmwCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-16T12:55:01.872Z"
             }
           ]
         }
