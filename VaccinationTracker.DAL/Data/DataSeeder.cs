@@ -37,7 +37,7 @@ namespace VaccinationTracker.DAL.Data
                     await userManager.AddToRoleAsync(admin, "Admin");
             }
         }
-    
+
         public static async Task SeedAsync(AppDbContext context)
         {
             if (!await context.VaccineSideEffects.AnyAsync())
@@ -64,339 +64,391 @@ namespace VaccinationTracker.DAL.Data
             {
                 var bcg = new Vaccine { Name = "BCG", Description = "Tuberculosis vaccine", RecommendedAge = "Birth", DosageInfo = "0.05 ml intradermal" };
                 var hepB = new Vaccine { Name = "Hepatitis B", Description = "Hepatitis B vaccine", RecommendedAge = "Birth", DosageInfo = "0.5 ml IM" };
+                var polio0 = new Vaccine { Name = "Polio (OPV)", Description = "Oral Polio Vaccine", RecommendedAge = "Birth", DosageInfo = "2 drops oral" };
+                var penta1 = new Vaccine { Name = "Pentavalent 1", Description = "Diphtheria, Tetanus, Pertussis, Hepatitis B, Hib", RecommendedAge = "2 months", DosageInfo = "0.5 ml IM" };
+                var polio2m = new Vaccine { Name = "Polio IPV/OPV", Description = "Polio vaccine - 1st dose", RecommendedAge = "2 months", DosageInfo = "Injection + Oral" };
+                var penta2 = new Vaccine { Name = "Pentavalent 2", Description = "Second dose of pentavalent vaccine", RecommendedAge = "4 months", DosageInfo = "0.5 ml IM" };
+                var polio4m = new Vaccine { Name = "Polio IPV/OPV", Description = "Polio vaccine - 2nd dose", RecommendedAge = "4 months", DosageInfo = "Injection + Oral" };
+                var penta3 = new Vaccine { Name = "Pentavalent 3", Description = "Third dose of pentavalent vaccine", RecommendedAge = "6 months", DosageInfo = "0.5 ml IM" };
+                var polio6m = new Vaccine { Name = "Polio IPV/OPV", Description = "Polio vaccine - 3rd dose", RecommendedAge = "6 months", DosageInfo = "Injection + Oral" };
+                var polioBoost = new Vaccine { Name = "Polio Booster", Description = "Polio booster dose", RecommendedAge = "9 months", DosageInfo = "2 drops oral" };
                 var mmr = new Vaccine { Name = "MMR", Description = "Measles, Mumps, Rubella", RecommendedAge = "12 months", DosageInfo = "0.5 ml SC" };
-                context.Vaccines.AddRange(bcg, hepB, mmr);
-                await context.SaveChangesAsync();
+                var mmrBoost = new Vaccine { Name = "MMR Booster", Description = "Second dose of MMR", RecommendedAge = "18 months", DosageInfo = "0.5 ml SC" };
+                var dtpBoost = new Vaccine { Name = "DTP Booster", Description = "Diphtheria, Tetanus, Pertussis booster", RecommendedAge = "18 months", DosageInfo = "0.5 ml IM" };
+
+                context.Vaccines.AddRange(bcg, hepB, polio0, penta1, polio2m, penta2, polio4m, penta3, polio6m, polioBoost, mmr, mmrBoost, dtpBoost);
+                await context.SaveChangesAsync(); // لازم يتعمل قبل الـ schedules عشان الـ IDs تتولد
 
                 context.VaccinationSchedules.AddRange(
                     new VaccinationSchedule { VaccineID = bcg.VaccineID, AgeStage = "Birth", DoseNumber = 1 },
                     new VaccinationSchedule { VaccineID = hepB.VaccineID, AgeStage = "Birth", DoseNumber = 1 },
-                    new VaccinationSchedule { VaccineID = hepB.VaccineID, AgeStage = "2 months", DoseNumber = 2 },
-                    new VaccinationSchedule { VaccineID = hepB.VaccineID, AgeStage = "6 months", DoseNumber = 3 },
-                    new VaccinationSchedule { VaccineID = mmr.VaccineID, AgeStage = "12 months", DoseNumber = 1 }
+                    new VaccinationSchedule { VaccineID = polio0.VaccineID, AgeStage = "Birth", DoseNumber = 1 },
+                    new VaccinationSchedule { VaccineID = penta1.VaccineID, AgeStage = "2 months", DoseNumber = 1 },
+                    new VaccinationSchedule { VaccineID = polio2m.VaccineID, AgeStage = "2 months", DoseNumber = 2 },
+                    new VaccinationSchedule { VaccineID = penta2.VaccineID, AgeStage = "4 months", DoseNumber = 2 },
+                    new VaccinationSchedule { VaccineID = polio4m.VaccineID, AgeStage = "4 months", DoseNumber = 3 },
+                    new VaccinationSchedule { VaccineID = penta3.VaccineID, AgeStage = "6 months", DoseNumber = 3 },
+                    new VaccinationSchedule { VaccineID = polio6m.VaccineID, AgeStage = "6 months", DoseNumber = 4 },
+                    new VaccinationSchedule { VaccineID = polioBoost.VaccineID, AgeStage = "9 months", DoseNumber = 5 },
+                    new VaccinationSchedule { VaccineID = mmr.VaccineID, AgeStage = "12 months", DoseNumber = 1 },
+                    new VaccinationSchedule { VaccineID = mmrBoost.VaccineID, AgeStage = "18 months", DoseNumber = 2 },
+                    new VaccinationSchedule { VaccineID = dtpBoost.VaccineID, AgeStage = "18 months", DoseNumber = 4 }
                 );
                 await context.SaveChangesAsync();
             }
 
-            if (!await context.AwarenessItems.AnyAsync())
+            if (! await context.AwarenessItems.AnyAsync())
             {
-                if (!await context.AwarenessItems.AnyAsync())
-                {
+                 
                     context.AwarenessItems.AddRange(
-                        new Awareness
+
+               new Awareness
+               {
+                   Title = "Why Vaccines Are Safe for Your Child",
+                   Category = "Vaccine Safety",
+                   Status = "Published",
+                   Body = "Vaccines go through years of rigorous testing before approval. " +
+                          "Every ingredient is carefully reviewed for safety by international health authorities.\n\n" +
+                          "Side effects, when they occur, are almost always mild — a sore arm or low fever — " +
+                          "and resolve within a day or two. These minor reactions are a sign that the immune system is responding.\n\n" +
+                          "The risks of not vaccinating far outweigh any discomfort from the vaccine itself. " +
+                          "Diseases like measles and whooping cough can be life-threatening for infants."
+               },
+
+               new Awareness
+               {
+                   Title = "The Vaccination Schedule Explained",
+                   Category = "Schedules",
+                   Status = "Published",
+                   Body = "The recommended vaccination schedule is designed to protect children " +
+                          "at the ages they are most vulnerable to specific diseases.\n\n" +
+                          "Newborns receive the BCG and Hepatitis B vaccines at birth because " +
+                          "tuberculosis and hepatitis B can be transmitted during delivery.\n\n" +
+                          "Between 2 and 6 months, the Pentavalent series protects against five diseases at once: " +
+                          "diphtheria, tetanus, pertussis, hepatitis B, and Hib.\n\n" +
+                          "The MMR vaccine at 12 months guards against measles, mumps, and rubella — " +
+                          "all highly contagious childhood illnesses."
+               },
+
+               new Awareness
+               {
+                   Title = "How to Prepare Your Child for a Vaccination Visit",
+                   Category = "Parent Tips",
+                   Status = "Published",
+                   Body = "Staying calm yourself is the most important thing you can do. " +
+                          "Children pick up on parental anxiety, so a relaxed parent means a calmer child.\n\n" +
+                          "Bring a favorite toy or comfort object to the appointment. " +
+                          "Holding your baby skin-to-skin during the injection significantly reduces pain response.\n\n" +
+                          "After the visit, monitor for fever and offer extra fluids. " +
+                          "A mild fever under 38.5°C does not require medication unless your child seems uncomfortable. " +
+                          "Contact your doctor if fever exceeds 39°C or persists beyond 48 hours."
+               },
+
+               new Awareness
+               {
+                   Title = "Herd Immunity: Protecting Those Who Cannot Be Vaccinated",
+                   Category = "Public Health",
+                   Status = "Published",
+                   Body = "Some children cannot receive vaccines — newborns under a certain age, " +
+                          "children with severe allergies, or those undergoing chemotherapy.\n\n" +
+                          "When the majority of a community is vaccinated, the pathogen cannot spread easily, " +
+                          "which indirectly protects those who are vulnerable. This is called herd immunity.\n\n" +
+                          "For measles, at least 95% of the population must be immune to prevent outbreaks. " +
+                          "When vaccination rates drop even slightly, we see the return of diseases " +
+                          "that were nearly eliminated."
+               },
+
+               new Awareness
+               {
+                   Title = "Common Myths About Vaccines — Debunked",
+                   Category = "Myth Busting",
+                   Status = "Published",
+                   Body = "Myth: Vaccines cause autism.\n\n" +
+                          "Fact: This claim originated from a 1998 study that was later fully retracted. " +
+                          "Dozens of large-scale studies involving millions of children have found no link.\n\n" +
+                          "Myth: Natural immunity is better than vaccine-acquired immunity.\n\n" +
+                          "Fact: Natural infection often carries serious risks — complications, hospitalization, " +
+                          "or death — that vaccines avoid entirely.\n\n" +
+                          "Myth: Too many vaccines overwhelm the immune system.\n\n" +
+                          "Fact: A child's immune system handles thousands of antigens daily. " +
+                          "The antigens in all scheduled vaccines combined represent a tiny fraction of that load."
+               },
+
+               new Awareness
+               {
+                   Title = "Recognizing Adverse Reactions: What Is Normal vs. What Needs Attention",
+                   Category = "Vaccine Safety",
+                   Status = "Published",
+                   Body = "Normal reactions include redness or swelling at the injection site, " +
+                          "mild fever (under 38.5°C), fussiness, and drowsiness. These typically pass within 48 hours.\n\n" +
+                          "Seek medical attention immediately if your child develops a high fever above 40°C, " +
+                          "persistent crying lasting more than 3 hours, seizures, " +
+                          "or any signs of an allergic reaction such as difficulty breathing or swelling of the face.\n\n" +
+                          "Severe allergic reactions to vaccines are extremely rare — roughly 1 to 2 cases per million doses. " +
+                          "Clinics keep epinephrine on hand for this reason and typically observe children for 15 minutes post-vaccination."
+               }
+
+           );
+                    await context.SaveChangesAsync();
+
+                }
+
+                if (!await context.HealthcareProviders.AnyAsync())
+                {
+                    context.HealthcareProviders.AddRange(
+                        // --- Cairo / القاهرة ---
+                        new HealthcareProvider
                         {
-                            Title = "أهمية التطعيمات: حماية الأطفال من الأمراض المعدية",
-                            Body = "التطعيمات هي واحدة من أعظم إنجازات الصحة العامة. فهي تحمي الأطفال من أمراض خطيرة مثل شلل الأطفال والحصبة والتهاب الكبد الوبائي. عندما يتم تطعيم نسبة كبيرة من المجتمع، يحدث ما يسمى 'مناعة القطيع'، مما يحمي حتى غير القادرين على التطعيم لأسباب طبية. من الضروري اتباع الجدول الوطني للتطعيمات بدقة لضمان أفضل حماية للطفل.",
-                            Category = "Vaccine Safety",
-                            Tags = "importance,herd immunity,prevention",
-                            Status = "Published",
-                            MediaUrl = "/images/vaccine-importance.jpg" // اختياري
+                            Name = "مستشفى الأطفال الجامعي - القاهرة",
+                            Type = "Hospital",
+                            Location = "مدينة نصر، القاهرة",
+                            Phone = "+202 1234 5678",
+                            Email = "info@cairochildren.edu.eg",
+                            Specialties = "طب الأطفال، حديثي الولادة، جراحة الأطفال، المناعة",
+                            WorkingHours = "24/7 - الطوارئ متاحة على مدار الساعة",
+                            Description = "أكبر مستشفى جامعي للأطفال في مصر، يضم أحدث الأجهزة الطبية وفريق متخصص من الأساتذة."
                         },
-                        new Awareness
+                        new HealthcareProvider
                         {
-                            Title = "جدول التطعيمات الأساسي للأطفال في السنة الأولى",
-                            Body = "يبدأ جدول التطعيمات من الولادة: \n- عند الولادة: BCG (ضد السل) والجرعة الأولى من Hepatitis B.\n- عمر شهرين: الجرعة الثانية من Hepatitis B و Rotavirus و Pentavalent (الخماسي).\n- عمر 4 أشهر: الجرعة الثانية من الخماسي و Rotavirus.\n- عمر 6 أشهر: الجرعة الثالثة من Hepatitis B والخماسي.\n- عمر 9 أشهر: MMR (الحصبة والنكاف والحصبة الألمانية).\n- عمر 12 شهراً: الجرعة المنشطة للخماسي والجرعة الثانية من MMR.\nالالتزام بهذه الجدول يضمن مناعة قوية ضد الأمراض الخطيرة.",
-                            Category = "Schedules",
-                            Tags = "schedule,newborn,vaccination calendar",
-                            Status = "Published"
+                            Name = "مستشفى السلام الدولي للأطفال",
+                            Type = "Hospital",
+                            Location = "مصر الجديدة، القاهرة",
+                            Phone = "+202 2345 6789",
+                            Email = "contact@alsalamhospital.eg",
+                            Specialties = "طب الأطفال، التطعيمات، علاج الحساسية، أمراض الصدر",
+                            WorkingHours = "السبت - الخميس: 9 ص - 9 م، الجمعة: مغلق",
+                            Description = "مستشفى متخصص في رعاية الأطفال مع قسم تطعيمات معتمد من وزارة الصحة."
                         },
-                        new Awareness
+                        new HealthcareProvider
                         {
-                            Title = "الآثار الجانبية الشائعة للتطعيمات وكيفية التعامل معها",
-                            Body = "معظم الآثار الجانبية للتطعيمات تكون بسيطة وتختفي خلال أيام: \n- احمرار أو تورم في مكان الحقنة: يمكن وضع كمادات باردة.\n- حمى خفيفة: يمكن استخدام خافض حرارة مناسب للطفل (مثل الباراسيتامول) بعد استشارة الطبيب.\n- البكاء أو التهيج: احتضان الطفل والرضاعة الطبيعية أو الزجاجة قد تهدئه.\n- النعاس أو فقدان الشهية: طبيعي لمدة 24 ساعة. \nإذا استمرت الأعراض لأكثر من 48 ساعة أو ظهرت علامات حساسية شديدة (صعوبة تنفس، تورم الوجه) يجب التوجه للطوارئ فوراً.",
-                            Category = "Side Effects",
-                            Tags = "side effects,fever,redness,safety",
-                            Status = "Published"
+                            Name = "مركز النيل للتطعيمات",
+                            Type = "Clinic",
+                            Location = "الزمالك، القاهرة",
+                            Phone = "+202 3456 7890",
+                            Email = "info@nilevaccine.com",
+                            Specialties = "تطعيمات الأطفال والكبار، شهادات السفر، اللقاحات الموسمية",
+                            WorkingHours = "السبت - الأربعاء: 10 ص - 6 م، الخميس: 10 ص - 2 م",
+                            Description = "مركز متخصص في التطعيمات الوقائية للأطفال والمسافرين، يقدم جميع اللقاحات المعتمدة."
                         },
-                        new Awareness
+                        new HealthcareProvider
                         {
-                            Title = "خرافات شائعة حول التطعيمات وحقائقها العلمية",
-                            Body = "❌ خرافة: التطعيمات تسبب التوحد.\n✅ حقيقة: دراسات ضخمة على ملايين الأطفال أثبتت عدم وجود أي صلة بين التطعيمات (خاصة MMR) والتوحد. الدراسة المزيفة التي نشرت عام 1998 تم سحبها بالكامل.\n\n❌ خرافة: التطعيمات تحتوي على مواد سامة.\n✅ حقيقة: المواد الحافظة (مثل الثيميروسال) موجودة بكميات ضئيلة جداً وآمنة، وقد تم إزالتها من معظم اللقاحات.\n\n❌ خرافة: المناعة الطبيعية أفضل من التطعيم.\n✅ حقيقة: المناعة الطبيعية تأتي بعد الإصابة بالمرض، وهذا قد يؤدي إلى مضاعفات خطيرة أو الوفاة. التطعيم يمنح مناعة آمنة دون المخاطرة بالمرض.\n\n❌ خرافة: كثرة التطعيمات تثقل جهاز المناعة.\n✅ حقيقة: جهاز المناعة لدى الطفل يواجه آلاف الميكروبات يومياً. اللقاحات لا تشكل سوى جزء بسيط جداً من هذا الحمل.",
-                            Category = "Myths & Facts",
-                            Tags = "myths,autism,vaccine safety",
-                            Status = "Published"
+                            Name = "عيادات دار الطب الحديث",
+                            Type = "Clinic",
+                            Location = "المهندسين، القاهرة",
+                            Phone = "+202 4567 8901",
+                            Email = "booking@modernmed.eg",
+                            Specialties = "طب الأسرة، تطعيمات الأطفال، متابعة النمو",
+                            WorkingHours = "السبت - الخميس: 11 ص - 8 م",
+                            Description = "عيادات متخصصة تقدم خدمات التطعيم للأطفال من الولادة حتى المراهقة."
                         },
-                        new Awareness
+
+                        // --- Alexandria / الإسكندرية ---
+                        new HealthcareProvider
                         {
-                            Title = "نصائح قبل وبعد تطعيم طفلك",
-                            Body = "**قبل التطعيم:**\n- تأكد من أن الطفل ليس لديه حمى شديدة أو مرض حاد.\n- ألبس الطفل ملابس خفيفة تسمح بسهولة الوصول إلى الفخذ.\n- أحضر سجل التطعيمات.\n\n**أثناء التطعيم:**\n- حاول تهدئة الطفل بالاحتضان أو اللهاية.\n- يمكن إعطاء جرعة من الباراسيتامول بعد استشارة الطبيب إذا كان الطفل يعاني من ألم شديد سابقاً.\n\n**بعد التطعيم:**\n- راقب مكان الحقن: احمرار خفيف طبيعي.\n- قدم سوائل إضافية إذا ارتفعت الحرارة.\n- اتصل بالطبيب إذا ظهرت أعراض غير متوقعة مثل ارتفاع حرارة فوق 40°م أو تشنجات.",
-                            Category = "Parenting Tips",
-                            Tags = "tips,before vaccination,after vaccination",
-                            Status = "Published"
+                            Name = "مستشفى الإسكندرية الجامعي للأطفال",
+                            Type = "Hospital",
+                            Location = "المنشية، الإسكندرية",
+                            Phone = "+203 5678 9012",
+                            Email = "alexchildren@alexmed.edu.eg",
+                            Specialties = "طب الأطفال، جراحة الأطفال، العناية المركزة، العلاج الطبيعي",
+                            WorkingHours = "24/7 - الطوارئ تعمل طوال الوقت",
+                            Description = "مستشفى حكومي تعليمي يقدم رعاية شاملة للأطفال."
                         },
-                        new Awareness
+                        new HealthcareProvider
                         {
-                            Title = "فوائد لقاح فيروس الروتا (Rotavirus) للأطفال",
-                            Body = "فيروس الروتا هو السبب الرئيسي للإسهال الحاد والجفاف لدى الرضع والأطفال الصغار. لقاح الروتا يُعطى عن طريق الفم في عمر 2 و4 أشهر (حسب النوع). فوائده:\n- يقي من الإسهال الشديد بنسبة تصل إلى 90%.\n- يقلل من حالات الاستشفاء بسبب الجفاف.\n- آمن وفعال، وآثاره الجانبية بسيطة (تهيج بسيط أو إسهال خفيف).\nيُنصح بإعطائه ضمن الجدول الوطني للقاحات.",
-                            Category = "Vaccine Specific",
-                            Tags = "rotavirus,diarrhea,oral vaccine",
-                            Status = "Published"
+                            Name = "مركز الإسكندرية للتطعيمات الوقائية",
+                            Type = "Clinic",
+                            Location = "سموحة، الإسكندرية",
+                            Phone = "+203 6789 0123",
+                            Email = "alexvax@outlook.com",
+                            Specialties = "تطعيمات الأطفال الروتينية، لقاحات السفر، الأنفلونزا",
+                            WorkingHours = "السبت - الأربعاء: 9 ص - 5 م، الخميس: 9 ص - 1 م",
+                            Description = "مركز معتمد لتوفير كافة اللقاحات المدرجة في الجدول المصري للتطعيمات."
+                        },
+
+                        // --- Giza / الجيزة ---
+                        new HealthcareProvider
+                        {
+                            Name = "مستشفى الجيزة التخصصي للأطفال",
+                            Type = "Hospital",
+                            Location = "الدقي، الجيزة",
+                            Phone = "+202 7890 1234",
+                            Email = "giza.specialized@med.eg",
+                            Specialties = "طب الأطفال، الحساسية والمناعة، أمراض الجهاز الهضمي",
+                            WorkingHours = "24/7",
+                            Description = "مستشفى متخصص في الأمراض الصعبة والنادرة للأطفال."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مركز الهرم الصحي",
+                            Type = "Health Center",
+                            Location = "الهرم، الجيزة",
+                            Phone = "+202 8901 2345",
+                            Email = "pyramidshealth@gmail.com",
+                            Specialties = "تطعيمات روتينية، متابعة أطفال، توعية صحية",
+                            WorkingHours = "السبت - الخميس: 8 ص - 8 م",
+                            Description = "مركز صحي يخدم منطقة الهرم والمنيب، يوفر تطعيمات مجانية وفق برنامج وزارة الصحة."
+                        },
+
+                        // --- Other Governorates / محافظات أخرى ---
+                        new HealthcareProvider
+                        {
+                            Name = "مستشفى طنطا الجامعي للأطفال",
+                            Type = "Hospital",
+                            Location = "طنطا، الغربية",
+                            Phone = "+2040 1234567",
+                            Email = "tantachildren@tanta.edu.eg",
+                            Specialties = "طب الأطفال، أمراض الدم، زراعة النخاع",
+                            WorkingHours = "24/7",
+                            Description = "أكبر مستشفى في الدلتا لتقديم خدمات متقدمة للأطفال."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مركز المنصورة للتطعيمات",
+                            Type = "Clinic",
+                            Location = "المنصورة، الدقهلية",
+                            Phone = "+2050 2345678",
+                            Email = "mansuravaccine@hotmail.com",
+                            Specialties = "تطعيمات الأطفال، شهادات التطعيم للمدارس",
+                            WorkingHours = "السبت - الأربعاء: 10 ص - 4 م، الخميس: 10 ص - 12 م",
+                            Description = "مركز خاص يقدم تطعيمات معتمدة بأسعار مخفضة."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مستشفى أسيوط الجامعي للأطفال",
+                            Type = "Hospital",
+                            Location = "أسيوط، صعيد مصر",
+                            Phone = "+2088 3456789",
+                            Email = "assuitchildren@aun.edu.eg",
+                            Specialties = "طب الأطفال العام، جراحة الأطفال، المناظير",
+                            WorkingHours = "24/7 - الخدمات الطبية مستمرة",
+                            Description = "مستشفى مرجعي لصعيد مصر في رعاية الأطفال."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مركز بورسعيد للتطعيمات",
+                            Type = "Clinic",
+                            Location = "بورسعيد، حي العرب",
+                            Phone = "+2066 4567890",
+                            Email = "portsaidvax@hotmail.com",
+                            Specialties = "تطعيمات روتينية، لقاحات السفر للموانئ",
+                            WorkingHours = "السبت - الخميس: 9 ص - 3 م",
+                            Description = "يخدم العاملين في قناة السويس وأسرهم."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "عيادات سما للأطفال",
+                            Type = "Clinic",
+                            Location = "الشيخ زايد، الجيزة",
+                            Phone = "+202 12345678",
+                            Email = "sama.clinic@outlook.com",
+                            Specialties = "طب الأطفال، تطعيمات، تغذية علاجية",
+                            WorkingHours = "السبت - الأربعاء: 11 ص - 8 م",
+                            Description = "عيادة خاصة فاخرة تقدم أفضل رعاية طبية للأطفال في الشيخ زايد."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مستشفى مصر الدولي للأطفال",
+                            Type = "Hospital",
+                            Location = "التجمع الخامس، القاهرة الجديدة",
+                            Phone = "+202 23456789",
+                            Email = "info@misrinternational.com",
+                            Specialties = "طب الأطفال بجميع التخصصات الفرعية، الطوارئ، الحروق",
+                            WorkingHours = "24/7",
+                            Description = "مستشفى على أعلى مستوى يخدم العاصمة الإدارية الجديدة والتجمع الخامس."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مركز الفتح الصحي - مدينة نصر",
+                            Type = "Health Center",
+                            Location = "مدينة نصر، القاهرة",
+                            Phone = "+202 34567890",
+                            Email = "alfateh.health@gmail.com",
+                            Specialties = "تطعيمات أطفال، رعاية الأمومة والطفولة",
+                            WorkingHours = "السبت - الخميس: 8 ص - 6 م",
+                            Description = "مركز حكومي يقدم خدمات التطعيم المجانية."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "عيادات دريم لاند الطبية",
+                            Type = "Clinic",
+                            Location = "دريم لاند، 6 أكتوبر",
+                            Phone = "+202 45678901",
+                            Email = "dreamland.medical@yahoo.com",
+                            Specialties = "تطعيمات أطفال، طب الأسرة، أسنان الأطفال",
+                            WorkingHours = "السبت - الخميس: 2 م - 10 م",
+                            Description = "مجمع عيادات متكامل يضم أطباء أطفال متخصصين في التطعيمات."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مستشفى النيل بدراوي",
+                            Type = "Hospital",
+                            Location = "الزقازيق، الشرقية",
+                            Phone = "+2055 5678901",
+                            Email = "badrawy.nile@med.eg",
+                            Specialties = "طب الأطفال، الحضانات، العناية المركزة",
+                            WorkingHours = "24/7",
+                            Description = "مستشفى خاص مجهز بأحدث أجهزة الحضانة والعناية المركزة للأطفال حديثي الولادة."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مركز الإسماعيلية الصحي",
+                            Type = "Health Center",
+                            Location = "الإسماعيلية، حي السلام",
+                            Phone = "+2064 6789012",
+                            Email = "ismailia.health@mohealth.gov.eg",
+                            Specialties = "تطعيمات روتينية، برامج صحة الطفل",
+                            WorkingHours = "السبت - الخميس: 8 ص - 2 م",
+                            Description = "وحدة صحية تابعة لوزارة الصحة تقدم التطعيمات الإجبارية والمجانية."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "عيادات حياة كريمة - بني سويف",
+                            Type = "Clinic",
+                            Location = "بني سويف، حي النيل",
+                            Phone = "+2082 7890123",
+                            Email = "hayakarima.benisuef@gmail.com",
+                            Specialties = "تطعيمات الأطفال، توعية صحية",
+                            WorkingHours = "السبت - الخميس: 9 ص - 4 م",
+                            Description = "عيادة متنقلة ومقر ثابت ضمن مبادرة حياة كريمة لتقديم خدمات صحية مجانية."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مستشفى المنيا التخصصي للأطفال",
+                            Type = "Hospital",
+                            Location = "المنيا، مدينة المنيا الجديدة",
+                            Phone = "+2086 8901234",
+                            Email = "minia.children@med.eg",
+                            Specialties = "طب الأطفال، جراحة الأطفال التجميلية، الجهاز الهضمي",
+                            WorkingHours = "24/7",
+                            Description = "مستشفى يخدم محافظات جنوب الصعيد ويقدم تطعيمات شاملة."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مركز سوهاج للتطعيمات",
+                            Type = "Clinic",
+                            Location = "سوهاج، حي شرق",
+                            Phone = "+2093 9012345",
+                            Email = "sohagvaccine@hotmail.com",
+                            Specialties = "تطعيمات الأطفال والكبار، لقاحات الحج والعمرة",
+                            WorkingHours = "السبت - الخميس: 9 ص - 5 م",
+                            Description = "مركز تطعيمات معتمد لخدمة أهالي سوهاج وقنا."
+                        },
+                        new HealthcareProvider
+                        {
+                            Name = "مستشفى قنا العام للأطفال",
+                            Type = "Hospital",
+                            Location = "قنا، مدينة قنا",
+                            Phone = "+2096 0123456",
+                            Email = "qena.children@yahoo.com",
+                            Specialties = "طب الأطفال، الحضانات، الطوارئ",
+                            WorkingHours = "24/7 - قسم الطوارئ مفتوح دائماً",
+                            Description = "مستشفى حكومي رئيسي في جنوب الصعيد يقدم تطعيمات الطوارئ والروتينية."
                         }
                     );
                     await context.SaveChangesAsync();
                 }
-                //context.AwarenessItems.AddRange(
-                //    new Awareness { Title = "Why Vaccines Matter", Body = "Vaccines protect your child and the community.", Category = "Vaccine Safety", Tags = "safety,children", Status = "Published" },
-                //    new Awareness { Title = "Vaccination Schedule Guide", Body = "Follow the recommended schedule for full protection.", Category = "Schedules", Tags = "schedule,doses", Status = "Published" }
-                //);
-                
-            }
-
-            if (!await context.HealthcareProviders.AnyAsync())
-            {
-                context.HealthcareProviders.AddRange(
-                    // --- Cairo / القاهرة ---
-                    new HealthcareProvider
-                    {
-                        Name = "مستشفى الأطفال الجامعي - القاهرة",
-                        Type = "Hospital",
-                        Location = "مدينة نصر، القاهرة",
-                        Phone = "+202 1234 5678",
-                        Email = "info@cairochildren.edu.eg",
-                        Specialties = "طب الأطفال، حديثي الولادة، جراحة الأطفال، المناعة",
-                        WorkingHours = "24/7 - الطوارئ متاحة على مدار الساعة",
-                        Description = "أكبر مستشفى جامعي للأطفال في مصر، يضم أحدث الأجهزة الطبية وفريق متخصص من الأساتذة."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مستشفى السلام الدولي للأطفال",
-                        Type = "Hospital",
-                        Location = "مصر الجديدة، القاهرة",
-                        Phone = "+202 2345 6789",
-                        Email = "contact@alsalamhospital.eg",
-                        Specialties = "طب الأطفال، التطعيمات، علاج الحساسية، أمراض الصدر",
-                        WorkingHours = "السبت - الخميس: 9 ص - 9 م، الجمعة: مغلق",
-                        Description = "مستشفى متخصص في رعاية الأطفال مع قسم تطعيمات معتمد من وزارة الصحة."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مركز النيل للتطعيمات",
-                        Type = "Clinic",
-                        Location = "الزمالك، القاهرة",
-                        Phone = "+202 3456 7890",
-                        Email = "info@nilevaccine.com",
-                        Specialties = "تطعيمات الأطفال والكبار، شهادات السفر، اللقاحات الموسمية",
-                        WorkingHours = "السبت - الأربعاء: 10 ص - 6 م، الخميس: 10 ص - 2 م",
-                        Description = "مركز متخصص في التطعيمات الوقائية للأطفال والمسافرين، يقدم جميع اللقاحات المعتمدة."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "عيادات دار الطب الحديث",
-                        Type = "Clinic",
-                        Location = "المهندسين، القاهرة",
-                        Phone = "+202 4567 8901",
-                        Email = "booking@modernmed.eg",
-                        Specialties = "طب الأسرة، تطعيمات الأطفال، متابعة النمو",
-                        WorkingHours = "السبت - الخميس: 11 ص - 8 م",
-                        Description = "عيادات متخصصة تقدم خدمات التطعيم للأطفال من الولادة حتى المراهقة."
-                    },
-
-                    // --- Alexandria / الإسكندرية ---
-                    new HealthcareProvider
-                    {
-                        Name = "مستشفى الإسكندرية الجامعي للأطفال",
-                        Type = "Hospital",
-                        Location = "المنشية، الإسكندرية",
-                        Phone = "+203 5678 9012",
-                        Email = "alexchildren@alexmed.edu.eg",
-                        Specialties = "طب الأطفال، جراحة الأطفال، العناية المركزة، العلاج الطبيعي",
-                        WorkingHours = "24/7 - الطوارئ تعمل طوال الوقت",
-                        Description = "مستشفى حكومي تعليمي يقدم رعاية شاملة للأطفال."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مركز الإسكندرية للتطعيمات الوقائية",
-                        Type = "Clinic",
-                        Location = "سموحة، الإسكندرية",
-                        Phone = "+203 6789 0123",
-                        Email = "alexvax@outlook.com",
-                        Specialties = "تطعيمات الأطفال الروتينية، لقاحات السفر، الأنفلونزا",
-                        WorkingHours = "السبت - الأربعاء: 9 ص - 5 م، الخميس: 9 ص - 1 م",
-                        Description = "مركز معتمد لتوفير كافة اللقاحات المدرجة في الجدول المصري للتطعيمات."
-                    },
-
-                    // --- Giza / الجيزة ---
-                    new HealthcareProvider
-                    {
-                        Name = "مستشفى الجيزة التخصصي للأطفال",
-                        Type = "Hospital",
-                        Location = "الدقي، الجيزة",
-                        Phone = "+202 7890 1234",
-                        Email = "giza.specialized@med.eg",
-                        Specialties = "طب الأطفال، الحساسية والمناعة، أمراض الجهاز الهضمي",
-                        WorkingHours = "24/7",
-                        Description = "مستشفى متخصص في الأمراض الصعبة والنادرة للأطفال."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مركز الهرم الصحي",
-                        Type = "Health Center",
-                        Location = "الهرم، الجيزة",
-                        Phone = "+202 8901 2345",
-                        Email = "pyramidshealth@gmail.com",
-                        Specialties = "تطعيمات روتينية، متابعة أطفال، توعية صحية",
-                        WorkingHours = "السبت - الخميس: 8 ص - 8 م",
-                        Description = "مركز صحي يخدم منطقة الهرم والمنيب، يوفر تطعيمات مجانية وفق برنامج وزارة الصحة."
-                    },
-
-                    // --- Other Governorates / محافظات أخرى ---
-                    new HealthcareProvider
-                    {
-                        Name = "مستشفى طنطا الجامعي للأطفال",
-                        Type = "Hospital",
-                        Location = "طنطا، الغربية",
-                        Phone = "+2040 1234567",
-                        Email = "tantachildren@tanta.edu.eg",
-                        Specialties = "طب الأطفال، أمراض الدم، زراعة النخاع",
-                        WorkingHours = "24/7",
-                        Description = "أكبر مستشفى في الدلتا لتقديم خدمات متقدمة للأطفال."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مركز المنصورة للتطعيمات",
-                        Type = "Clinic",
-                        Location = "المنصورة، الدقهلية",
-                        Phone = "+2050 2345678",
-                        Email = "mansuravaccine@hotmail.com",
-                        Specialties = "تطعيمات الأطفال، شهادات التطعيم للمدارس",
-                        WorkingHours = "السبت - الأربعاء: 10 ص - 4 م، الخميس: 10 ص - 12 م",
-                        Description = "مركز خاص يقدم تطعيمات معتمدة بأسعار مخفضة."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مستشفى أسيوط الجامعي للأطفال",
-                        Type = "Hospital",
-                        Location = "أسيوط، صعيد مصر",
-                        Phone = "+2088 3456789",
-                        Email = "assuitchildren@aun.edu.eg",
-                        Specialties = "طب الأطفال العام، جراحة الأطفال، المناظير",
-                        WorkingHours = "24/7 - الخدمات الطبية مستمرة",
-                        Description = "مستشفى مرجعي لصعيد مصر في رعاية الأطفال."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مركز بورسعيد للتطعيمات",
-                        Type = "Clinic",
-                        Location = "بورسعيد، حي العرب",
-                        Phone = "+2066 4567890",
-                        Email = "portsaidvax@hotmail.com",
-                        Specialties = "تطعيمات روتينية، لقاحات السفر للموانئ",
-                        WorkingHours = "السبت - الخميس: 9 ص - 3 م",
-                        Description = "يخدم العاملين في قناة السويس وأسرهم."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "عيادات سما للأطفال",
-                        Type = "Clinic",
-                        Location = "الشيخ زايد، الجيزة",
-                        Phone = "+202 12345678",
-                        Email = "sama.clinic@outlook.com",
-                        Specialties = "طب الأطفال، تطعيمات، تغذية علاجية",
-                        WorkingHours = "السبت - الأربعاء: 11 ص - 8 م",
-                        Description = "عيادة خاصة فاخرة تقدم أفضل رعاية طبية للأطفال في الشيخ زايد."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مستشفى مصر الدولي للأطفال",
-                        Type = "Hospital",
-                        Location = "التجمع الخامس، القاهرة الجديدة",
-                        Phone = "+202 23456789",
-                        Email = "info@misrinternational.com",
-                        Specialties = "طب الأطفال بجميع التخصصات الفرعية، الطوارئ، الحروق",
-                        WorkingHours = "24/7",
-                        Description = "مستشفى على أعلى مستوى يخدم العاصمة الإدارية الجديدة والتجمع الخامس."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مركز الفتح الصحي - مدينة نصر",
-                        Type = "Health Center",
-                        Location = "مدينة نصر، القاهرة",
-                        Phone = "+202 34567890",
-                        Email = "alfateh.health@gmail.com",
-                        Specialties = "تطعيمات أطفال، رعاية الأمومة والطفولة",
-                        WorkingHours = "السبت - الخميس: 8 ص - 6 م",
-                        Description = "مركز حكومي يقدم خدمات التطعيم المجانية."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "عيادات دريم لاند الطبية",
-                        Type = "Clinic",
-                        Location = "دريم لاند، 6 أكتوبر",
-                        Phone = "+202 45678901",
-                        Email = "dreamland.medical@yahoo.com",
-                        Specialties = "تطعيمات أطفال، طب الأسرة، أسنان الأطفال",
-                        WorkingHours = "السبت - الخميس: 2 م - 10 م",
-                        Description = "مجمع عيادات متكامل يضم أطباء أطفال متخصصين في التطعيمات."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مستشفى النيل بدراوي",
-                        Type = "Hospital",
-                        Location = "الزقازيق، الشرقية",
-                        Phone = "+2055 5678901",
-                        Email = "badrawy.nile@med.eg",
-                        Specialties = "طب الأطفال، الحضانات، العناية المركزة",
-                        WorkingHours = "24/7",
-                        Description = "مستشفى خاص مجهز بأحدث أجهزة الحضانة والعناية المركزة للأطفال حديثي الولادة."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مركز الإسماعيلية الصحي",
-                        Type = "Health Center",
-                        Location = "الإسماعيلية، حي السلام",
-                        Phone = "+2064 6789012",
-                        Email = "ismailia.health@mohealth.gov.eg",
-                        Specialties = "تطعيمات روتينية، برامج صحة الطفل",
-                        WorkingHours = "السبت - الخميس: 8 ص - 2 م",
-                        Description = "وحدة صحية تابعة لوزارة الصحة تقدم التطعيمات الإجبارية والمجانية."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "عيادات حياة كريمة - بني سويف",
-                        Type = "Clinic",
-                        Location = "بني سويف، حي النيل",
-                        Phone = "+2082 7890123",
-                        Email = "hayakarima.benisuef@gmail.com",
-                        Specialties = "تطعيمات الأطفال، توعية صحية",
-                        WorkingHours = "السبت - الخميس: 9 ص - 4 م",
-                        Description = "عيادة متنقلة ومقر ثابت ضمن مبادرة حياة كريمة لتقديم خدمات صحية مجانية."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مستشفى المنيا التخصصي للأطفال",
-                        Type = "Hospital",
-                        Location = "المنيا، مدينة المنيا الجديدة",
-                        Phone = "+2086 8901234",
-                        Email = "minia.children@med.eg",
-                        Specialties = "طب الأطفال، جراحة الأطفال التجميلية، الجهاز الهضمي",
-                        WorkingHours = "24/7",
-                        Description = "مستشفى يخدم محافظات جنوب الصعيد ويقدم تطعيمات شاملة."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مركز سوهاج للتطعيمات",
-                        Type = "Clinic",
-                        Location = "سوهاج، حي شرق",
-                        Phone = "+2093 9012345",
-                        Email = "sohagvaccine@hotmail.com",
-                        Specialties = "تطعيمات الأطفال والكبار، لقاحات الحج والعمرة",
-                        WorkingHours = "السبت - الخميس: 9 ص - 5 م",
-                        Description = "مركز تطعيمات معتمد لخدمة أهالي سوهاج وقنا."
-                    },
-                    new HealthcareProvider
-                    {
-                        Name = "مستشفى قنا العام للأطفال",
-                        Type = "Hospital",
-                        Location = "قنا، مدينة قنا",
-                        Phone = "+2096 0123456",
-                        Email = "qena.children@yahoo.com",
-                        Specialties = "طب الأطفال، الحضانات، الطوارئ",
-                        WorkingHours = "24/7 - قسم الطوارئ مفتوح دائماً",
-                        Description = "مستشفى حكومي رئيسي في جنوب الصعيد يقدم تطعيمات الطوارئ والروتينية."
-                    }
-                );
-                await context.SaveChangesAsync();
             }
         }
     }
-}
+ 

@@ -46,7 +46,7 @@
 
                         <div>
                             <h3 class="text-lg font-bold text-slate-800 dark:text-white">
-                                @(reaction.Vaccine?.Name ?? "Unknown Vaccine")
+                                @(reaction.VaccineName ?? "Unknown Vaccine")
                             </h3>
 
                             <p class="text-sm text-slate-500">
@@ -60,14 +60,21 @@
                     </div>
 
                     <div class="space-y-3">
-
+                        <div class="rounded-xl bg-slate-50 p-3 dark:bg-navy-800/50">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                Reported By
+                            </p>
+                            <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-200">
+                                @(reaction.ParentName ?? "Unknown User")
+                            </p>
+                        </div>
                         <div class="rounded-xl bg-slate-50 p-3 dark:bg-navy-800/50">
                             <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
                                 Child
                             </p>
 
                             <p class="mt-1 text-sm font-medium text-slate-700 dark:text-slate-200">
-                                @(reaction.Child?.Name ?? "Unknown Child")
+                                @(reaction.ChildName ?? "Unknown Child")
                             </p>
                         </div>
 

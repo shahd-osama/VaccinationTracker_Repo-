@@ -118,7 +118,19 @@ namespace VaccinationTracker.Controllers
         }
 
         // DELETE
-      
+        // غير Delete من HttpGet لـ HttpPost وخليه هو اللي يحذف مباشرة
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id, int childId)
+        {
+            var reaction = await _service.GetByIdAsync(id);
+            if (reaction == null) return NotFound();
+
+            await _service.DeleteAsync(id);
+            TempData["Success"] = "Reaction deleted successfully.";
+
+            return RedirectToAction(nameof(ByChild), new { childId });
+        }
 
         private async Task LoadViewBags()
         {

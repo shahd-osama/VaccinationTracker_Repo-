@@ -1,0 +1,74 @@
+﻿@model VaccinationRecordViewModel
+@{
+    ViewData["Title"] = "Edit Record";
+}
+
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500">Records</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">Edit</span>
+    </nav>
+
+    <div class="glass-card p-6 sm:p-8">
+        <h1 class="mb-6 text-2xl font-bold text-slate-800 dark:text-white">Edit Record</h1>
+
+        <!-- Info -->
+        <div class="mb-6 space-y-2 rounded-2xl bg-slate-50 p-5 dark:bg-navy-800/50">
+            <div class="flex justify-between text-sm">
+                <span class="text-slate-500">Parent</span>
+                <span class="font-medium text-slate-700">@(Model.ParentName ?? "—")</span>
+            </div>
+            <div class="flex justify-between text-sm">
+                <span class="text-slate-500">Child</span>
+                <span class="font-medium text-slate-700">@(Model.ChildName ?? "—")</span>
+            </div>
+            <div class="flex justify-between text-sm">
+                <span class="text-slate-500">Vaccine</span>
+                <span class="font-medium text-slate-700">@(Model.VaccineName ?? "—")</span>
+            </div>
+            <div class="flex justify-between text-sm">
+                <span class="text-slate-500">Date</span>
+                <span class="font-medium text-slate-700">@Model.DateGiven.ToString("dd MMM yyyy")</span>
+            </div>
+        </div>
+
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.RecordID" />
+
+            <div class="space-y-4">
+                <div>
+                    <label class="tefly-label">Status</label>
+                    <select name="status" class="tefly-input w-full">
+                        @foreach (var s in ViewBag.Statuses as string[])
+                        {
+                            <option value="@s" selected="@(Model.Status == s ? "selected" : null)">@s</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label class="tefly-label">Given By</label>
+                    <input type="text" name="givenBy"
+                           value="@Model.GivenBy"
+                           class="tefly-input w-full"
+                           placeholder="Doctor / Nurse name" />
+                </div>
+
+                <div>
+                    <label class="tefly-label">Batch Number</label>
+                    <input type="text" name="batchNumber"
+                           value="@Model.BatchNumber"
+                           class="tefly-input w-full"
+                           placeholder="Vaccine batch #" />
+                </div>
+            </div>
+
+            <div class="mt-8 flex gap-3">
+                <button type="submit" class="btn-tefly">Save</button>
+                <a asp-action="Index" class="btn-tefly-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

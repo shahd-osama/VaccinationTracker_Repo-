@@ -26,6 +26,11 @@ namespace VaccinationTracker.Controllers
 
         public async Task<IActionResult> Index()
         {
+            if (User.IsInRole("Admin"))
+                return RedirectToAction(
+                    "Index",
+                    "Children",
+                    new { area = "Admin" });
             var user = await _userManager.GetUserAsync(User);
             var children = await _childService.GetByParentAsync(user!.Id);
             return View(_mapper.Map<IEnumerable<ChildViewModel>>(children));

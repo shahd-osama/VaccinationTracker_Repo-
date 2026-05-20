@@ -1,97 +1,258 @@
 ﻿@using VaccinationTracker.ViewModels
 @model IEnumerable<AppointmentViewModel>
+
 @{
     ViewData["Title"] = "Appointments";
+
     var childId = ViewBag.ChildID as int?;
     var childName = ViewBag.ChildName as string ?? "Child";
 }
 
 <div class="space-y-6">
-    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+
+    <header class="flex flex-col gap-4
+                   sm:flex-row sm:items-end sm:justify-between">
+
         <div>
-            <h1 class="text-3xl font-extrabold text-slate-800 dark:text-white">Appointments</h1>
-            <p class="text-slate-500">Manage vaccination appointments for <span class="font-semibold">@childName</span></p>
+            <h1 class="text-3xl font-extrabold
+                       text-slate-800 dark:text-white">
+                Appointments
+            </h1>
+
+            <p class="text-slate-500">
+                Manage appointments for
+
+                <span class="font-semibold">
+                    @childName
+                </span>
+            </p>
         </div>
-        <a asp-action="Book" asp-route-childId="@childId" class="btn-tefly inline-flex items-center gap-2">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
-            <span>Book New Appointment</span>
+
+        <a asp-action="Book"
+           asp-route-childId="@childId"
+           class="btn-tefly inline-flex items-center gap-2">
+
+            <svg class="h-4 w-4"
+                 fill="none"
+                 stroke="currentColor"
+                 viewBox="0 0 24 24">
+
+                <path stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 4v16m8-8H4" />
+            </svg>
+
+            <span>Book Appointment</span>
         </a>
     </header>
 
+    <!-- Switch Child -->
+    @if (ViewBag.Children != null)
+    {
+        <div class="glass-card flex flex-wrap
+                        items-center gap-4 px-4 py-3">
+
+            <span class="text-sm font-medium
+                             text-slate-600 dark:text-slate-300">
+
+                Switch child:
+            </span>
+
+            <form method="get">
+
+                @Html.DropDownList(
+                "childId",
+                        ViewBag.Children
+                        as SelectList,
+                        new
+                        {
+                            @class = "tefly-input w-auto",
+                            onchange = "this.form.submit()"
+                        })
+        </form>
+    </div>
+        }
+
+    <!-- Success -->
     @if (TempData["Success"] != null)
     {
-        <div id="successMsg" class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800 transition-opacity duration-500 dark:bg-emerald-500/10 dark:text-emerald-200">
+        <div id="successMsg"
+             class="rounded-2xl border border-emerald-200
+                        bg-emerald-50 px-4 py-3
+                        text-emerald-800 transition-opacity
+                        duration-500 dark:bg-emerald-500/10
+                        dark:text-emerald-200">
+
             @TempData["Success"]
         </div>
     }
+
+    <!-- Error -->
     @if (TempData["ErrorMessage"] != null)
     {
-        <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-red-700 dark:bg-red-500/10">
+        <div class="rounded-2xl border border-red-200
+                        bg-red-50 px-4 py-3 text-red-700
+                        dark:bg-red-500/10">
+
             @TempData["ErrorMessage"]
         </div>
     }
 
+    <!-- Empty -->
     @if (!Model.Any())
     {
         <div class="empty-state">
-            <span class="mb-2 text-4xl">📅</span>
-            <p>No appointments scheduled for this child.</p>
-            <a asp-action="Book" asp-route-childId="@childId" class="mt-4 inline-block btn-tefly">Book first appointment</a>
+
+            <span class="mb-2 text-4xl">
+                📅
+            </span>
+
+            <p>
+                No appointments for @childName
+            </p>
+
+            <a asp-action="Book"
+               asp-route-childId="@childId"
+               class="mt-4 inline-block btn-tefly">
+
+                Book first appointment
+            </a>
         </div>
     }
     else
     {
-        <div class="overflow-hidden rounded-3xl border border-lavender-100/80 bg-white/60 backdrop-blur-xl dark:border-lavender-300/10 dark:bg-navy-900/50">
+        <div class="overflow-hidden rounded-3xl
+                        border border-lavender-100/80
+                        bg-white/60 backdrop-blur-xl
+                        dark:border-lavender-300/10
+                        dark:bg-navy-900/50">
+
             <table class="w-full text-sm">
-                <thead class="border-b border-lavender-100 bg-lavender-50/50 text-start text-xs uppercase tracking-wide text-slate-500 dark:border-lavender-300/10 dark:bg-lavender-300/5">
+
+                <thead class="border-b border-lavender-100
+                                  bg-lavender-50/50 text-start
+                                  text-xs uppercase tracking-wide
+                                  text-slate-500">
+
                     <tr>
-                        <th class="px-4 py-3">Date</th>
-                        <th class="px-4 py-3">Status</th>
-                        <th class="px-4 py-3 text-end">Actions</th>
+                        <th class="px-4 py-3">
+                            Child
+                        </th>
+
+                        <th class="px-4 py-3">
+                            Date
+                        </th>
+
+                        <th class="px-4 py-3">
+                            Status
+                        </th>
+
+                        <th class="px-4 py-3 text-end">
+                            Actions
+                        </th>
                     </tr>
                 </thead>
+
                 <tbody>
+
                     @foreach (var appointment in Model)
                     {
-                        <tr class="border-b border-lavender-50 transition hover:bg-lavender-50/40 dark:border-lavender-300/5 dark:hover:bg-lavender-300/5">
-                            <td class="px-4 py-3 font-medium text-slate-800 dark:text-white">
+                        <tr class="border-b border-lavender-50
+                                           transition hover:bg-lavender-50/40">
+
+                            <!-- Child -->
+                            <td class="px-4 py-3 font-semibold
+                                               text-slate-700 dark:text-slate-200">
+
+                                @appointment.ChildName
+                            </td>
+
+                            <!-- Date -->
+                            <td class="px-4 py-3 font-medium
+                                               text-slate-800 dark:text-white">
+
                                 @appointment.Date.ToString("dd MMM yyyy")
-                                @if (appointment.Time != null && appointment.Time.ToString() != "")
+                               
+
+                                @if (appointment.Time != null)
                                 {
-                                    <span class="text-xs text-slate-500"> @appointment.Time</span>
+                                    <span class="text-xs text-slate-500">
+                                        @appointment.Time
+                                    </span>
                                 }
                             </td>
+
+                            <!-- Status -->
                             <td class="px-4 py-3">
+
                                 @{
-                                    var statusClass = appointment.Status switch
+                                    var statusClass =
+                                    appointment.Status switch
                                     {
-                                        "Scheduled" => "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
-                                        "Completed" => "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300",
-                                        "Cancelled" => "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300",
-                                        _ => "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300"
+                                        "Scheduled"
+                                                    => "bg-blue-100 text-blue-800",
+
+                                        "Completed"
+                                                    => "bg-emerald-100 text-emerald-800",
+
+                                        "Cancelled"
+                                                    => "bg-red-100 text-red-800",
+
+                                        _ =>
+                                                    "bg-slate-100 text-slate-800"
                                     };
                                 }
-                                <span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium @statusClass">
+
+                                <span class="inline-flex rounded-full
+                                                     px-2.5 py-0.5 text-xs
+                                                     font-medium @statusClass">
+
                                     @appointment.Status
                                 </span>
                             </td>
+
+                            <!-- Actions -->
                             <td class="px-4 py-3 text-end">
-                                @if (appointment.Status == "Scheduled")
+
+                                @if (appointment.Status  == "Scheduled")
+                                                        
                                 {
-                                    <form asp-action="Cancel" method="post" class="inline" onsubmit="return confirm('Cancel this appointment?')">
+                                    <form asp-action="Cancel"
+                                          method="post"
+                                          class="inline"
+                                          onsubmit="return confirm('Cancel appointment?')">
+
                                         @Html.AntiForgeryToken()
-                                        <input type="hidden" name="id" value="@appointment.AppointmentID" />
-                                        <input type="hidden" name="childId" value="@childId" />
-                                        <button type="submit" class="text-red-500 hover:underline text-xs">Cancel</button>
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@appointment.AppointmentID" />
+
+                                        <input type="hidden"
+                                               name="childId"
+                                               value="@childId" />
+
+                                        <button type="submit"
+                                                class="text-red-500
+                                                                   hover:underline
+                                                                   text-xs">
+
+                                            Cancel
+                                        </button>
                                     </form>
                                 }
                                 else
                                 {
-                                    <span class="text-xs text-slate-400">—</span>
+                                    <span class="text-xs text-slate-400">
+                                        —
+                                    </span>
                                 }
+
                             </td>
                         </tr>
                     }
+
                 </tbody>
             </table>
         </div>
@@ -100,10 +261,21 @@
 
 <script>
     setTimeout(function () {
-        var msg = document.getElementById("successMsg");
-        if (msg) {
+
+        var msg =
+            document.getElementById("successMsg");
+
+        if (msg)
+        {
             msg.style.opacity = "0";
-            setTimeout(function () { if (msg.parentNode) msg.remove(); }, 500);
+
+            setTimeout(function ()
+            {
+                if (msg.parentNode)
+                    msg.remove();
+
+            }, 500);
         }
+
     }, 3000);
 </script>

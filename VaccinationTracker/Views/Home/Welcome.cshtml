@@ -1,6 +1,141 @@
-﻿<h2>Welcome 👋</h2>
+﻿@{
+    ViewData["Title"] = "Welcome";
+    Layout = null; // أو يمكنك استخدام Layout عادي ولكن مع isAuthLayout=true
+}
 
-<p>Register</p>
-<a asp-controller="Account" asp-action="Login" class="btn btn-primary">Login</a>
-<p>If you already have an account</p>
-<a asp-controller="Account" asp-action="Register" class="btn btn-success">Register</a>
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="h-full">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Tefly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        (function () {
+            var t = localStorage.getItem('tefly-theme');
+            if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches))
+                document.documentElement.classList.add('dark');
+        })();
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-tefly {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.5rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            transition: all 0.2s ease;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+            .btn-tefly:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            }
+
+        .btn-tefly-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.5rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            border: 1px solid #cbd5e1;
+            background: transparent;
+            color: #1e293b;
+            transition: all 0.2s ease;
+        }
+
+        .dark .btn-tefly-outline {
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+
+        .btn-tefly-outline:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: #8b5cf6;
+        }
+
+        .text-gradient-brand {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-lavender-50 via-white to-purple-50 dark:from-navy-950 dark:via-slate-900 dark:to-navy-900 flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <div class="text-center mb-8">
+            <div class="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-white/80 shadow-lg backdrop-blur dark:bg-navy-800/80">
+                <span class="text-3xl">💉</span>
+            </div>
+            <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-gradient-brand">Tefly</h1>
+            <p class="mt-2 text-slate-500 dark:text-slate-400">Centralized Pediatric Health Platform</p>
+        </div>
+
+        <div class="glass-card p-8 shadow-xl">
+            <div class="text-center">
+                <div class="mb-6 inline-flex rounded-full bg-lavender-100 p-3 dark:bg-lavender-900/30">
+                    <svg class="h-8 w-8 text-lavender-600 dark:text-lavender-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 dark:text-white">Welcome Back 👋</h2>
+                <p class="mt-2 text-slate-500 dark:text-slate-400">Manage your children's vaccinations, appointments, and health records.</p>
+            </div>
+
+            <div class="mt-8 space-y-4">
+                <a asp-controller="Account" asp-action="Login" class="btn-tefly w-full justify-center">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                    </svg>
+                    Sign In
+                </a>
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-lavender-200 dark:border-lavender-700"></div>
+                    </div>
+                    <div class="relative flex justify-center text-xs uppercase">
+                        <span class="bg-white/80 px-2 text-slate-500 dark:bg-navy-900/80 dark:text-slate-400">or</span>
+                    </div>
+                </div>
+                <a asp-controller="Account" asp-action="Register" class="btn-tefly-outline w-full justify-center">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                    </svg>
+                    Create New Account
+                </a>
+            </div>
+
+            <p class="mt-6 text-center text-xs text-slate-400 dark:text-slate-500">
+                By continuing, you agree to our Terms of Service and Privacy Policy.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

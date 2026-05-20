@@ -1,0 +1,52 @@
+﻿@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@using VaccinationTracker.BLL.DTOs 
+@model ChildDto
+
+@{
+    ViewData["Title"] = "Delete Child";
+}
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500">Children</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">Delete</span>
+    </nav>
+
+    <div class="glass-card p-6 sm:p-8">
+        <div class="mb-6 flex items-center gap-3">
+            <div class="flex h-14 w-14 items-center justify-center
+                        rounded-full bg-red-100 text-2xl">
+                ⚠️
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800 dark:text-white">Delete Child</h1>
+                <p class="text-slate-500">This will delete the child and all related records.</p>
+            </div>
+        </div>
+
+        <div class="space-y-3 rounded-2xl bg-slate-50 p-5 dark:bg-navy-800/50">
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Name: </span>
+                <span class="text-slate-600">@Model.Name</span>
+            </div>
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Parent: </span>
+                <span class="text-slate-600">@(Model.ParentName ?? "—")</span>
+            </div>
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Date of Birth: </span>
+                @* <span class="text-slate-600">@Model.DateOfBirth.ToString("dd MMM yyyy")</span> *@
+            </div>
+        </div>
+
+        <form asp-action="DeleteConfirmed" method="post" class="mt-8 flex gap-3">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.ChildID" />
+            <button type="submit"
+                    class="rounded-xl bg-red-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-600">
+                Delete
+            </button>
+            <a asp-action="Index" class="btn-tefly-outline">Cancel</a>
+        </form>
+    </div>
+</div>

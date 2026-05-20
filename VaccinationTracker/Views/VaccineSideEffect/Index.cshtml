@@ -1,0 +1,54 @@
+﻿@model IEnumerable<VaccineSideEffectViewModel>
+
+<div class="space-y-6">
+
+    <div>
+        <h1 class="text-3xl font-extrabold">
+            Vaccine Side Effects
+        </h1>
+
+        <p class="text-slate-500">
+            Common side effects after vaccination
+        </p>
+    </div>
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 p-4">
+        <p class="text-sm text-blue-800">
+            For more information about possible vaccine side effects, visit the
+            <a href="https://www.cdc.gov/vaccines/basics/possible-side-effects.html?utm_source=chatgpt.com"
+               target="_blank"
+               class="font-semibold underline hover:text-blue-600">
+                CDC official article
+            </a>.
+        </p>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2">
+
+        @foreach (var item in Model)
+        {
+            <div class="glass-card p-5">
+
+                <div class="flex items-start justify-between">
+
+                    <h3 class="text-lg font-bold">
+                        @item.Name
+                    </h3>
+
+                    @if (item.IsCommon)
+                    {
+                        <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs text-yellow-700">
+                            Common
+                        </span>
+                    }
+
+                </div>
+
+                <p class="mt-4 text-slate-600">
+                    @item.Description
+                </p>
+
+            </div>
+        }
+
+    </div>
+
+</div>

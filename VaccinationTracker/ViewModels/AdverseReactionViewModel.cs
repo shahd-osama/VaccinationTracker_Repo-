@@ -7,12 +7,10 @@ namespace VaccinationTracker.ViewModels
         public int ReactionID { get; set; }
 
         public int ChildID { get; set; }
-
+        public string? ParentName { get; set; }
         public int VaccineID { get; set; }
-
-
-        public Vaccine? Vaccine { get; set; }
-        public Child? Child { get; set; }
+        public string? VaccineName { get; set; }
+        public string? ChildName { get; set; }
         public string? Description { get; set; }
 
         public DateOnly Date { get; set; }

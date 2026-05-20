@@ -9,5 +9,9 @@
         public string? Body { get; set; }
 
         public string? Category { get; set; }
+
+        public string? MediaUrl { get; set; }
+        
+        public string Status { get; set; } = "Draft";
     }
 }

@@ -17,9 +17,14 @@ namespace VaccinationTracker.Controllers
             _service = service;
             _mapper = mapper;
         }
-
+        //Awarenesss
         public async Task<IActionResult> Index()
         {
+            if (User.IsInRole("Admin"))
+                return RedirectToAction(
+                    "Index",
+                    "Awarenesss",
+                    new { area = "Admin" });
             var data = await _service.GetPublishedAsync();
             return View(_mapper.Map<IEnumerable<AwarenessViewModel>>(data));
         }

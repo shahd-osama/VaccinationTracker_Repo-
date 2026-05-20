@@ -17,6 +17,8 @@ namespace VaccinationTracker.Mappings
             CreateMap<AwarenessDto, AwarenessViewModel>().ReverseMap();
             CreateMap<ComplaintDto, ComplaintViewModel>().ReverseMap();
             CreateMap<NotificationDto, NotificationViewModel>().ReverseMap();
+            CreateMap<VaccineSideEffectDto, VaccineSideEffectViewModel>().ReverseMap();
+
         }
     }
 }

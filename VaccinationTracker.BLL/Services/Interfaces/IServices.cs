@@ -72,6 +72,7 @@ namespace VaccinationTracker.BLL.Services.Interfaces
         Task BookAsync(AppointmentDto dto);      
         Task CancelAppointmentAsync(int appointmentId);  
         Task ConfirmAppointmentAsync(int appointmentId);
+        Task UpdateStatusAsync(int id, string status);
         Task<IEnumerable<AppointmentDto>> GetUpcomingAsync(int days);
     }
 

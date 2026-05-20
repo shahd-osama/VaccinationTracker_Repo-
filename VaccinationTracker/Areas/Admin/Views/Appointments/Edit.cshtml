@@ -1,0 +1,68 @@
+﻿@model AppointmentViewModel
+@{
+    ViewData["Title"] = "Edit Appointment";
+}
+
+<div class="mx-auto max-w-2xl">
+
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500">Appointments</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">Edit Status</span>
+    </nav>
+
+    <div class="glass-card p-6 sm:p-8">
+
+        <h1 class="mb-6 text-2xl font-bold text-slate-800 dark:text-white">
+            Edit Appointment
+        </h1>
+
+        <!-- Info (read-only) -->
+        <div class="mb-6 space-y-3 rounded-2xl bg-slate-50 p-5 dark:bg-navy-800/50">
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Parent: </span>
+                <span class="text-slate-600 dark:text-slate-300">@(Model.ParentName ?? "—")</span>
+            </div>
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Child: </span>
+                <span class="text-slate-600 dark:text-slate-300">@(Model.ChildName ?? "—")</span>
+            </div>
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Vaccine: </span>
+                <span class="text-slate-600 dark:text-slate-300">@(Model.VaccineName ?? "—")</span>
+            </div>
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Provider: </span>
+                <span class="text-slate-600 dark:text-slate-300">@(Model.ProviderName ?? "—")</span>
+            </div>
+            <div>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Date: </span>
+                <span class="text-slate-600 dark:text-slate-300">@Model.Date.ToString("dd MMM yyyy")</span>
+            </div>
+        </div>
+
+        <!-- Edit Status only -->
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.AppointmentID" />
+
+            <div>
+                <label class="tefly-label">Status</label>
+                <select name="status" class="tefly-input w-full">
+                    @foreach (var s in ViewBag.Statuses as string[])
+                    {
+                        <option value="@s"
+                                selected="@(Model.Status == s ? "selected" : null)">
+                            @s
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="mt-8 flex gap-3">
+                <button type="submit" class="btn-tefly">Save Changes</button>
+                <a asp-action="Index" class="btn-tefly-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

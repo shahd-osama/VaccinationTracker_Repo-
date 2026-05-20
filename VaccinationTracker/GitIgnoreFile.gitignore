@@ -1,0 +1,28 @@
+﻿.vs/
+bin/
+obj/
+*.user
+*.suo
+appsettings.Development.json
+# Visual Studio
+.vs/
+
+# Build folders
+bin/
+obj/
+
+# User files
+*.user
+*.suo
+
+# Rider / VSCode
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Database local files
+*.db
+*.db-shm
+*.db-wal

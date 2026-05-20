@@ -56,11 +56,12 @@ namespace VaccinationTracker.Areas.Admin.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> UpdateStatus(int id, string status)
+        public async Task<IActionResult> UpdateStatus(int id, string status , string description)
         {
             var complaint = await _context.Complaints.FindAsync(id);
             if (complaint == null) return NotFound();
             complaint.Status = status;
+            complaint.Description = description; 
             await _context.SaveChangesAsync();
             TempData["AdminSuccess"] = "Status updated successfully.";
             return RedirectToAction(nameof(Index));

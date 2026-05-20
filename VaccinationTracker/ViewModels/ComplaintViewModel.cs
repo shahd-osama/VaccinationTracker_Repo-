@@ -8,7 +8,9 @@ namespace VaccinationTracker.ViewModels
         public int ComplaintID { get; set; }
         public ApplicationUser? User { get; set; }
 
-        public string UserName { get; set; }
+        public string? UserName { get; set; }
+
+        [Required(ErrorMessage = "Description is required.")]
         public string? Description { get; set; }
         [MaxLength(50)]
         public string Status { get; set; } = "Open";

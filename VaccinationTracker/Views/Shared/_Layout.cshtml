@@ -40,7 +40,7 @@
 {
     <header class="sticky top-0 z-50 border-b border-white/40 bg-white/75 backdrop-blur-xl dark:border-lavender-300/10 dark:bg-navy-950/85">
         <nav class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            <a asp-controller="Home" asp-action="Index" class="group flex shrink-0 items-center gap-2.5">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="group flex shrink-0 items-center gap-2.5">
                 <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent-gradient text-lg shadow-md transition-transform duration-300 group-hover:scale-105">💉</span>
                 <span class="hidden text-xl font-extrabold tracking-tight text-gradient-brand sm:block" data-i18n="brand">Tefly</span>
             </a>
@@ -62,9 +62,9 @@
                         </button>
                         <div x-show="moreOpen" x-transition.opacity.scale.95 class="dropdown-panel end-0" style="display:none;">
                                 <a asp-area="" asp-controller="HealthcareProvider" asp-action="Index" class="dropdown-item" data-i18n="nav.healthCenters">Health Centers</a>
-                            <a  asp-area="" asp-controller="AdverseReaction" asp-action="ByChild" class="dropdown-item" data-i18n="nav.sideEffects">Side Effects</a>
-                            <a  asp-area="" asp-controller="Awareness" asp-action="Index" class="dropdown-item" data-i18n="nav.awareness">Awareness</a>
-                            <a  asp-area="" asp-controller="Complaint" asp-action="Index" class="dropdown-item" data-i18n="nav.complaints">Complaints</a>
+                                <a asp-area="" asp-controller="VaccineSideEffect" asp-action="Index" class="dropdown-item" data-i18n="nav.sideEffects">Side Effects</a>
+                                <a asp-area="" asp-controller="Awareness" asp-action="Index" class="dropdown-item" data-i18n="nav.awareness">Awareness</a>
+                                <a  asp-area="" asp-controller="Complaint" asp-action="Index" class="dropdown-item" data-i18n="nav.complaints">Complaints</a>
                             @if (User.IsInRole("Admin") || User.IsInRole("HealthcareProvider"))
                             {
                                 <div class="my-1 h-px bg-lavender-100 dark:bg-lavender-300/10"></div>

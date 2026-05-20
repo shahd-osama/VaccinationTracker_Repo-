@@ -48,6 +48,7 @@
                                 <p class="text-xs text-slate-500">@complaint.Date.ToString("dd MMM yyyy")</p>
                                 <p class="font-semibold text-slate-800 dark:text-white">ID: @complaint.ComplaintID</p>
                             </div>
+                            
                         </div>
                         <span class="rounded-full px-2.5 py-0.5 text-xs font-medium
                                     @(complaint.Status == "Open" ? "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300" :
@@ -56,6 +57,9 @@
                             @complaint.Status
                         </span>
                     </div>
+                    <p class="font-semibold text-slate-800 dark:text-white">Name: @complaint.UserName</p>
+                    
+
                     <p class="mt-3 text-slate-700 dark:text-slate-200">@complaint.Description</p>
                 </article>
             }

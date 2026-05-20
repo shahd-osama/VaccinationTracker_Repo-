@@ -39,6 +39,11 @@ namespace VaccinationTracker.Controllers
         // GET /VaccinationRecord/ByChild?childId=5
         public async Task<IActionResult> ByChild(int childId = 0)
         {
+            if (User.IsInRole("Admin"))
+                return RedirectToAction(
+                    "Index",
+                    "VaccinationRecords",
+                    new { area = "Admin" });
             var userId = _userManager.GetUserId(User)!;
             var children = (await _childService.GetByParentAsync(userId)).ToList();
 

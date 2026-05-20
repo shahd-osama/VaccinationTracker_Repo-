@@ -1,0 +1,36 @@
+﻿@using VaccinationTracker.ViewModels
+@model AwarenessViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="mx-auto max-w-3xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500" data-i18n="awareness.title">Awareness</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">@Model.Title</span>
+    </nav>
+
+    <article class="glass-card overflow-hidden">
+        <div class="border-b border-lavender-100 bg-gradient-to-r from-lavender-50/30 to-transparent px-6 py-8 dark:border-lavender-300/10 sm:px-10">
+            <div class="mb-3 flex flex-wrap items-center gap-2">
+                <span class="rounded-full bg-lavender-100 px-3 py-1 text-xs font-semibold text-lavender-700 dark:bg-lavender-900/40 dark:text-lavender-300">
+                    @Model.Category
+                </span>
+            </div>
+            <h1 class="text-3xl font-extrabold text-slate-800 dark:text-white">@Model.Title</h1>
+        </div>
+
+        <div class="prose prose-slate max-w-none p-6 dark:prose-invert sm:p-10">
+            @* تقسيم النص إلى فقرات *@
+            @foreach (var paragraph in (Model.Body ?? "").Split(new[] { "\n\n", "\r\n\r\n" }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                <p class="mb-4 leading-relaxed text-slate-700 dark:text-slate-300">@paragraph</p>
+            }
+        </div>
+
+        <footer class="flex flex-wrap gap-3 border-t border-lavender-100 px-6 py-4 dark:border-lavender-300/10 sm:px-10">
+            <a asp-action="Index" class="btn-tefly-outline" data-i18n="awareness.back">Back to articles</a>
+        </footer>
+    </article>
+</div>

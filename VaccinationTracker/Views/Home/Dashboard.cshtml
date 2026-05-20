@@ -170,7 +170,7 @@
                         <li class="flex items-center gap-3 rounded-2xl border border-lavender-100/60 bg-white/50 px-4 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-lavender-300/10 dark:bg-navy-800/40">
                             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-gradient text-sm">💉</span>
                             <div class="min-w-0 flex-1">
-                                <p class="truncate font-semibold text-slate-800 dark:text-white">@(rec.Vaccine?.Name ?? "Vaccine")</p>
+                                <p class="truncate font-semibold text-slate-800 dark:text-white">@(rec.VaccineName ?? "Vaccine")</p>
                                 <p class="text-xs text-slate-500">@rec.DateGiven.ToString("dd MMM yyyy")</p>
                             </div>
                             @if (isDone)

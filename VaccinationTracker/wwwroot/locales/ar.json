@@ -1,5 +1,5 @@
 {
-  "brand": "تيفلاي",
+  "brand": "طفلي",
   "tagline": "منصة إدارة تطعيمات الأطفال المميزة",
   "nav": {
     "dashboard": "الرئيسية",
@@ -119,7 +119,7 @@
     "years": "سنوات",
     "completion": "الإكمال"
   },
-  "footer": { "copyright": "© 2026 تيفلاي — منصة صحة الأطفال" },
+  "footer": { "copyright": "© 2026 طفلي — منصة صحة الأطفال" },
   "lang": { "switchToAr": "العربية", "switchToEn": "English" },
   "theme": { "light": "فاتح", "dark": "داكن" },
   "notifications": { "title": "الإشعارات", "empty": "لا إشعارات جديدة" }

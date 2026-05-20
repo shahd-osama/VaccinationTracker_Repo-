@@ -1,68 +1,148 @@
 ﻿@using VaccinationTracker.ViewModels
 @model AppointmentViewModel
+
 @{
     ViewData["Title"] = "Book Appointment";
-    var childName = ViewBag.ChildName as string ?? "Child";
 }
 
 <div class="mx-auto max-w-2xl">
+
     <nav class="mb-6 text-sm text-slate-500">
-        <a asp-action="ByChild" asp-route-childId="@Model.ChildID" class="hover:text-lavender-500">Appointments</a>
+        <a asp-action="ByChild"
+           asp-route-childId="@Model.ChildID"
+           class="hover:text-lavender-500">
+            Appointments
+        </a>
+
         <span class="mx-2">/</span>
-        <span class="text-slate-700 dark:text-slate-200">@childName</span>
-        <span class="mx-2">/</span>
-        <span class="text-slate-700 dark:text-slate-200">Book New</span>
+
+        <span class="text-slate-700 dark:text-slate-200">
+            Book New
+        </span>
     </nav>
 
     <div class="glass-card p-6 sm:p-8">
-        <h1 class="mb-6 text-2xl font-bold text-slate-800 dark:text-white">📅 Book Appointment</h1>
-        <p class="mb-4 text-slate-500">Schedule a vaccination for <span class="font-semibold">@childName</span></p>
 
-        <div asp-validation-summary="All" class="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-500/10"></div>
+        <h1 class="mb-6 text-2xl font-bold text-slate-800 dark:text-white">
+            📅 Book Appointment
+        </h1>
+
+        <div asp-validation-summary="All"
+             class="mb-4 rounded-2xl border border-red-200
+                    bg-red-50 px-4 py-3 text-sm text-red-700
+                    dark:bg-red-500/10">
+        </div>
 
         <form asp-action="Book" method="post">
+
             @Html.AntiForgeryToken()
-            <input type="hidden" asp-for="ChildID" />
 
             <div class="space-y-4">
-                <div>
-                    <label asp-for="ChildID" class="tefly-label">Child</label>
-                    <select asp-for="ChildID" asp-items="ViewBag.Children" class="tefly-input w-full bg-slate-100 dark:bg-navy-800" disabled></select>
-                    <small class="text-xs text-slate-500">Child cannot be changed here.</small>
-                </div>
 
+                <!-- Child -->
                 <div>
-                    <label asp-for="VaccineID" class="tefly-label">Vaccine</label>
-                    <select asp-for="VaccineID" class="tefly-input w-full" asp-items="ViewBag.Vaccines">
-                        <option value="">-- Select Vaccine --</option>
+                    <label asp-for="ChildID"
+                           class="tefly-label">
+                        Child
+                    </label>
+
+                    <select asp-for="ChildID"
+                            asp-items="ViewBag.Children"
+                            class="tefly-input w-full">
                     </select>
-                    <span asp-validation-for="VaccineID" class="text-xs text-red-500"></span>
+
+                    <span asp-validation-for="ChildID"
+                          class="text-xs text-red-500">
+                    </span>
                 </div>
 
+                <!-- Vaccine -->
                 <div>
-                    <label asp-for="ProviderID" class="tefly-label">Healthcare Provider</label>
-                    <select asp-for="ProviderID" class="tefly-input w-full" asp-items="ViewBag.Providers">
-                        <option value="">-- Select Provider --</option>
+                    <label asp-for="VaccineID"
+                           class="tefly-label">
+                        Vaccine
+                    </label>
+
+                    <select asp-for="VaccineID"
+                            asp-items="ViewBag.Vaccines"
+                            class="tefly-input w-full">
+
+                        <option value="">
+                            -- Select Vaccine --
+                        </option>
                     </select>
-                    <span asp-validation-for="ProviderID" class="text-xs text-red-500"></span>
+
+                    <span asp-validation-for="VaccineID"
+                          class="text-xs text-red-500">
+                    </span>
                 </div>
 
+                <!-- Provider -->
                 <div>
-                    <label asp-for="Date" class="tefly-label">Appointment Date</label>
-                    <input asp-for="Date" type="date" class="tefly-input w-full" />
-                    <span asp-validation-for="Date" class="text-xs text-red-500"></span>
+                    <label asp-for="ProviderID"
+                           class="tefly-label">
+                        Healthcare Provider
+                    </label>
+
+                    <select asp-for="ProviderID"
+                            asp-items="ViewBag.Providers"
+                            class="tefly-input w-full">
+
+                        <option value="">
+                            -- Select Provider --
+                        </option>
+                    </select>
+
+                    <span asp-validation-for="ProviderID"
+                          class="text-xs text-red-500">
+                    </span>
                 </div>
 
+                <!-- Date -->
                 <div>
-                    <label asp-for="Time" class="tefly-label">Time (optional)</label>
-                    <input asp-for="Time" type="time" class="tefly-input w-full" />
+                    <label asp-for="Date"
+                           class="tefly-label">
+                        Appointment Date
+                    </label>
+
+                    <input asp-for="Date"
+                           type="date"
+                           class="tefly-input w-full" />
+
+                    <span asp-validation-for="Date"
+                          class="text-xs text-red-500">
+                    </span>
                 </div>
+
+                <!-- Time -->
+                <div>
+                    <label asp-for="Time"
+                           class="tefly-label">
+                        Time
+                    </label>
+
+                    <input asp-for="Time"
+                           type="time"
+                           class="tefly-input w-full" />
+                </div>
+
             </div>
 
             <div class="mt-8 flex flex-wrap gap-3">
-                <button type="submit" class="btn-tefly">Book</button>
-                <a asp-action="ByChild" asp-route-childId="@Model.ChildID" class="btn-tefly-outline">Cancel</a>
+
+                <button type="submit"
+                        class="btn-tefly">
+                    Book
+                </button>
+
+                <a asp-action="ByChild"
+                   asp-route-childId="@Model.ChildID"
+                   class="btn-tefly-outline">
+                    Cancel
+                </a>
+
             </div>
+
         </form>
     </div>
 </div>

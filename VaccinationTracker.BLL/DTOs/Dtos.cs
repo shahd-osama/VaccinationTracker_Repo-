@@ -1,4 +1,6 @@
-﻿namespace VaccinationTracker.BLL.DTOs
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace VaccinationTracker.BLL.DTOs
 {
     // ── User (ApplicationUser) ─────────────────────────────────
     public class UserDto
@@ -18,6 +20,7 @@
     {
         public int ChildID { get; set; }
         public string UserID { get; set; } = string.Empty;
+        public string? ParentName { get; set; }
         public string Name { get; set; } = string.Empty;
         public int Age { get; set; }
         public string? NationalID { get; set; }
@@ -81,8 +84,11 @@
         public DateOnly Date { get; set; }
         public TimeOnly? Time { get; set; }
         public string Status { get; set; } = "Pending";
-        public string? Note { get; set; }
+        public string? Note { get; set; } 
+        public string? ParentName { get; set; } 
     }
+
+
 
     // ── VaccinationRecord ──────────────────────────────────────
     public class VaccinationRecordDto
@@ -95,6 +101,11 @@
         public int ProviderID { get; set; }
         public string ProviderName { get; set; } = string.Empty;
         public DateOnly DateGiven { get; set; }
+        public string? GivenBy { get; set; }
+        public string? BatchNumber { get; set; }
+
+        public string Status { get; set; } = "Pending";
+        public string? ParentName { get; set; } 
     }
 
     // ── Notification ───────────────────────────────────────────
@@ -117,6 +128,7 @@
         public string VaccineName { get; set; } = string.Empty;
         public string? Description { get; set; }
         public DateOnly Date { get; set; }
+        public string? ParentName { get; set; }
         public string Status { get; set; } = "Reported";
     }
 
@@ -136,6 +148,8 @@
     {
         public int ComplaintID { get; set; }
         public string UserID { get; set; } = string.Empty;
+        public string UserName { get; set; }
+        [Required(ErrorMessage = "Description is required.")]
         public string? Description { get; set; }
         public string Status { get; set; } = "Open";
         public DateTime Date { get; set; }

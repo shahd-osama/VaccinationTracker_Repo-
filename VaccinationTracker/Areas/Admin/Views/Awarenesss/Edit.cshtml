@@ -1,0 +1,65 @@
+﻿
+@model AwarenessViewModel
+@{
+    ViewData["Title"] = "Edit Article";
+}
+
+<input type="hidden" asp-for="ID" />
+<div class="mx-auto max-w-2xl">
+    <nav class="mb-6 text-sm text-slate-500">
+        <a asp-action="Index" class="hover:text-lavender-500">Articles</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-700 dark:text-slate-200">New Article</span>
+    </nav>
+
+    <div class="glass-card p-6 sm:p-8">
+        <h1 class="mb-6 text-2xl font-bold text-slate-800 dark:text-white">📰 New Article</h1>
+
+        <div asp-validation-summary="ModelOnly"
+             class="mb-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        </div>
+
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <div class="space-y-4">
+
+                <div>
+                    <label class="tefly-label">Title</label>
+                    <input asp-for="Title" class="tefly-input w-full" />
+                    <span asp-validation-for="Title" class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label class="tefly-label">Content</label>
+                    <textarea asp-for="Body" rows="8"
+                              class="tefly-input w-full"></textarea>
+                    <span asp-validation-for="Body" class="text-xs text-red-500"></span>
+                </div>
+
+                <div>
+                    <label class="tefly-label">Image URL (optional)</label>
+                    <input asp-for="MediaUrl" class="tefly-input w-full"
+                           placeholder="https://..." />
+                </div>
+
+                <div>
+                    <label class="tefly-label">Status</label>
+                    <select asp-for="Status" class="tefly-input w-full">
+                        <option value="Draft">Draft</option>
+                        <option value="Published">Published</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="mt-8 flex gap-3">
+                <button type="submit" class="btn-tefly">Publish</button>
+                <a asp-action="Index" class="btn-tefly-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

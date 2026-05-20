@@ -14,16 +14,26 @@ namespace VaccinationTracker.BLL.Services
     {
         private readonly IGenericRepository<Child> _repo;
         private readonly IMapper _mapper;
+        private readonly AppDbContext _context;
 
-        public ChildService(IGenericRepository<Child> repo, IMapper mapper)
+        public ChildService(
+            IGenericRepository<Child> repo,
+            AppDbContext context,
+            IMapper mapper)
         {
             _repo = repo;
+            _context = context;
             _mapper = mapper;
         }
 
         public async Task<IEnumerable<ChildDto>> GetAllAsync()
-            => _mapper.Map<IEnumerable<ChildDto>>(await _repo.GetAllAsync());
+        {
+            var children = await _context.Children
+                .Include(c => c.User)
+                .ToListAsync();
 
+            return _mapper.Map<IEnumerable<ChildDto>>(children);
+        }
         public async Task<ChildDto?> GetByIdAsync(int id)
         {
             var entity = await _repo.GetByIdAsync(id);
@@ -41,21 +51,53 @@ namespace VaccinationTracker.BLL.Services
             await _repo.AddAsync(_mapper.Map<Child>(dto));
             await _repo.SaveAsync();
         }
-
         public async Task UpdateAsync(ChildDto dto)
         {
-            _repo.Update(_mapper.Map<Child>(dto));
-            await _repo.SaveAsync();
-        }
+            var entity = await _context.Children.FindAsync(dto.ChildID);
+            if (entity == null) return;
 
+            // عدّل الـ fields بس، متلمسيش الـ UserID
+            entity.Name = dto.Name;
+            entity.NationalID = dto.NationalID;
+            entity.Name = dto.Name;
+            entity.Age = dto.Age;
+            entity.HasDiseases = dto.HasDiseases;
+            entity.DiseasesDescription = dto.DiseasesDescription;
+
+            await _context.SaveChangesAsync();
+            // مفيش _repo.Update() خالص
+        }
+        //public async Task UpdateAsync(ChildDto dto)
+        //{
+        //    _repo.Update(_mapper.Map<Child>(dto));
+        //    await _repo.SaveAsync();
+        //}
+
+        //public async Task DeleteAsync(int id)
+        //{
+        //    var entity = await _repo.GetByIdAsync(id);
+        //    if (entity is not null)
+        //    {
+        //        _repo.Delete(entity);
+        //        await _repo.SaveAsync();
+        //    }
+        //}
         public async Task DeleteAsync(int id)
-        {
-            var entity = await _repo.GetByIdAsync(id);
-            if (entity is not null)
-            {
-                _repo.Delete(entity);
-                await _repo.SaveAsync();
-            }
+        { 
+            var records = _context.VaccinationRecords.Where(r => r.ChildID == id);
+            _context.VaccinationRecords.RemoveRange(records);
+
+            var appointments = _context.Appointments.Where(a => a.ChildID == id);
+            _context.Appointments.RemoveRange(appointments);
+
+            var reactions = _context.AdverseReactions.Where(r => r.ChildID == id);
+            _context.AdverseReactions.RemoveRange(reactions);
+
+            var child = await _context.Children.FindAsync(id);
+            if (child != null)
+                _context.Children.Remove(child);
+
+            await _context.SaveChangesAsync();
         }
     }
 
@@ -250,7 +292,7 @@ namespace VaccinationTracker.BLL.Services
         public async Task<IEnumerable<VaccinationRecordDto>> GetAllAsync()
         {
             var list = await _context.VaccinationRecords
-                .Include(r => r.Child).Include(r => r.Vaccine).Include(r => r.Provider)
+                .Include(r => r.Child).ThenInclude(c => c.User).Include(r => r.Vaccine).Include(r => r.Provider)
                 .ToListAsync();
             return _mapper.Map<IEnumerable<VaccinationRecordDto>>(list);
         }
@@ -258,7 +300,7 @@ namespace VaccinationTracker.BLL.Services
         public async Task<VaccinationRecordDto?> GetByIdAsync(int id)
         {
             var entity = await _context.VaccinationRecords
-                .Include(r => r.Child).Include(r => r.Vaccine).Include(r => r.Provider)
+                .Include(r => r.Child).ThenInclude(c => c.User).Include(r => r.Vaccine).Include(r => r.Provider)
                 .FirstOrDefaultAsync(r => r.RecordID == id);
             return entity is null ? null : _mapper.Map<VaccinationRecordDto>(entity);
         }
@@ -291,6 +333,8 @@ namespace VaccinationTracker.BLL.Services
         public async Task<IEnumerable<VaccinationRecordDto>> GetByChildAsync(int childId)
         {
             var records = await _context.VaccinationRecords
+                .Include(r => r.Child)
+                .ThenInclude(c => c.User)
                 .Where(r => r.ChildID == childId)
                 .Include(r => r.Vaccine)
                 .Include(r => r.Provider)
@@ -305,9 +349,19 @@ namespace VaccinationTracker.BLL.Services
         }
 
         public async Task UpdateAsync(VaccinationRecordDto dto)
-        {
-            _context.VaccinationRecords.Update(_mapper.Map<VaccinationRecord>(dto));
+        { 
+            var entity = await _context.VaccinationRecords
+                .FirstOrDefaultAsync(r => r.RecordID == dto.RecordID);
+
+            if (entity == null) return;
+
+            entity.Status = dto.Status;
+            entity.GivenBy = dto.GivenBy;
+            entity.BatchNumber = dto.BatchNumber;
+            entity.DateGiven = dto.DateGiven; 
+
             await _context.SaveChangesAsync();
+         
         }
 
         public async Task DeleteAsync(int id)
@@ -350,7 +404,10 @@ namespace VaccinationTracker.BLL.Services
         public async Task<IEnumerable<AppointmentDto>> GetAllAsync()
         {
             var list = await _context.Appointments
-                .Include(a => a.Child).Include(a => a.Vaccine).Include(a => a.Provider)
+                .Include(a => a.Child)
+                .ThenInclude(c => c.User)
+                .Include(a => a.Vaccine)
+                .Include(a => a.Provider)
                 .ToListAsync();
             return _mapper.Map<IEnumerable<AppointmentDto>>(list);
         }
@@ -384,7 +441,15 @@ namespace VaccinationTracker.BLL.Services
             _context.Appointments.Update(_mapper.Map<Appointment>(dto));
             await _context.SaveChangesAsync();
         }
-
+        public async Task UpdateStatusAsync(int id, string status)
+        {
+            var entity = await _context.Appointments.FindAsync(id);
+            if (entity != null)
+            {
+                entity.Status = status;
+                await _context.SaveChangesAsync();
+            }
+        }
         public async Task DeleteAsync(int id)
         {
             var entity = await _context.Appointments.FindAsync(id);
@@ -432,66 +497,6 @@ namespace VaccinationTracker.BLL.Services
             }
         }
     }
-
-    // ─── AdverseReaction ─────────────────────────────────────
-    //public class AdverseReactionService : IAdverseReactionService
-    //{
-    //    private readonly AppDbContext _context;
-    //    private readonly IMapper _mapper;
-
-    //    public AdverseReactionService(AppDbContext context, IMapper mapper)
-    //    {
-    //        _context = context;
-    //        _mapper = mapper;
-    //    }
-
-    //    public async Task<IEnumerable<AdverseReactionDto>> GetByChildAsync(int childId)
-    //    {
-    //        var reactions = await _context.AdverseReactions
-    //            .Where(r => r.ChildID == childId)
-    //            .Include(r => r.Vaccine)
-    //            .ToListAsync();
-    //        return _mapper.Map<IEnumerable<AdverseReactionDto>>(reactions);
-    //    }
-
-    //    public async Task CreateAsync(AdverseReactionDto dto)
-    //    {
-    //        // تحقق إضافي: هل الطفل موجود؟
-    //        var childExists = await _context.Children.AnyAsync(c => c.ChildID == dto.ChildID);
-    //        if (!childExists)
-    //            throw new InvalidOperationException("Cannot report reaction: Child does not exist.");
-
-    //        var entity = _mapper.Map<AdverseReaction>(dto);
-    //        _context.AdverseReactions.Add(entity);
-    //        await _context.SaveChangesAsync();
-    //    }
-    //    public async Task<IEnumerable<AdverseReactionDto>> GetAllAsync()
-    //    {
-    //        var list = await _context.AdverseReactions
-    //            .Include(r => r.Child).Include(r => r.Vaccine)
-    //            .ToListAsync();
-    //        return _mapper.Map<IEnumerable<AdverseReactionDto>>(list);
-    //    }
-
-    //    public async Task<AdverseReactionDto?> GetByIdAsync(int id)
-    //    {
-    //        var entity = await _context.AdverseReactions
-    //            .Include(r => r.Child).Include(r => r.Vaccine)
-    //            .FirstOrDefaultAsync(r => r.ReactionID == id);
-    //        return entity is null ? null : _mapper.Map<AdverseReactionDto>(entity);
-    //    }
-
-    //    public Task UpdateAsync(AdverseReactionDto dto)
-    //    {
-    //        throw new NotImplementedException();
-    //    }
-
-    //    public Task DeleteAsync(int id)
-    //    {
-    //        throw new NotImplementedException();
-    //    }
-    //}
-
     // ─── AdverseReaction ─────────────────────────────────────
     public class AdverseReactionService : IAdverseReactionService
     {
@@ -509,7 +514,8 @@ namespace VaccinationTracker.BLL.Services
             var reactions = await _context.AdverseReactions
                 .Where(r => r.ChildID == childId)
                 .Include(r => r.Child)
-                .Include(r => r.Vaccine)
+                .ThenInclude(c => c.User)
+                .Include(r => r.Vaccine) 
                 .ToListAsync();
 
             return _mapper.Map<IEnumerable<AdverseReactionDto>>(reactions);
@@ -517,8 +523,10 @@ namespace VaccinationTracker.BLL.Services
 
         public async Task<IEnumerable<AdverseReactionDto>> GetAllAsync()
         {
+             
             var list = await _context.AdverseReactions
                 .Include(r => r.Child)
+                .ThenInclude(c => c.User)
                 .Include(r => r.Vaccine)
                 .ToListAsync();
 
@@ -528,8 +536,9 @@ namespace VaccinationTracker.BLL.Services
         public async Task<AdverseReactionDto?> GetByIdAsync(int id)
         {
             var entity = await _context.AdverseReactions
-                .Include(r => r.Child)
-                .Include(r => r.Vaccine)
+                   .Include(r => r.Vaccine)    
+                   .Include(r => r.Child)
+                  .ThenInclude(c => c.User)
                 .FirstOrDefaultAsync(r => r.ReactionID == id);
 
             return entity is null
@@ -706,9 +715,22 @@ namespace VaccinationTracker.BLL.Services
             return _mapper.Map<IEnumerable<ComplaintDto>>(complaints);
         }
 
+        //public async Task SubmitAsync(ComplaintDto dto)
+        //{
+        //    await CreateAsync(dto);
+        //}
         public async Task SubmitAsync(ComplaintDto dto)
         {
-            await CreateAsync(dto);
+            var entity = new Complaint
+            {
+                UserID = dto.UserID,
+                Description = dto.Description,
+                Date = dto.Date,
+                Status = dto.Status
+            };
+
+            await _repo.AddAsync(entity);
+            await _repo.SaveAsync();
         }
 
         public async Task CreateAsync(ComplaintDto dto)
