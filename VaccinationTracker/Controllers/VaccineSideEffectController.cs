@@ -22,6 +22,11 @@ namespace VaccinationTracker.Controllers
 
         public async Task<IActionResult> Index()
         {
+            if (User.IsInRole("Admin"))
+                return RedirectToAction(
+                    "Index",
+                    " VaccineSideEffects",
+                    new { area = "Admin" });
             var data = await _service.GetAllAsync();
 
             return View(

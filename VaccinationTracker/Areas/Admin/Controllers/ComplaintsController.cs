@@ -91,7 +91,7 @@ namespace VaccinationTracker.Areas.Admin.Controllers
             var model = new ComplaintViewModel
             {
                 ComplaintID = complaint.ComplaintID,
-                Description = complaint.Description,
+                //Description = complaint.Description,
                 Status = complaint.Status,
                 Date = complaint.Date,
                 UserName = complaint.User?.UserName ?? "Unknown User"
@@ -110,7 +110,7 @@ namespace VaccinationTracker.Areas.Admin.Controllers
             var complaint = await _context.Complaints.FindAsync(id);
             if (complaint == null) return NotFound();
 
-            complaint.Description = model.Description;
+            //complaint.Description = model.Description;
             complaint.Status = model.Status;
             // لا نغير UserID أو Date
 
